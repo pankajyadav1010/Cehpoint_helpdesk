@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Ticket Submitted - {{ app_title }}{% endblock %}
+
+{% block content %}
+<section class="card confirmation-card">
+    <h1>Ticket submitted successfully.</h1>
+    <p>Please save your reference number for future follow-up:</p>
+    <p class="ticket-ref">Ticket number: <strong>{{ ticket_number }}</strong></p>
+    <a class="btn btn-secondary" href="/submit">Submit Another Ticket</a>
+</section>
+{% endblock %}

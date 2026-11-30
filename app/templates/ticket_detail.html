@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ ticket.ticket_number }} - {{ app_title }}{% endblock %}
+
+{% block content %}
+<div class="back-link">
+    <a href="/agent/queue">&larr; Back to Agent Queue</a>
+</div>
+
+<section class="card">
+    <div class="section-header">
+        <div>
+            <span class="mono muted">{{ ticket.ticket_number }}</span>
+            <h1>{{ ticket.subject }}</h1>
+        </div>
+        <span class="badge badge-queue">{{ ticket.queue }}</span>
+    </div>
+
+    <dl class="detail-grid">
+        <div>
+            <dt>Customer</dt>
+            <dd>{{ ticket.customer_name }} ({{ ticket.customer_email }})</dd>
+        </div>
+        <div>
+            <dt>Status</dt>
+            <dd>{{ ticket.status }}</dd>
+        </div>
+        <div>
+            <dt>Detected Language</dt>
+            <dd>{{ ticket.language | title }}</dd>
+        </div>
+        <div>
+            <dt>Detected Script</dt>
+            <dd>{{ ticket.script | title }}</dd>
+        </div>
+        <div>
+            <dt>Category</dt>
+            <dd>{{ ticket.category }}</dd>
+        </div>
+        <div>
+            <dt>Urgency</dt>
+            <dd><span class="badge badge-urgency-{{ ticket.urgency }}">{{ ticket.urgency }}</span></dd>
+        </div>
+        <div>
+            <dt>Confidence</dt>
+            <dd class="mono">{{ "%.2f"|format(ticket.confidence) }}</dd>
+        </div>
+        <div>
+            <dt>Created Time</dt>
+            <dd class="mono">{{ ticket.created_at | format_utc }}</dd>
+        </div>
+    </dl>
+
+    <div class="message-box">
+        <h2>Original Message</h2>
+        <p class="message-body">{{ ticket.message }}</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Agent Queue - {{ app_title }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="section-header">
+        <h1>Agent Queue</h1>
+        <span class="muted">Total tickets: {{ total_count }}</span>
+    </div>
+
+    {% if tickets %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ticket Number</th>
+                    <th>Subject</th>
+                    <th>Language</th>
+                    <th>Category</th>
+                    <th>Urgency</th>
+                    <th>Confidence</th>
+                    <th>Queue</th>
+                    <th>Status</th>
+                    <th>Created (UTC)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <td>
+                        <a href="/agent/tickets/{{ ticket.id }}" class="mono">{{ ticket.ticket_number }}</a>
+                    </td>
+                    <td class="subject-cell">{{ ticket.subject }}</td>
+                    <td>{{ ticket.language | title }}</td>
+                    <td>{{ ticket.category }}</td>
+                    <td>
+                        <span class="badge badge-urgency-{{ ticket.urgency }}">{{ ticket.urgency }}</span>
+                    </td>
+                    <td class="mono">{{ "%.2f"|format(ticket.confidence) }}</td>
+                    <td>
+                        <span class="badge badge-queue">{{ ticket.queue }}</span>
+                    </td>
+                    <td>{{ ticket.status }}</td>
+                    <td class="mono nowrap">{{ ticket.created_at | format_utc }}</td>
+                    <td>
+                        <a href="/agent/tickets/{{ ticket.id }}">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if total_pages > 1 %}
+    <div class="pagination">
+        {% if current_page > 1 %}
+        <a class="btn btn-secondary" href="/agent/queue?page={{ current_page - 1 }}">Previous</a>
+        {% else %}
+        <span class="btn btn-disabled">Previous</span>
+        {% endif %}
+
+        <span class="muted">Page {{ current_page }} of {{ total_pages }}</span>
+
+        {% if current_page < total_pages %}
+        <a class="btn btn-secondary" href="/agent/queue?page={{ current_page + 1 }}">Next</a>
+        {% else %}
+        <span class="btn btn-disabled">Next</span>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% else %}
+    <p class="muted">No tickets have been submitted yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Support Ticket - {{ app_title }}{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <h1>Submit a Support Ticket</h1>
+    <p class="subtitle">Describe your issue in English, Hindi, or Bangla (native or romanised script).</p>
+
+    {% if errors %}
+    <div class="alert alert-error" role="alert">
+        <strong>Please fix the following issues:</strong>
+        <ul>
+            {% for err in errors %}
+            <li>{{ err }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form action="/tickets" method="post" novalidate>
+        <div class="form-group">
+            <label for="customer_name">Your Name</label>
+            <input
+                type="text"
+                id="customer_name"
+                name="customer_name"
+                value="{{ form_data.customer_name }}"
+                maxlength="120"
+                required
+            >
+            {% if field_errors.customer_name %}
+            <span class="field-error">{{ field_errors.customer_name }}</span>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="customer_email">Email Address</label>
+            <input
+                type="email"
+                id="customer_email"
+                name="customer_email"
+                value="{{ form_data.customer_email }}"
+                maxlength="254"
+                required
+            >
+            {% if field_errors.customer_email %}
+            <span class="field-error">{{ field_errors.customer_email }}</span>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="subject">Subject</label>
+            <input
+                type="text"
+                id="subject"
+                name="subject"
+                value="{{ form_data.subject }}"
+                maxlength="200"
+                required
+            >
+            {% if field_errors.subject %}
+            <span class="field-error">{{ field_errors.subject }}</span>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+                id="message"
+                name="message"
+                rows="6"
+                maxlength="5000"
+                required
+            >{{ form_data.message }}</textarea>
+            {% if field_errors.message %}
+            <span class="field-error">{{ field_errors.message }}</span>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Ticket</button>
+    </form>
+</section>
+{% endblock %}

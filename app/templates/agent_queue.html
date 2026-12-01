@@ -5,7 +5,10 @@
 {% block content %}
 <section class="card">
     <div class="section-header">
-        <h1>Agent Queue</h1>
+        <div>
+            <h1>Agent Queue</h1>
+            <p class="muted accuracy-note">{{ accuracy_report.message }}</p>
+        </div>
         <span class="muted">Total tickets: {{ total_count }}</span>
     </div>
 
@@ -28,7 +31,7 @@
             </thead>
             <tbody>
                 {% for ticket in tickets %}
-                <tr>
+                <tr class="{% if ticket.queue == 'Triage' %}row-triage{% endif %}">
                     <td>
                         <a href="/agent/tickets/{{ ticket.id }}" class="mono">{{ ticket.ticket_number }}</a>
                     </td>
@@ -40,7 +43,9 @@
                     </td>
                     <td class="mono">{{ "%.2f"|format(ticket.confidence) }}</td>
                     <td>
-                        <span class="badge badge-queue">{{ ticket.queue }}</span>
+                        <span class="badge {% if ticket.queue == 'Triage' %}badge-queue-triage{% else %}badge-queue{% endif %}">
+                            {{ ticket.queue }}
+                        </span>
                     </td>
                     <td>{{ ticket.status }}</td>
                     <td class="mono nowrap">{{ ticket.created_at | format_utc }}</td>

@@ -13,7 +13,14 @@
             <span class="mono muted">{{ ticket.ticket_number }}</span>
             <h1>{{ ticket.subject }}</h1>
         </div>
-        <span class="badge badge-queue">{{ ticket.queue }}</span>
+        <div class="header-badges">
+            {% if corrections %}
+            <span class="badge badge-corrected">Corrected by Agent</span>
+            {% endif %}
+            <span class="badge {% if ticket.queue == 'Triage' %}badge-queue-triage{% else %}badge-queue{% endif %}">
+                {{ ticket.queue }}
+            </span>
+        </div>
     </div>
 
     <dl class="detail-grid">
@@ -34,16 +41,24 @@
             <dd>{{ ticket.script | title }}</dd>
         </div>
         <div>
-            <dt>Category</dt>
+            <dt>Current Category</dt>
             <dd>{{ ticket.category }}</dd>
         </div>
         <div>
-            <dt>Urgency</dt>
+            <dt>Current Urgency</dt>
             <dd><span class="badge badge-urgency-{{ ticket.urgency }}">{{ ticket.urgency }}</span></dd>
         </div>
         <div>
-            <dt>Confidence</dt>
+            <dt>Overall Confidence</dt>
             <dd class="mono">{{ "%.2f"|format(ticket.confidence) }}</dd>
+        </div>
+        <div>
+            <dt>Category / Urgency Confidence</dt>
+            <dd class="mono">
+                {{ "%.2f"|format(ticket.category_confidence if ticket.category_confidence is not none else ticket.confidence) }}
+                /
+                {{ "%.2f"|format(ticket.urgency_confidence if ticket.urgency_confidence is not none else ticket.confidence) }}
+            </dd>
         </div>
         <div>
             <dt>Created Time</dt>
@@ -51,9 +66,110 @@
         </div>
     </dl>
 
+    <div class="prediction-box">
+        <h2>Original AI Prediction</h2>
+        <div class="prediction-items">
+            <span><strong>Category:</strong> {{ ticket.predicted_category or ticket.category }}</span>
+            <span><strong>Urgency:</strong> {{ ticket.predicted_urgency or ticket.urgency }}</span>
+            <span><strong>Queue:</strong> {{ ticket.predicted_queue or ticket.queue }}</span>
+        </div>
+    </div>
+
     <div class="message-box">
         <h2>Original Message</h2>
         <p class="message-body">{{ ticket.message }}</p>
     </div>
+</section>
+
+<section class="card section-spacer">
+    <h2>Agent Classification &amp; Routing Correction</h2>
+    <p class="subtitle">Override category, urgency, or queue. Original AI predictions remain preserved below.</p>
+
+    {% if correction_errors %}
+    <div class="alert alert-error" role="alert">
+        <strong>Could not save correction:</strong>
+        <ul>
+            {% for err in correction_errors %}
+            <li>{{ err }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form action="/agent/tickets/{{ ticket.id }}/correction" method="post" class="inline-grid-form">
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                {% for cat in valid_categories %}
+                <option value="{{ cat }}" {% if correction_form.category == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="urgency">Urgency</label>
+            <select id="urgency" name="urgency">
+                {% for urg in valid_urgencies %}
+                <option value="{{ urg }}" {% if correction_form.urgency == urg %}selected{% endif %}>{{ urg }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="queue">Queue</label>
+            <select id="queue" name="queue">
+                {% for q in valid_queues %}
+                <option value="{{ q }}" {% if correction_form.queue == q %}selected{% endif %}>{{ q }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group form-span-full">
+            <label for="reason">Correction Note (optional)</label>
+            <input type="text" id="reason" name="reason" maxlength="255" value="{{ correction_form.reason }}" placeholder="Why was this corrected?">
+        </div>
+
+        <div class="form-span-full">
+            <button type="submit" class="btn btn-primary">Save Correction</button>
+        </div>
+    </form>
+</section>
+
+<section class="card section-spacer">
+    <div class="section-header">
+        <h2>Correction History</h2>
+        <span class="muted">{{ accuracy_report.message }}</span>
+    </div>
+
+    {% if corrections %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>Agent</th>
+                    <th>Category</th>
+                    <th>Urgency</th>
+                    <th>Queue</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in corrections %}
+                <tr>
+                    <td class="mono nowrap">{{ item.created_at | format_utc }}</td>
+                    <td class="mono">{{ item.agent_id }}</td>
+                    <td>{{ item.original_category }} &rarr; <strong>{{ item.corrected_category }}</strong></td>
+                    <td>{{ item.original_urgency }} &rarr; <strong>{{ item.corrected_urgency }}</strong></td>
+                    <td>{{ item.original_queue }} &rarr; <strong>{{ item.corrected_queue }}</strong></td>
+                    <td>{{ item.reason or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="muted">No corrections have been recorded for this ticket.</p>
+    {% endif %}
 </section>
 {% endblock %}

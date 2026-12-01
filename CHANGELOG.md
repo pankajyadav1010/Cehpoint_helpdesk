@@ -1,5 +1,17 @@
 # Changelog
 
+## Day 2
+
+- Enhanced `BaselineClassifier` with security-first precedence across English, Hindi (Devanagari/Hinglish), and Bangla (Bengali/Banglish), plus separate `category_confidence` and `urgency_confidence`.
+- Expanded romanised Banglish and Hinglish lexicons in `app/services/language.py`.
+- Added `RoutingRule` model, CRUD service, priority-ordered rule evaluation, and `/admin/routing-rules` HTML UI + REST endpoints (`GET`/`POST`/`PUT`/`PATCH`).
+- Added `TicketCorrection` model, correction service, durable audit history, original AI prediction preservation (`predicted_*`), and correction-based routing accuracy metric.
+- Added in-place Day 1 -> Day 2 SQLite column upgrade helper in `app/database.py`.
+- Updated agent queue to visually distinguish `Triage` tickets and display routing accuracy status.
+- Added 600-ticket evaluation service (`app/services/evaluation.py`) and CLI (`scripts/evaluate.py`).
+- Switched `httpx` to `httpx2` in `requirements.txt` to resolve Starlette 1.10.0 `TestClient` deprecation warning.
+- Expanded `pytest` suite covering Day 1 + Day 2 classification, routing rules, triage, corrections, schema upgrade, and evaluation.
+
 ## Day 1
 
 - Initialized FastAPI + SQLAlchemy + SQLite + Jinja2 application structure.

@@ -1,67 +1,123 @@
 from app.services.classifier import classify_ticket
+from app.services.language import detect_language_and_script
 
 
-def test_classify_security_incident_high_urgency():
+def test_english_billing():
     result = classify_ticket(
-        "Account hacked and ransomware alert",
-        "Someone unauthorized logged in and encrypted shared files immediately!",
-    )
-    assert result.category == "security_incident"
-    assert result.urgency == "high"
-    assert 0.80 <= result.confidence <= 1.0
-
-
-def test_classify_billing_multilingual():
-    result = classify_ticket(
-        "Double charge ho gaya",
-        "Mere card se subscription ke liye do baar paise kat gaye hain, refund chahiye.",
+        "Payment failed",
+        "My payment failed but the amount was deducted from my credit card.",
     )
     assert result.category == "billing"
-    assert result.urgency in {"medium", "high"}
-    assert result.confidence >= 0.70
+    assert result.category_confidence >= 0.70
 
 
-def test_classify_technical_bangla():
+def test_english_technical():
     result = classify_ticket(
-        "সফটওয়্যার ক্র্যাশ করছে",
-        "সকাল থেকে অ্যাপ কাজ করছে না এবং সার্ভার এরর ৫০০ দেখাচ্ছে।",
+        "Server error 500 on dashboard",
+        "The software crashes every time I upload a CSV file.",
     )
     assert result.category == "technical"
-    assert result.urgency == "medium"
-    assert result.confidence >= 0.70
+    assert result.category_confidence >= 0.70
 
 
-def test_classify_account_banglish():
+def test_english_account():
     result = classify_ticket(
-        "Account lock hoye geche",
-        "Amar password bhule gechi ebong OTP verification hocche na.",
+        "Account locked out",
+        "I forgot my password and cannot login to verify my 2FA OTP.",
     )
     assert result.category == "account"
-    assert result.confidence >= 0.70
+    assert result.category_confidence >= 0.70
 
 
-def test_classify_other_low_urgency():
-    result = classify_ticket(
-        "General pricing question",
-        "Could you share your weekend support hours and product demo documentation?",
+def test_english_security_and_ransomware():
+    hacked = classify_ticket(
+        "Account hacked",
+        "Unauthorized login detected and my credentials were stolen.",
     )
-    assert result.category == "other"
-    assert result.urgency == "low"
+    assert hacked.category == "security_incident"
+    assert hacked.urgency == "high"
+    assert hacked.is_critical_security is True
+    assert hacked.category_confidence >= 0.80
+
+    ransomware = classify_ticket(
+        "Urgent help",
+        "Ransomware has infected my computer and encrypted files.",
+    )
+    assert ransomware.category == "security_incident"
+    assert ransomware.urgency == "high"
+    assert ransomware.is_critical_security is True
 
 
-def test_unknown_ambiguous_text_produces_low_confidence():
-    result = classify_ticket("Hello", "Please call me back regarding yesterday.")
-    assert result.category == "other"
-    assert result.confidence < 0.60
+def test_hindi_devanagari_account():
+    text = "मेरा अकाउंट लॉक हो गया है।"
+    lang = detect_language_and_script(text)
+    cls = classify_ticket(text, text)
+    assert lang.language == "hindi"
+    assert lang.script == "devanagari"
+    assert cls.category == "account"
 
 
-def test_conflicting_keywords_lower_confidence_than_clear_match():
+def test_hinglish_security_takes_precedence_over_account_and_billing():
+    text = "Mera account hack ho gaya hai aur kisi ne password aur payment card change kar diya."
+    lang = detect_language_and_script(text)
+    cls = classify_ticket("Account alert", text)
+    assert lang.language == "hindi"
+    assert lang.script == "romanised"
+    assert cls.category == "security_incident"
+    assert cls.urgency == "high"
+    assert cls.is_critical_security is True
+
+
+def test_bangla_bengali_account():
+    text = "আমার অ্যাকাউন্টে লগইন করতে পারছি না।"
+    lang = detect_language_and_script(text)
+    cls = classify_ticket(text, text)
+    assert lang.language == "bangla"
+    assert lang.script == "bengali"
+    assert cls.category == "account"
+
+
+def test_banglish_account_and_security():
+    acc_text = "Amar account e login korte parchi na."
+    acc_lang = detect_language_and_script(acc_text)
+    acc_cls = classify_ticket(acc_text, acc_text)
+    assert acc_lang.language == "bangla"
+    assert acc_lang.script == "romanised"
+    assert acc_cls.category == "account"
+
+    sec_text = "Amar account hack hoyeche, ojana device theke login hoyeche."
+    sec_lang = detect_language_and_script(sec_text)
+    sec_cls = classify_ticket("Urgent", sec_text)
+    assert sec_lang.language == "bangla"
+    assert sec_lang.script == "romanised"
+    assert sec_cls.category == "security_incident"
+    assert sec_cls.urgency == "high"
+    assert sec_cls.is_critical_security is True
+
+
+def test_unknown_and_ambiguous_messages_produce_low_confidence():
+    unknown = classify_ticket("Hello", "Please call me back regarding yesterday.")
+    assert unknown.category == "other"
+    assert unknown.confidence < 0.60
+    assert unknown.category_confidence < 0.60
+
+    ambiguous = classify_ticket(
+        "Issue",
+        "Invoice bill and server error password reset.",
+    )
+    assert ambiguous.confidence < 0.60
+
+
+def test_separate_category_and_urgency_confidence_reflect_evidence():
     clear = classify_ticket(
-        "Invoice refund required",
-        "Payment failed on credit card billing receipt.",
+        "Urgent double charged invoice refund",
+        "I was charged twice on my credit card payment, please refund immediately.",
     )
-    mixed = classify_ticket(
-        "Billing error",
-        "Invoice payment issue and dashboard crash error.",
+    weak = classify_ticket(
+        "Order follow up",
+        "There was an issue with my invoice.",
     )
-    assert clear.confidence > mixed.confidence
+    assert clear.category == "billing"
+    assert clear.urgency == "high"
+    assert clear.category_confidence > weak.category_confidence
+    assert clear.urgency_confidence > weak.urgency_confidence

@@ -62,6 +62,11 @@ class TicketRead(BaseModel):
     category: str
     urgency: str
     confidence: float
+    category_confidence: float | None = None
+    urgency_confidence: float | None = None
+    predicted_category: str | None = None
+    predicted_urgency: str | None = None
+    predicted_queue: str | None = None
     queue: str
     created_at: datetime
     updated_at: datetime

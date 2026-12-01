@@ -2,11 +2,13 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import get_settings
 from app.database import init_db
+from app.routers.admin import router as admin_router
 from app.routers.agent import router as agent_router
 from app.routers.public import router as public_router
 from app.web import render_error
@@ -18,6 +20,15 @@ async def lifespan(_app: FastAPI):
     yield
 
 
+def _prefers_json(request: Request) -> bool:
+    accept = request.headers.get("accept", "")
+    content_type = request.headers.get("content-type", "")
+    return (
+        ("application/json" in accept and "text/html" not in accept)
+        or "application/json" in content_type
+    )
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
     app = FastAPI(title=settings.app_title, lifespan=lifespan)
@@ -27,14 +38,20 @@ def create_app() -> FastAPI:
 
     app.include_router(public_router)
     app.include_router(agent_router)
+    app.include_router(admin_router)
 
     @app.exception_handler(StarletteHTTPException)
     async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+        if _prefers_json(request):
+            return JSONResponse(
+                status_code=exc.status_code,
+                content={"detail": exc.detail},
+            )
         title = "Page Not Found" if exc.status_code == 404 else "Request Error"
         message = (
             "The page you requested could not be found."
             if exc.status_code == 404
-            else "Your request could not be processed."
+            else str(exc.detail or "Your request could not be processed.")
         )
         return render_error(request, exc.status_code, title, message)
 
@@ -42,6 +59,11 @@ def create_app() -> FastAPI:
     async def validation_exception_handler(
         request: Request, _exc: RequestValidationError
     ):
+        if _prefers_json(request):
+            return JSONResponse(
+                status_code=422,
+                content={"detail": "Validation failed for request parameters."},
+            )
         return render_error(
             request,
             400,
@@ -51,6 +73,11 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, _exc: Exception):
+        if _prefers_json(request):
+            return JSONResponse(
+                status_code=500,
+                content={"detail": "An unexpected internal error occurred."},
+            )
         return render_error(
             request,
             500,

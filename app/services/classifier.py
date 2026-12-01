@@ -5,11 +5,14 @@ from typing import Protocol
 
 @dataclass(frozen=True)
 class ClassificationResult:
-    """Predicted ticket category, urgency level, and confidence score."""
+    """Predicted ticket category, urgency level, and evidence-based confidences."""
 
     category: str
     urgency: str
     confidence: float
+    category_confidence: float
+    urgency_confidence: float
+    is_critical_security: bool = False
 
 
 class TicketClassifier(Protocol):
@@ -18,44 +21,65 @@ class TicketClassifier(Protocol):
     def classify(self, subject: str, message: str) -> ClassificationResult: ...
 
 
+# Strong security indicators across English, Hindi (Devanagari/Hinglish),
+# and Bangla (Bengali/Banglish). Any clear match triggers high-priority security routing.
+_CRITICAL_SECURITY_RULES: tuple[tuple[str, float], ...] = (
+    ("hacked", 2.5),
+    ("hack", 2.2),
+    ("ransomware", 2.8),
+    ("malware", 2.6),
+    ("infected", 1.8),
+    ("data breach", 2.8),
+    ("breach", 2.4),
+    ("compromised", 2.5),
+    ("account takeover", 2.6),
+    ("unauthorized", 2.2),
+    ("unauthorized access", 2.6),
+    ("unauthorized login", 2.6),
+    ("stolen", 2.0),
+    ("stolen credentials", 2.6),
+    ("phishing", 2.2),
+    ("suspicious login", 2.4),
+    ("unknown login", 2.4),
+    ("unknown device", 2.2),
+    ("encrypted files", 2.4),
+    ("fraud", 2.0),
+    ("scam", 1.8),
+    ("chori", 2.0),
+    ("ojana login", 2.4),
+    ("ojana device", 2.2),
+    ("sondehojonok", 2.0),
+    ("protarona", 2.0),
+    ("हैक", 2.5),
+    ("रैंसमवेयर", 2.8),
+    ("मैलवेयर", 2.6),
+    ("अनधिकृत", 2.4),
+    ("संदिग्ध लॉगिन", 2.4),
+    ("अज्ञात लॉगिन", 2.4),
+    ("संदिग्ध गतिविधि", 2.2),
+    ("फ्रॉड", 2.0),
+    ("चोरी", 2.0),
+    ("धोखाधड़ी", 2.0),
+    ("হ্যাক", 2.5),
+    ("র‍্যানসমওয়্যার", 2.8),
+    ("ম্যালওয়্যার", 2.6),
+    ("অননুমোদিত", 2.4),
+    ("সন্দেহজনক লগইন", 2.4),
+    ("অজানা লগইন", 2.4),
+    ("অজানা ডিভাইস", 2.2),
+    ("সন্দেহজনক কার্যকলাপ", 2.2),
+    ("প্রতারণা", 2.0),
+    ("চুরি", 2.0),
+)
+
 # (pattern, weight). ASCII patterns match on word boundaries; Indic patterns match substrings
 # to handle inflectional suffixes and combining vowel marks cleanly.
 _CATEGORY_RULES: dict[str, tuple[tuple[str, float], ...]] = {
-    "security_incident": (
-        ("hacked", 2.2),
-        ("hack", 2.0),
-        ("ransomware", 2.5),
-        ("breach", 2.2),
-        ("unauthorized", 2.0),
-        ("phishing", 2.0),
-        ("malware", 2.0),
-        ("compromised", 2.0),
-        ("stolen", 1.8),
-        ("scam", 1.6),
-        ("fraud", 1.8),
-        ("suspicious", 1.5),
-        ("unknown device", 1.8),
-        ("unknown login", 1.8),
-        ("chori", 1.8),
-        ("ojana", 1.4),
-        ("protarona", 1.8),
-        ("sondehojonok", 1.6),
+    "security_incident": _CRITICAL_SECURITY_RULES
+    + (
         ("security", 1.2),
-        ("alert", 1.0),
-        ("हैक", 2.2),
-        ("रैंसमवेयर", 2.5),
-        ("फ्रॉड", 1.8),
-        ("चोरी", 1.8),
-        ("संदिग्ध", 1.6),
-        ("अनधिकृत", 2.0),
+        ("alert", 0.8),
         ("सुरक्षा", 1.2),
-        ("হ্যাক", 2.2),
-        ("র‍্যানসমওয়্যার", 2.5),
-        ("প্রতারণা", 1.8),
-        ("চুরি", 1.8),
-        ("সন্দেহজনক", 1.6),
-        ("অননুমোদিত", 2.0),
-        ("অজানা", 1.4),
         ("নিরাপত্তা", 1.2),
     ),
     "billing": (
@@ -84,7 +108,6 @@ _CATEGORY_RULES: dict[str, tuple[tuple[str, float], ...]] = {
         ("charge", 1.2),
         ("renewal", 1.5),
         ("renew", 1.4),
-        ("plan", 1.0),
         ("भुगतान", 2.0),
         ("रिफंड", 2.0),
         ("इनवॉइस", 2.0),
@@ -166,7 +189,7 @@ _CATEGORY_RULES: dict[str, tuple[tuple[str, float], ...]] = {
         ("username", 1.6),
         ("deactivate", 1.6),
         ("reset", 1.4),
-        ("account", 1.2),
+        ("account", 1.1),
         ("khata", 1.3),
         ("bhul gaya", 1.5),
         ("bhule gechi", 1.5),
@@ -178,7 +201,7 @@ _CATEGORY_RULES: dict[str, tuple[tuple[str, float], ...]] = {
         ("वेरिफिकेशन", 1.6),
         ("प्रोफाइल", 1.5),
         ("खाता", 1.3),
-        ("अकाउंट", 1.2),
+        ("अकाउंट", 1.1),
         ("পাসওয়ার্ড", 2.0),
         ("লগইন", 1.8),
         ("লক", 1.8),
@@ -186,139 +209,154 @@ _CATEGORY_RULES: dict[str, tuple[tuple[str, float], ...]] = {
         ("ওটিপি", 1.6),
         ("ভেরিফিকেশন", 1.6),
         ("প্রোফাইল", 1.5),
-        ("অ্যাকাউন্ট", 1.2),
+        ("অ্যাকাউন্ট", 1.1),
+    ),
+    "other": (
+        ("general question", 2.2),
+        ("general inquiry", 2.2),
+        ("feature suggestion", 2.2),
+        ("feature request", 2.2),
+        ("support hours", 2.0),
+        ("partnership", 2.0),
+        ("feedback", 1.8),
+        ("suggestion", 1.8),
+        ("pricing", 1.8),
+        ("demo", 1.8),
+        ("documentation", 1.8),
+        ("onboarding", 1.6),
+        ("hours", 1.3),
+        ("inquiry", 1.6),
+        ("enquiry", 1.6),
+        ("question", 1.4),
+        ("jankari", 1.6),
+        ("sawal", 1.6),
+        ("puchna", 1.6),
+        ("sujhav", 1.8),
+        ("tothyo", 1.6),
+        ("proshno", 1.6),
+        ("motamot", 1.8),
+        ("poramorsho", 1.8),
+        ("जानकारी", 1.6),
+        ("सवाल", 1.6),
+        ("पूछना", 1.6),
+        ("सुझाव", 1.8),
+        ("फीडबैक", 1.8),
+        ("डेमो", 1.8),
+        ("पूछताछ", 1.8),
+        ("তথ্য", 1.6),
+        ("প্রশ্ন", 1.6),
+        ("মতামত", 1.8),
+        ("পরামর্শ", 1.8),
+        ("ডেমো", 1.8),
     ),
 }
 
-_OTHER_MARKERS: tuple[str, ...] = (
-    "question",
-    "inquiry",
-    "enquiry",
-    "feedback",
-    "suggestion",
-    "feature request",
-    "pricing",
-    "demo",
-    "hours",
-    "partnership",
-    "documentation",
-    "general",
-    "jankari",
-    "sawal",
-    "puchna",
-    "sujhav",
-    "tothyo",
-    "proshno",
-    "jante",
-    "motamot",
-    "poramorsho",
-    "जानकारी",
-    "सवाल",
-    "पूछना",
-    "सुझाव",
-    "फीडबैक",
-    "डेमो",
-    "তথ্য",
-    "প্রশ্ন",
-    "জানতে",
-    "মতামত",
-    "পরামর্শ",
-    "ডেমো",
+_HIGH_URGENCY_RULES: tuple[tuple[str, float], ...] = (
+    ("urgent", 2.2),
+    ("urgently", 2.2),
+    ("immediately", 2.2),
+    ("asap", 2.2),
+    ("emergency", 2.4),
+    ("critical", 2.2),
+    ("outage", 2.2),
+    ("crashes", 1.8),
+    ("crash", 1.6),
+    ("blocking", 1.8),
+    ("locked out", 2.0),
+    ("account locked", 2.0),
+    ("double charged", 2.2),
+    ("charged twice", 2.2),
+    ("do baar", 2.0),
+    ("dui bar", 2.0),
+    ("turant", 2.2),
+    ("ekhoni", 2.2),
+    ("taratari", 2.0),
+    ("jaldi", 1.8),
+    ("ekdom kaj korche na", 2.0),
+    ("तुरंत", 2.2),
+    ("जल्दी", 1.8),
+    ("जरूरी", 2.0),
+    ("दो बार", 2.0),
+    ("बार-बार क्रैश", 2.0),
+    ("जरुरी", 2.0),
+    ("জরুরি", 2.2),
+    ("তাড়াতাড়ি", 2.0),
+    ("এখনি", 2.2),
+    ("দুইবার", 2.0),
 )
 
-_HIGH_URGENCY_MARKERS: tuple[str, ...] = (
-    "urgent",
-    "immediately",
-    "asap",
-    "emergency",
-    "critical",
-    "hacked",
-    "hack",
-    "ransomware",
-    "breach",
-    "unauthorized",
-    "compromised",
-    "stolen",
-    "fraud",
-    "outage",
-    "down",
-    "locked out",
-    "account locked",
-    "double charged",
-    "charged twice",
-    "turant",
-    "ekhoni",
-    "taratari",
-    "jaldi",
-    "chori",
-    "तुरंत",
-    "जल्दी",
-    "जरूरी",
-    "हैक",
-    "रैंसमवेयर",
-    "फ्रॉड",
-    "চুরি",
-    "জরুরি",
-    "তাড়াতাড়ি",
-    "এখনি",
-    "হ্যাক",
-    "র‍্যানসমওয়্যার",
-    "প্রতারণা",
+_MEDIUM_URGENCY_RULES: tuple[tuple[str, float], ...] = (
+    ("failed", 1.6),
+    ("fail", 1.5),
+    ("error", 1.5),
+    ("not working", 1.6),
+    ("issue", 1.3),
+    ("problem", 1.3),
+    ("unable", 1.4),
+    ("refund", 1.4),
+    ("invoice", 1.2),
+    ("delay", 1.3),
+    ("pending", 1.4),
+    ("timeout", 1.5),
+    ("reset", 1.4),
+    ("hang", 1.4),
+    ("dikkat", 1.4),
+    ("samasya", 1.4),
+    ("somossa", 1.4),
+    ("parchina", 1.5),
+    ("parchi na", 1.5),
+    ("kaj korche na", 1.5),
+    ("load nahi", 1.4),
+    ("दिक्कत", 1.4),
+    ("समस्या", 1.4),
+    ("नहीं", 1.2),
+    ("फेल", 1.5),
+    ("সমস্যা", 1.4),
+    ("কাজ করছে না", 1.5),
+    ("ব্যর্থ", 1.5),
+    ("পারছি না", 1.5),
 )
 
-_MEDIUM_URGENCY_MARKERS: tuple[str, ...] = (
-    "failed",
-    "error",
-    "not working",
-    "issue",
-    "problem",
-    "unable",
-    "refund",
-    "invoice",
-    "delay",
-    "pending",
-    "crash",
-    "reset",
-    "dikkat",
-    "samasya",
-    "somossa",
-    "parchina",
-    "kaj korche na",
-    "दिक्कत",
-    "समस्या",
-    "नहीं",
-    "সমস্যা",
-    "কাজ করছে না",
+_LOW_URGENCY_RULES: tuple[tuple[str, float], ...] = (
+    ("question", 1.6),
+    ("how to", 1.6),
+    ("information", 1.5),
+    ("feedback", 1.8),
+    ("suggestion", 1.8),
+    ("feature request", 1.8),
+    ("demo", 1.6),
+    ("pricing", 1.5),
+    ("hours", 1.4),
+    ("slow", 1.5),
+    ("minor", 1.6),
+    ("thoda", 1.5),
+    ("choto", 1.6),
+    ("update profile", 1.8),
+    ("change email", 1.6),
+    ("jankari", 1.6),
+    ("sawal", 1.5),
+    ("puchna", 1.5),
+    ("sujhav", 1.8),
+    ("tothyo", 1.6),
+    ("proshno", 1.5),
+    ("motamot", 1.8),
+    ("poramorsho", 1.8),
+    ("जानकारी", 1.6),
+    ("सवाल", 1.5),
+    ("पूछना", 1.5),
+    ("सुझाव", 1.8),
+    ("छोटे", 1.6),
+    ("बदलना", 1.5),
+    ("তথ্য", 1.6),
+    ("প্রশ্ন", 1.5),
+    ("মতামত", 1.8),
+    ("পরামর্শ", 1.8),
+    ("ছোট", 1.6),
+    ("পরিবর্তন", 1.5),
+    ("জানতে", 1.5),
 )
 
-_LOW_URGENCY_MARKERS: tuple[str, ...] = (
-    "question",
-    "how to",
-    "information",
-    "feedback",
-    "suggestion",
-    "feature request",
-    "demo",
-    "pricing",
-    "hours",
-    "jankari",
-    "sawal",
-    "puchna",
-    "sujhav",
-    "tothyo",
-    "proshno",
-    "jante",
-    "जानकारी",
-    "सवाल",
-    "पूछना",
-    "सुझाव",
-    "তথ্য",
-    "প্রশ্ন",
-    "জানতে",
-    "মতামত",
-)
-
-_TIE_PRIORITY = ("security_incident", "account", "billing", "technical")
+_PRIORITY_ORDER = ("security_incident", "account", "billing", "technical", "other")
 
 
 def _matches(pattern: str, text_lower: str) -> bool:
@@ -333,17 +371,41 @@ def _score_patterns(patterns: tuple[tuple[str, float], ...], text_lower: str) ->
 
 
 class BaselineClassifier:
-    """Deterministic keyword-and-rule classifier for Day 1 baseline routing."""
+    """Deterministic, security-first keyword/rule classifier."""
 
     def classify(self, subject: str, message: str) -> ClassificationResult:
         subject_lower = subject.lower()
         body_lower = message.lower()
         combined = f"{subject_lower}\n{body_lower}"
 
+        critical_sec_score = _score_patterns(_CRITICAL_SECURITY_RULES, combined)
+        critical_subject_bonus = 0.25 * _score_patterns(
+            _CRITICAL_SECURITY_RULES, subject_lower
+        )
+        total_critical_sec = critical_sec_score + critical_subject_bonus
+
+        if total_critical_sec >= 1.5:
+            cat_conf = round(
+                min(0.98, max(0.82, 0.55 + 0.43 * (total_critical_sec / (total_critical_sec + 1.0)))),
+                2,
+            )
+            high_score = _score_patterns(_HIGH_URGENCY_RULES, combined) + total_critical_sec
+            urg_conf = round(
+                min(0.97, max(0.84, 0.55 + 0.42 * (high_score / (high_score + 1.0)))),
+                2,
+            )
+            return ClassificationResult(
+                category="security_incident",
+                urgency="high",
+                confidence=cat_conf,
+                category_confidence=cat_conf,
+                urgency_confidence=urg_conf,
+                is_critical_security=True,
+            )
+
         scores: dict[str, float] = {}
         for category, rules in _CATEGORY_RULES.items():
             body_score = _score_patterns(rules, combined)
-            # Matches in the subject line carry modest extra signal.
             subject_bonus = 0.25 * _score_patterns(rules, subject_lower)
             scores[category] = body_score + subject_bonus
 
@@ -351,48 +413,65 @@ class BaselineClassifier:
         total_score = sum(scores.values())
 
         if max_score <= 0.0:
-            other_hits = sum(1 for marker in _OTHER_MARKERS if _matches(marker, combined))
             category = "other"
-            confidence = round(min(0.75, 0.52 + 0.08 * other_hits), 2) if other_hits > 0 else 0.40
+            category_confidence = 0.38
         else:
-            # Deterministic tie-break using security-first priority order.
             category = max(
-                _TIE_PRIORITY,
-                key=lambda cat: (scores[cat], -_TIE_PRIORITY.index(cat)),
+                _PRIORITY_ORDER,
+                key=lambda cat: (scores[cat], -_PRIORITY_ORDER.index(cat)),
             )
-            strength = max_score / (max_score + 1.2)
+            strength = max_score / (max_score + 1.1)
             purity = max_score / total_score if total_score > 0 else 1.0
-            raw_confidence = 0.55 * strength + 0.45 * purity
-            confidence = round(min(0.96, max(0.35, raw_confidence)), 2)
+            raw_confidence = 0.52 * strength + 0.48 * purity
+            category_confidence = round(min(0.96, max(0.35, raw_confidence)), 2)
 
-        urgency = self._classify_urgency(category, combined)
+        urgency, urgency_confidence = self._classify_urgency(category, combined)
         return ClassificationResult(
             category=category,
             urgency=urgency,
-            confidence=confidence,
+            confidence=category_confidence,
+            category_confidence=category_confidence,
+            urgency_confidence=urgency_confidence,
+            is_critical_security=False,
         )
 
-    def _classify_urgency(self, category: str, text_lower: str) -> str:
-        high_hits = sum(1 for m in _HIGH_URGENCY_MARKERS if _matches(m, text_lower))
-        medium_hits = sum(1 for m in _MEDIUM_URGENCY_MARKERS if _matches(m, text_lower))
-        low_hits = sum(1 for m in _LOW_URGENCY_MARKERS if _matches(m, text_lower))
+    def _classify_urgency(self, category: str, text_lower: str) -> tuple[str, float]:
+        high_score = _score_patterns(_HIGH_URGENCY_RULES, text_lower)
+        medium_score = _score_patterns(_MEDIUM_URGENCY_RULES, text_lower)
+        low_score = _score_patterns(_LOW_URGENCY_RULES, text_lower)
 
-        if high_hits > 0:
-            return "high"
-        if category == "security_incident":
-            return "high"
-        if low_hits > medium_hits and category == "other":
-            return "low"
-        if medium_hits > 0 or category in {"billing", "technical", "account"}:
-            if low_hits >= 2 and medium_hits == 0:
-                return "low"
-            return "medium"
-        return "low"
+        total = high_score + medium_score + low_score
+        if total <= 0.0:
+            if category == "security_incident":
+                return "high", 0.72
+            if category in {"billing", "technical", "account"}:
+                return "medium", 0.55
+            return "low", 0.55
+
+        if high_score > 0.0 and high_score >= max(medium_score, low_score):
+            winning, urgency = high_score, "high"
+            # Adjacent medium terms (e.g. "invoice", "refund") often co-occur with
+            # urgent escalations rather than contradicting them; weight low_score fully.
+            effective_total = high_score + low_score + 0.25 * medium_score
+        elif low_score > medium_score:
+            winning, urgency = low_score, "low"
+            effective_total = total
+        elif medium_score > 0.0:
+            winning, urgency = medium_score, "medium"
+            effective_total = total
+        else:
+            winning, urgency = low_score, "low"
+            effective_total = total
+
+        strength = winning / (winning + 1.0)
+        purity = winning / effective_total
+        urg_conf = round(min(0.96, max(0.42, 0.52 * strength + 0.48 * purity)), 2)
+        return urgency, urg_conf
 
 
 _DEFAULT_CLASSIFIER = BaselineClassifier()
 
 
 def classify_ticket(subject: str, message: str) -> ClassificationResult:
-    """Classify a ticket using the default Day 1 baseline classifier."""
+    """Classify a ticket using the default Day 2 baseline classifier."""
     return _DEFAULT_CLASSIFIER.classify(subject, message)

@@ -74,6 +74,10 @@ body {
     padding: 24px;
 }
 
+.section-spacer {
+    margin-top: 20px;
+}
+
 .form-card,
 .confirmation-card,
 .error-card {
@@ -91,6 +95,11 @@ h1 {
     color: var(--muted);
 }
 
+.accuracy-note {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+}
+
 .form-group {
     margin-bottom: 16px;
 }
@@ -103,6 +112,8 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="number"],
+select,
 textarea {
     width: 100%;
     padding: 10px 12px;
@@ -114,9 +125,32 @@ textarea {
 }
 
 input:focus,
+select:focus,
 textarea:focus {
     outline: 2px solid #93c5fd;
     border-color: var(--primary);
+}
+
+.inline-grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.form-span-full {
+    grid-column: 1 / -1;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.checkbox-label input {
+    width: auto;
 }
 
 .field-error {
@@ -149,6 +183,11 @@ textarea:focus {
     text-decoration: none;
     cursor: pointer;
     border: 1px solid transparent;
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 0.84rem;
 }
 
 .btn-primary {
@@ -193,6 +232,12 @@ textarea:focus {
     margin-bottom: 16px;
 }
 
+.header-badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
 .table-wrap {
     overflow-x: auto;
 }
@@ -215,6 +260,10 @@ th {
     background: #f9fafb;
     font-weight: 600;
     white-space: nowrap;
+}
+
+.row-triage {
+    background: #fffbeb;
 }
 
 .subject-cell {
@@ -243,6 +292,27 @@ th {
     color: #1e40af;
 }
 
+.badge-queue-triage {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+.badge-corrected {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.badge-status-enabled {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.badge-status-disabled {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
 .badge-urgency-high {
     background: #fee2e2;
     color: #991b1b;
@@ -256,6 +326,25 @@ th {
 .badge-urgency-low {
     background: #ecfdf5;
     color: #065f46;
+}
+
+.condition-chip {
+    display: inline-block;
+    background: #f3f4f6;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.8rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    margin: 2px 4px 2px 0;
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+.inline-form {
+    display: inline;
 }
 
 .pagination {
@@ -290,6 +379,26 @@ th {
 
 .detail-grid dd {
     margin: 4px 0 0;
+}
+
+.prediction-box {
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+}
+
+.prediction-box h2 {
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+}
+
+.prediction-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.92rem;
 }
 
 .message-box {

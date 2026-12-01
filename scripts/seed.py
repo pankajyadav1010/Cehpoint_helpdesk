@@ -55,7 +55,16 @@ def seed_database(reset: bool = False) -> int:
         for idx, item in enumerate(records):
             cls_result = classify_ticket(item["subject"], item["message"])
             confidence = cls_result.confidence
-            queue = select_queue(item["category"], confidence)
+            queue = select_queue(
+                item["category"],
+                confidence,
+                urgency=item["urgency"],
+                language=item["language"],
+                is_critical_security=(
+                    item["category"] == "security_incident"
+                    and cls_result.is_critical_security
+                ),
+            )
             created_at = base_time + timedelta(minutes=15 * idx)
 
             ticket = Ticket(
@@ -70,6 +79,11 @@ def seed_database(reset: bool = False) -> int:
                 category=item["category"],
                 urgency=item["urgency"],
                 confidence=confidence,
+                category_confidence=cls_result.category_confidence,
+                urgency_confidence=cls_result.urgency_confidence,
+                predicted_category=item["category"],
+                predicted_urgency=item["urgency"],
+                predicted_queue=queue,
                 queue=queue,
                 created_at=created_at,
                 updated_at=created_at,

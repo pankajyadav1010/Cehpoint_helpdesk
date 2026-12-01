@@ -23,7 +23,18 @@ def create_ticket(
         if classifier is not None
         else classify_ticket(payload.subject, payload.message)
     )
-    queue = select_queue(cls_result.category, cls_result.confidence)
+    is_critical_sec = getattr(cls_result, "is_critical_security", False)
+    cat_conf = getattr(cls_result, "category_confidence", cls_result.confidence)
+    urg_conf = getattr(cls_result, "urgency_confidence", cls_result.confidence)
+
+    queue = select_queue(
+        cls_result.category,
+        cls_result.confidence,
+        urgency=cls_result.urgency,
+        language=lang_result.language,
+        is_critical_security=is_critical_sec,
+        db=db,
+    )
 
     now = datetime.now(timezone.utc)
     # Use a temporary unique placeholder so ticket_number stays NOT NULL UNIQUE
@@ -40,6 +51,11 @@ def create_ticket(
         category=cls_result.category,
         urgency=cls_result.urgency,
         confidence=cls_result.confidence,
+        category_confidence=cat_conf,
+        urgency_confidence=urg_conf,
+        predicted_category=cls_result.category,
+        predicted_urgency=cls_result.urgency,
+        predicted_queue=queue,
         queue=queue,
         created_at=now,
         updated_at=now,

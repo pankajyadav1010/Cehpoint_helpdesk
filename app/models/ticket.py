@@ -1,8 +1,12 @@
 from datetime import datetime, timezone
+from typing import TYPE_CHECKING
 from sqlalchemy import DateTime, Float, Index, Integer, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
+
+if TYPE_CHECKING:
+    from app.models.ticket_correction import TicketCorrection
 
 
 def utc_now() -> datetime:
@@ -33,12 +37,23 @@ class Ticket(Base):
     category: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
     urgency: Mapped[str] = mapped_column(String(16), index=True, nullable=False)
     confidence: Mapped[float] = mapped_column(Float, nullable=False)
+    category_confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    urgency_confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    predicted_category: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    predicted_urgency: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    predicted_queue: Mapped[str | None] = mapped_column(String(32), nullable=True)
     queue: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now, index=True, nullable=False
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False
+    )
+
+    corrections: Mapped[list["TicketCorrection"]] = relationship(
+        back_populates="ticket",
+        order_by="TicketCorrection.created_at.desc(), TicketCorrection.id.desc()",
+        cascade="all, delete-orphan",
     )
 
     __table_args__ = (

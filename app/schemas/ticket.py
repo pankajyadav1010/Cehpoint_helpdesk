@@ -68,5 +68,8 @@ class TicketRead(BaseModel):
     predicted_urgency: str | None = None
     predicted_queue: str | None = None
     queue: str
+    assigned_agent: str | None = None
+    sla_due_at: datetime | None = None
+    first_response_at: datetime | None = None
     created_at: datetime
     updated_at: datetime

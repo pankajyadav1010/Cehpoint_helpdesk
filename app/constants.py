@@ -1,4 +1,4 @@
-"""Shared domain constants for categories, urgencies, languages, and queues."""
+"""Shared domain constants for categories, urgencies, languages, queues, and statuses."""
 
 VALID_CATEGORIES: tuple[str, ...] = (
     "billing",
@@ -28,3 +28,31 @@ CATEGORY_TO_QUEUE: dict[str, str] = {
     "account": "Account",
     "other": "Other",
 }
+
+VALID_STATUSES: tuple[str, ...] = (
+    "open",
+    "in_progress",
+    "waiting_for_customer",
+    "resolved",
+    "closed",
+)
+
+STATUS_LABELS: dict[str, str] = {
+    "open": "Open",
+    "in_progress": "In Progress",
+    "waiting_for_customer": "Waiting for Customer",
+    "resolved": "Resolved",
+    "closed": "Closed",
+}
+
+VALID_SENDER_TYPES: tuple[str, ...] = ("customer", "agent", "system", "ai_draft")
+
+DEFAULT_INTERNAL_AGENT_ID: str = "agent-internal"
+
+INTERNAL_AGENT_IDS: tuple[str, ...] = (
+    "agent-internal",
+    "agent-billing",
+    "agent-tech",
+    "agent-security",
+    "agent-triage",
+)

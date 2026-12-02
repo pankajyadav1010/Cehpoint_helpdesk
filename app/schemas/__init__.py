@@ -5,6 +5,14 @@ from app.schemas.routing_rule import (
     RoutingRuleUpdate,
 )
 from app.schemas.ticket import TicketCreate, TicketRead
+from app.schemas.ticket_actions import (
+    MessageRead,
+    NoteCreate,
+    ReplyCreate,
+    TicketActivityRead,
+    TicketAssignUpdate,
+    TicketStatusUpdate,
+)
 from app.schemas.ticket_correction import (
     TicketCorrectionCreate,
     TicketCorrectionRead,
@@ -19,4 +27,10 @@ __all__ = [
     "RoutingRuleRead",
     "TicketCorrectionCreate",
     "TicketCorrectionRead",
+    "NoteCreate",
+    "ReplyCreate",
+    "TicketStatusUpdate",
+    "TicketAssignUpdate",
+    "MessageRead",
+    "TicketActivityRead",
 ]

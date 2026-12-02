@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="back-link">
-    <a href="/agent/queue">&larr; Back to Agent Queue</a>
+    <a href="/agent/queue">&larr; Back to Agent Workspace</a>
 </div>
 
 <section class="card">
@@ -17,20 +17,65 @@
             {% if corrections %}
             <span class="badge badge-corrected">Corrected by Agent</span>
             {% endif %}
-            <span class="badge {% if ticket.queue == 'Triage' %}badge-queue-triage{% else %}badge-queue{% endif %}">
+            <span class="badge badge-status-ticket-{{ ticket.status }}">{{ status_labels.get(ticket.status, ticket.status) }}</span>
+            <span class="badge {% if ticket.queue == 'Triage' %}badge-queue-triage{% elif ticket.queue == 'Security' %}badge-queue-security{% else %}badge-queue{% endif %}">
                 {{ ticket.queue }}
             </span>
         </div>
+    </div>
+
+    <div class="sla-banner sla-banner-{{ sla.state }}">
+        <div>
+            <strong>SLA:</strong>
+            <span class="badge badge-sla-{{ sla.state }}">{{ sla.label }}</span>
+            <span class="mono"
+                  id="sla-countdown"
+                  data-sla-state="{{ sla.state }}"
+                  data-sla-due="{{ sla.due_at.isoformat() }}">
+                {{ sla.display_text }}
+            </span>
+        </div>
+        <div class="muted mono">
+            Due: {{ sla.due_at | format_utc }}
+            {% if ticket.first_response_at %}
+            | First response: {{ ticket.first_response_at | format_utc }}
+            {% endif %}
+        </div>
+    </div>
+
+    {% if status_error %}
+    <div class="alert alert-error" role="alert">{{ status_error }}</div>
+    {% endif %}
+
+    <div class="workspace-controls">
+        <form action="/agent/tickets/{{ ticket.id }}/status" method="post" class="control-inline-form">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                {% for st in valid_statuses %}
+                <option value="{{ st }}" {% if ticket.status == st %}selected{% endif %}>
+                    {{ status_labels.get(st, st) }}
+                </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary btn-sm">Update Status</button>
+        </form>
+
+        <form action="/agent/tickets/{{ ticket.id }}/assign" method="post" class="control-inline-form">
+            <label for="assigned_agent">Assigned Agent</label>
+            <select id="assigned_agent" name="assigned_agent">
+                <option value="">Unassigned</option>
+                {% for aid in agent_ids %}
+                <option value="{{ aid }}" {% if ticket.assigned_agent == aid %}selected{% endif %}>{{ aid }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-secondary btn-sm">Save Assignment</button>
+        </form>
     </div>
 
     <dl class="detail-grid">
         <div>
             <dt>Customer</dt>
             <dd>{{ ticket.customer_name }} ({{ ticket.customer_email }})</dd>
-        </div>
-        <div>
-            <dt>Status</dt>
-            <dd>{{ ticket.status }}</dd>
         </div>
         <div>
             <dt>Detected Language</dt>
@@ -41,15 +86,15 @@
             <dd>{{ ticket.script | title }}</dd>
         </div>
         <div>
-            <dt>Current Category</dt>
+            <dt>Category</dt>
             <dd>{{ ticket.category }}</dd>
         </div>
         <div>
-            <dt>Current Urgency</dt>
+            <dt>Urgency</dt>
             <dd><span class="badge badge-urgency-{{ ticket.urgency }}">{{ ticket.urgency }}</span></dd>
         </div>
         <div>
-            <dt>Overall Confidence</dt>
+            <dt>Confidence</dt>
             <dd class="mono">{{ "%.2f"|format(ticket.confidence) }}</dd>
         </div>
         <div>
@@ -74,16 +119,107 @@
             <span><strong>Queue:</strong> {{ ticket.predicted_queue or ticket.queue }}</span>
         </div>
     </div>
-
-    <div class="message-box">
-        <h2>Original Message</h2>
-        <p class="message-body">{{ ticket.message }}</p>
-    </div>
 </section>
 
 <section class="card section-spacer">
+    <h2>Conversation Thread</h2>
+    <div class="thread-list">
+        {% for msg in thread %}
+        <article class="thread-item {% if msg.is_internal %}thread-internal{% elif msg.sender_type == 'agent' %}thread-agent{% else %}thread-customer{% endif %}">
+            <div class="thread-meta">
+                <span>
+                    {% if msg.is_internal %}
+                    <span class="badge badge-internal-note">Internal Note (Internal Only)</span>
+                    {% elif msg.sender_type == 'agent' %}
+                    <span class="badge badge-agent-reply">Agent Reply (Simulated Send)</span>
+                    {% else %}
+                    <span class="badge badge-customer-msg">Customer Message</span>
+                    {% endif %}
+                    <span class="mono muted">{{ msg.author_id or ticket.customer_email }}</span>
+                </span>
+                <span class="mono muted">{{ msg.created_at | format_utc }}</span>
+            </div>
+            <p class="thread-content">{{ msg.content }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="workspace-two-col section-spacer">
+    <section class="card">
+        <div class="section-header">
+            <h2>Customer Reply &amp; AI Draft</h2>
+            <form action="/agent/tickets/{{ ticket.id }}/draft-reply" method="post" class="inline-form">
+                <button type="submit" class="btn btn-secondary btn-sm">
+                    {% if pending_draft %}Regenerate AI Reply{% else %}Generate AI Reply{% endif %}
+                </button>
+            </form>
+        </div>
+
+        {% if draft_error %}
+        <div class="alert alert-error" role="alert">{{ draft_error }}</div>
+        {% endif %}
+
+        {% if pending_draft %}
+        <div class="alert alert-draft" role="status">
+            <strong>AI Draft &mdash; Review before sending</strong>
+            <span class="muted">Edit the text below or discard before sending.</span>
+        </div>
+        {% else %}
+        <p class="muted">No AI draft has been generated. Click "Generate AI Reply" or write a manual reply below.</p>
+        {% endif %}
+
+        {% if reply_errors %}
+        <div class="alert alert-error" role="alert">
+            <ul>
+                {% for err in reply_errors %}
+                <li>{{ err }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form action="/agent/tickets/{{ ticket.id }}/reply" method="post">
+            <div class="form-group">
+                <label for="reply_content">Reply to Customer (Simulated / Internal Send)</label>
+                <textarea id="reply_content" name="content" rows="6" maxlength="5000" required placeholder="Write or edit your reply in the customer's language...">{{ reply_text }}</textarea>
+            </div>
+            <div class="error-actions">
+                <button type="submit" class="btn btn-primary">Send Reply (Simulated)</button>
+                {% if pending_draft %}
+                <button type="submit" formaction="/agent/tickets/{{ ticket.id }}/discard-draft" formnovalidate class="btn btn-secondary">Discard Draft</button>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Internal Note</h2>
+        <p class="subtitle">Visible only to internal agents. Never sent to the customer or counted toward SLA response.</p>
+
+        {% if note_errors %}
+        <div class="alert alert-error" role="alert">
+            <ul>
+                {% for err in note_errors %}
+                <li>{{ err }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <form action="/agent/tickets/{{ ticket.id }}/notes" method="post">
+            <div class="form-group">
+                <label for="note_content">Add Internal Note</label>
+                <textarea id="note_content" name="content" rows="6" maxlength="5000" required placeholder="Internal investigation notes...">{{ note_text }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-secondary">Save Internal Note</button>
+        </form>
+    </section>
+</div>
+
+<section class="card section-spacer">
     <h2>Agent Classification &amp; Routing Correction</h2>
-    <p class="subtitle">Override category, urgency, or queue. Original AI predictions remain preserved below.</p>
+    <p class="subtitle">Override category, urgency, or queue. Original AI predictions remain preserved.</p>
 
     {% if correction_errors %}
     <div class="alert alert-error" role="alert">
@@ -135,41 +271,93 @@
     </form>
 </section>
 
-<section class="card section-spacer">
-    <div class="section-header">
-        <h2>Correction History</h2>
-        <span class="muted">{{ accuracy_report.message }}</span>
-    </div>
+<div class="workspace-two-col section-spacer">
+    <section class="card">
+        <div class="section-header">
+            <h2>Correction History</h2>
+            <span class="muted">{{ accuracy_report.message }}</span>
+        </div>
 
-    {% if corrections %}
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Timestamp (UTC)</th>
-                    <th>Agent</th>
-                    <th>Category</th>
-                    <th>Urgency</th>
-                    <th>Queue</th>
-                    <th>Note</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for item in corrections %}
-                <tr>
-                    <td class="mono nowrap">{{ item.created_at | format_utc }}</td>
-                    <td class="mono">{{ item.agent_id }}</td>
-                    <td>{{ item.original_category }} &rarr; <strong>{{ item.corrected_category }}</strong></td>
-                    <td>{{ item.original_urgency }} &rarr; <strong>{{ item.corrected_urgency }}</strong></td>
-                    <td>{{ item.original_queue }} &rarr; <strong>{{ item.corrected_queue }}</strong></td>
-                    <td>{{ item.reason or "—" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    {% else %}
-    <p class="muted">No corrections have been recorded for this ticket.</p>
-    {% endif %}
-</section>
+        {% if corrections %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp (UTC)</th>
+                        <th>Agent</th>
+                        <th>Category</th>
+                        <th>Urgency</th>
+                        <th>Queue</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in corrections %}
+                    <tr>
+                        <td class="mono nowrap">{{ item.created_at | format_utc }}</td>
+                        <td class="mono">{{ item.agent_id }}</td>
+                        <td>{{ item.original_category }} &rarr; <strong>{{ item.corrected_category }}</strong></td>
+                        <td>{{ item.original_urgency }} &rarr; <strong>{{ item.corrected_urgency }}</strong></td>
+                        <td>{{ item.original_queue }} &rarr; <strong>{{ item.corrected_queue }}</strong></td>
+                        <td>{{ item.reason or "—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="muted">No routing corrections have been recorded yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Activity Timeline</h2>
+        {% if activities %}
+        <ul class="activity-list">
+            {% for act in activities %}
+            <li class="activity-item">
+                <div class="activity-head">
+                    <strong>{{ act.summary }}</strong>
+                    <span class="mono muted">{{ act.created_at | format_utc }}</span>
+                </div>
+                <div class="muted activity-meta">
+                    <span class="mono">{{ act.event_type }}</span>
+                    {% if act.actor_id %} &middot; <span class="mono">{{ act.actor_id }}</span>{% endif %}
+                </div>
+                {% if act.details %}
+                <div class="activity-details">{{ act.details }}</div>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">No activity recorded yet.</p>
+        {% endif %}
+    </section>
+</div>
+
+<script>
+(function () {
+    var el = document.getElementById("sla-countdown");
+    if (!el) return;
+    var state = el.getAttribute("data-sla-state");
+    var dueIso = el.getAttribute("data-sla-due");
+    if (!dueIso || state === "responded" || state === "responded_late" || state === "closed") return;
+    var dueMs = Date.parse(dueIso);
+    if (isNaN(dueMs)) return;
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    function fmt(secs) {
+        var h = Math.floor(secs / 3600);
+        var m = Math.floor((secs % 3600) / 60);
+        var s = secs % 60;
+        return pad(h) + ":" + pad(m) + ":" + pad(s);
+    }
+    function tick() {
+        var diff = Math.floor((dueMs - Date.now()) / 1000);
+        el.textContent = diff <= 0 ? "Breached by " + fmt(Math.abs(diff)) : fmt(diff) + " remaining";
+    }
+    tick();
+    setInterval(tick, 1000);
+})();
+</script>
 {% endblock %}

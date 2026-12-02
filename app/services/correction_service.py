@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models.ticket import Ticket
+from app.models.ticket_activity import TicketActivity
 from app.models.ticket_correction import TicketCorrection
 from app.schemas.ticket_correction import TicketCorrectionCreate
 
@@ -18,7 +19,7 @@ class NoCorrectionChangeError(ValueError):
 
 @dataclass(frozen=True)
 class RoutingAccuracyReport:
-    """Correction-based routing accuracy summary."""
+    """Correction-based routing accuracy over reviewed/corrected tickets."""
 
     has_corrections: bool
     message: str
@@ -37,11 +38,7 @@ def apply_ticket_correction(
     ticket_id: int,
     payload: TicketCorrectionCreate,
 ) -> TicketCorrection:
-    """Record a durable correction and update active ticket fields.
-
-    Preserves the initial AI prediction in predicted_* columns so the UI and
-    metrics can always distinguish original predictions from agent overrides.
-    """
+    """Record a durable correction, update active ticket fields, and log activity."""
     ticket = db.get(Ticket, ticket_id)
     if ticket is None:
         raise TicketNotFoundError(f"Ticket {ticket_id} not found.")
@@ -55,7 +52,6 @@ def apply_ticket_correction(
             "No changes detected: select at least one different category, urgency, or queue."
         )
 
-    # Backfill predicted_* for legacy Day 1 tickets before updating active values.
     if ticket.predicted_category is None:
         ticket.predicted_category = ticket.category
     if ticket.predicted_urgency is None:
@@ -64,6 +60,7 @@ def apply_ticket_correction(
         ticket.predicted_queue = ticket.queue
 
     now = datetime.now(timezone.utc)
+    prev_queue = ticket.queue
     correction = TicketCorrection(
         ticket_id=ticket.id,
         agent_id=payload.agent_id,
@@ -83,6 +80,31 @@ def apply_ticket_correction(
     ticket.updated_at = now
 
     db.add(correction)
+    db.add(
+        TicketActivity(
+            ticket_id=ticket.id,
+            event_type="agent_correction",
+            actor_id=payload.agent_id,
+            summary=(
+                f"Agent correction: category {correction.original_category} -> {payload.category}, "
+                f"urgency {correction.original_urgency} -> {payload.urgency}, "
+                f"queue {prev_queue} -> {payload.queue}"
+            ),
+            details=payload.reason,
+            created_at=now,
+        )
+    )
+    if prev_queue != payload.queue:
+        db.add(
+            TicketActivity(
+                ticket_id=ticket.id,
+                event_type="ticket_rerouted",
+                actor_id=payload.agent_id,
+                summary=f"Rerouted from {prev_queue} to {payload.queue}",
+                created_at=now,
+            )
+        )
+
     db.commit()
     db.refresh(correction)
     return correction
@@ -100,8 +122,11 @@ def list_ticket_corrections(db: Session, ticket_id: int) -> list[TicketCorrectio
 
 
 def calculate_routing_accuracy(db: Session) -> RoutingAccuracyReport:
-    """Calculate correction-based routing accuracy without fabricating metrics."""
-    formula = "(total_tickets - distinct_tickets_with_queue_correction) / total_tickets"
+    """Calculate routing accuracy strictly from reviewed/corrected tickets.
+
+    Avoids assuming that unreviewed tickets were manually verified.
+    """
+    formula = "(reviewed_tickets - reviewed_tickets_with_queue_override) / reviewed_tickets"
     total_tickets = db.scalar(select(func.count(Ticket.id))) or 0
     total_corrections = db.scalar(select(func.count(TicketCorrection.id))) or 0
 
@@ -119,11 +144,6 @@ def calculate_routing_accuracy(db: Session) -> RoutingAccuracyReport:
             formula=formula,
         )
 
-    corrected_ticket_count = (
-        db.scalar(select(func.count(func.distinct(TicketCorrection.ticket_id)))) or 0
-    )
-
-    # Compare each corrected ticket's current value against its preserved AI prediction.
     corrected_tickets = list(
         db.scalars(
             select(Ticket).where(
@@ -131,6 +151,7 @@ def calculate_routing_accuracy(db: Session) -> RoutingAccuracyReport:
             )
         )
     )
+    corrected_ticket_count = len(corrected_tickets)
     queue_corrected_count = sum(
         1
         for t in corrected_tickets
@@ -147,16 +168,23 @@ def calculate_routing_accuracy(db: Session) -> RoutingAccuracyReport:
         if t.predicted_urgency is not None and t.urgency != t.predicted_urgency
     )
 
-    accuracy = (total_tickets - queue_corrected_count) / total_tickets
+    reviewed_accuracy = (
+        (corrected_ticket_count - queue_corrected_count) / corrected_ticket_count
+    )
+    kept_queue = corrected_ticket_count - queue_corrected_count
     return RoutingAccuracyReport(
         has_corrections=True,
-        message=f"Routing accuracy: {accuracy * 100:.2f}% ({total_tickets - queue_corrected_count}/{total_tickets} tickets without queue override)",
+        message=(
+            f"Reviewed routing accuracy: {reviewed_accuracy * 100:.2f}% "
+            f"({kept_queue}/{corrected_ticket_count} reviewed tickets kept predicted queue; "
+            f"{total_corrections} total corrections across {total_tickets} tickets)"
+        ),
         total_tickets=total_tickets,
         total_corrections=total_corrections,
         corrected_ticket_count=corrected_ticket_count,
         queue_corrected_count=queue_corrected_count,
         category_corrected_count=category_corrected_count,
         urgency_corrected_count=urgency_corrected_count,
-        routing_accuracy=accuracy,
+        routing_accuracy=reviewed_accuracy,
         formula=formula,
     )

@@ -1,5 +1,28 @@
 # Changelog
 
+## SLA & Sample Data Distribution Fix
+
+- Updated `app/services/sla.py` to distinguish `responded` (on time: `first_response_at <= sla_due_at`), `responded_late` (late: `first_response_at > sla_due_at`), `breached` (unresolved/unresponded past deadline), `due_soon`, `on_track`, and `closed` without counting timely historical responses as breached.
+- Updated `app/services/report_service.py`, `app/services/ticket_service.py`, and `app/templates/agent_reports.html` to report `currently_on_track_count`, `due_soon_count`, `currently_overdue_count`, `responded_on_time_count`, `responded_late_count`, and `sla_breached_count` (`overdue + responded_late`).
+- Updated `scripts/seed.py` deterministic timestamp/response distribution over recent and 1–14 day windows without altering `data/sample_tickets.json`.
+- Expanded `tests/test_workspace_sla.py` with full SLA state, late-response, and 1000-ticket distribution coverage.
+
+## Day 3
+
+- Added `Message` and `TicketActivity` models plus `assigned_agent`, `sla_due_at`, and `first_response_at` fields on `Ticket` with in-place SQLite migration and backfill.
+- Upgraded `/agent/queue` (and `/agent/queues`) into an Agent Workspace with queue navigation tabs, ticket counts, status/urgency/SLA/My Tickets filters, and SLA status badges.
+- Implemented server-authoritative SLA calculation (`app/services/sla.py`) with configurable `1h`/`4h`/`24h` targets (`on_track`, `due_soon`, `breached`, `responded`) and optional progressive-enhancement countdown ticker.
+- Added ticket conversation thread (customer messages, simulated agent replies, internal-only notes), controlled status workflow (`open`, `in_progress`, `waiting_for_customer`, `resolved`, `closed`), agent assignment, and unified activity timeline.
+- Added `ReplyDraftService` (`app/services/reply_draft_service.py`) reusing `GroqService` for customer-language reply drafting (`Generate AI Reply`, edit, regenerate, discard, send) with graceful fallback when Groq is unconfigured or fails.
+- Added `GET /agent/reports` (`app/services/report_service.py`) covering volume, language/script, category/urgency, status, SLA/first-response, AI draft metrics, and reviewed-ticket routing accuracy separated from unreviewed volume.
+- Added Day 3 automated tests (`tests/test_workspace_sla.py`, `tests/test_ai_reply_and_reports.py`).
+
+## Pre-Day 3 (Groq Provider Foundation)
+
+- Added optional `groq` SDK dependency (`groq>=1.0.0,<2.0.0`) and environment settings (`GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_TIMEOUT_SECONDS`) in `.env.example` and `app/config.py` using `SecretStr`.
+- Added decoupled, lazy-initialized `GroqService` in `app/services/groq_client.py` with safe timeout/error handling and secret scrubbing.
+- Added unit tests in `tests/test_groq_client.py` verifying optional startup, configuration masking, SDK initialization, error handling, and log safety.
+
 ## Dataset Expansion (Bangla / Banglish)
 
 - Expanded `data/sample_tickets.json` from 600 to 1000 deterministic labelled tickets via `scripts/generate_bangla_extension.py`, preserving the original 600 records unchanged and adding 200 Bengali-script Bangla and 200 Romanised Banglish tickets.

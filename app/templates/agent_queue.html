@@ -1,18 +1,43 @@
 {% extends "base.html" %}
 
-{% block title %}Agent Queue - {{ app_title }}{% endblock %}
+{% block title %}Agent Workspace - {{ app_title }}{% endblock %}
 
 {% block content %}
 <section class="card">
     <div class="section-header">
         <div>
-            <h1>Agent Queue</h1>
+            <h1>Agent Workspace</h1>
             <p class="muted accuracy-note">{{ accuracy_report.message }}</p>
         </div>
-        <span class="muted">Total tickets: {{ total_count }}</span>
+        <div class="header-badges">
+            <span class="muted">Total tickets: {{ total_count }}</span>
+            <a class="btn btn-secondary btn-sm" href="/agent/reports">View Reports</a>
+        </div>
     </div>
 
-    {% if tickets %}
+    <div class="queue-tabs" role="navigation" aria-label="Ticket Queues">
+        <a href="{{ build_url(q='All', p=1) }}"
+           class="queue-tab {% if selected_queue == 'All' %}active{% endif %}">
+            All <span class="tab-count">{{ queue_counts.get('All', 0) }}</span>
+        </a>
+        {% for q in valid_queues %}
+        <a href="{{ build_url(q=q, p=1) }}"
+           class="queue-tab {% if q == 'Triage' %}queue-tab-triage{% elif q == 'Security' %}queue-tab-security{% endif %} {% if selected_queue == q %}active{% endif %}">
+            {{ q }} <span class="tab-count">{{ queue_counts.get(q, 0) }}</span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="filter-bar" role="navigation" aria-label="Quick Filters">
+        {% for key, label in quick_filters %}
+        <a href="{{ build_url(f=key, p=1) }}"
+           class="filter-pill {% if selected_filter == key %}active{% endif %}">
+            {{ label }}
+        </a>
+        {% endfor %}
+    </div>
+
+    {% if ticket_rows %}
     <div class="table-wrap">
         <table>
             <thead>
@@ -22,16 +47,20 @@
                     <th>Language</th>
                     <th>Category</th>
                     <th>Urgency</th>
+                    <th>SLA</th>
                     <th>Confidence</th>
                     <th>Queue</th>
                     <th>Status</th>
+                    <th>Assigned</th>
                     <th>Created (UTC)</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>
-                {% for ticket in tickets %}
-                <tr class="{% if ticket.queue == 'Triage' %}row-triage{% endif %}">
+                {% for row in ticket_rows %}
+                {% set ticket = row.ticket %}
+                {% set sla = row.sla %}
+                <tr class="{% if ticket.queue == 'Triage' %}row-triage{% elif ticket.queue == 'Security' %}row-security{% endif %}">
                     <td>
                         <a href="/agent/tickets/{{ ticket.id }}" class="mono">{{ ticket.ticket_number }}</a>
                     </td>
@@ -41,16 +70,23 @@
                     <td>
                         <span class="badge badge-urgency-{{ ticket.urgency }}">{{ ticket.urgency }}</span>
                     </td>
+                    <td class="nowrap">
+                        <span class="badge badge-sla-{{ sla.state }}">{{ sla.label }}</span>
+                        <div class="sla-sub mono">{{ sla.display_text }}</div>
+                    </td>
                     <td class="mono">{{ "%.2f"|format(ticket.confidence) }}</td>
                     <td>
-                        <span class="badge {% if ticket.queue == 'Triage' %}badge-queue-triage{% else %}badge-queue{% endif %}">
+                        <span class="badge {% if ticket.queue == 'Triage' %}badge-queue-triage{% elif ticket.queue == 'Security' %}badge-queue-security{% else %}badge-queue{% endif %}">
                             {{ ticket.queue }}
                         </span>
                     </td>
-                    <td>{{ ticket.status }}</td>
+                    <td>
+                        <span class="badge badge-status-ticket-{{ ticket.status }}">{{ status_labels.get(ticket.status, ticket.status) }}</span>
+                    </td>
+                    <td class="mono">{{ ticket.assigned_agent or "Unassigned" }}</td>
                     <td class="mono nowrap">{{ ticket.created_at | format_utc }}</td>
                     <td>
-                        <a href="/agent/tickets/{{ ticket.id }}">View</a>
+                        <a href="/agent/tickets/{{ ticket.id }}">Open</a>
                     </td>
                 </tr>
                 {% endfor %}
@@ -61,7 +97,7 @@
     {% if total_pages > 1 %}
     <div class="pagination">
         {% if current_page > 1 %}
-        <a class="btn btn-secondary" href="/agent/queue?page={{ current_page - 1 }}">Previous</a>
+        <a class="btn btn-secondary" href="{{ build_url(p=current_page - 1) }}">Previous</a>
         {% else %}
         <span class="btn btn-disabled">Previous</span>
         {% endif %}
@@ -69,14 +105,16 @@
         <span class="muted">Page {{ current_page }} of {{ total_pages }}</span>
 
         {% if current_page < total_pages %}
-        <a class="btn btn-secondary" href="/agent/queue?page={{ current_page + 1 }}">Next</a>
+        <a class="btn btn-secondary" href="{{ build_url(p=current_page + 1) }}">Next</a>
         {% else %}
         <span class="btn btn-disabled">Next</span>
         {% endif %}
     </div>
     {% endif %}
     {% else %}
-    <p class="muted">No tickets have been submitted yet.</p>
+    <div class="empty-state">
+        <p class="muted">No tickets are waiting in this queue.</p>
+    </div>
     {% endif %}
 </section>
 {% endblock %}

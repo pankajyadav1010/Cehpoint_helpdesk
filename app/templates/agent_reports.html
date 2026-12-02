@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Operational Reports - {{ app_title }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="section-header">
+        <div>
+            <h1>Helpdesk Reports</h1>
+            <p class="subtitle">Live operational metrics computed directly from SQLite records.</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="/agent/queue">Back to Workspace</a>
+    </div>
+
+    {% if report.total_tickets == 0 %}
+    <div class="empty-state">
+        <p class="muted">No data available yet.</p>
+    </div>
+    {% else %}
+    <div class="summary-cards">
+        <div class="stat-card">
+            <div class="stat-label">Total Tickets</div>
+            <div class="stat-value mono">{{ report.total_tickets }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Open</div>
+            <div class="stat-value mono">{{ report.by_status.get("open", 0) }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">High Urgency</div>
+            <div class="stat-value mono">{{ report.by_urgency.get("high", 0) }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Currently Overdue</div>
+            <div class="stat-value mono stat-danger">{{ report.currently_overdue_count }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Triage</div>
+            <div class="stat-value mono">{{ report.triage_count }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Average Response</div>
+            <div class="stat-value mono stat-small">{{ report.avg_first_response_display }}</div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<div class="workspace-two-col section-spacer">
+    <section class="card">
+        <h2>Tickets by Queue</h2>
+        <table>
+            <thead>
+                <tr><th>Queue</th><th>Tickets</th></tr>
+            </thead>
+            <tbody>
+                {% for q, cnt in report.by_queue.items() %}
+                <tr>
+                    <td>{{ q }}</td>
+                    <td class="mono">{{ cnt }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Tickets by Status</h2>
+        <table>
+            <thead>
+                <tr><th>Status</th><th>Tickets</th></tr>
+            </thead>
+            <tbody>
+                {% for st, cnt in report.by_status.items() %}
+                <tr>
+                    <td>{{ status_labels.get(st, st) }}</td>
+                    <td class="mono">{{ cnt }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Language &amp; Script Breakdown</h2>
+        <table>
+            <thead>
+                <tr><th>Language</th><th>Tickets</th></tr>
+            </thead>
+            <tbody>
+                {% for lang, cnt in report.by_language.items() %}
+                <tr>
+                    <td>{{ lang | title }}</td>
+                    <td class="mono">{{ cnt }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3 class="subtable-heading">Script / Form</h3>
+        <table>
+            <thead>
+                <tr><th>Script</th><th>Tickets</th></tr>
+            </thead>
+            <tbody>
+                {% for script, cnt in report.by_script.items() %}
+                <tr>
+                    <td>{{ script | title }}</td>
+                    <td class="mono">{{ cnt }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Category &amp; Urgency</h2>
+        <table>
+            <thead>
+                <tr><th>Category</th><th>Tickets</th></tr>
+            </thead>
+            <tbody>
+                {% for cat, cnt in report.by_category.items() %}
+                <tr>
+                    <td>{{ cat }}</td>
+                    <td class="mono">{{ cnt }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3 class="subtable-heading">Urgency</h3>
+        <table>
+            <thead>
+                <tr><th>Urgency</th><th>Tickets</th></tr>
+            </thead>
+            <tbody>
+                {% for urg, cnt in report.by_urgency.items() %}
+                <tr>
+                    <td>{{ urg | title }}</td>
+                    <td class="mono">{{ cnt }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Routing &amp; Agent Corrections</h2>
+        {% if report.routing_accuracy.has_corrections %}
+        <dl class="detail-grid">
+            <div>
+                <dt>Total Tickets (Volume)</dt>
+                <dd class="mono">{{ report.routing_accuracy.total_tickets }}</dd>
+            </div>
+            <div>
+                <dt>Reviewed Tickets</dt>
+                <dd class="mono">{{ report.routing_accuracy.corrected_ticket_count }}</dd>
+            </div>
+            <div>
+                <dt>Total Corrections</dt>
+                <dd class="mono">{{ report.routing_accuracy.total_corrections }}</dd>
+            </div>
+            <div>
+                <dt>Queue Overrides</dt>
+                <dd class="mono">{{ report.routing_accuracy.queue_corrected_count }}</dd>
+            </div>
+            <div>
+                <dt>Reviewed Routing Accuracy</dt>
+                <dd class="mono">{{ "%.2f"|format(report.routing_accuracy.routing_accuracy * 100) }}%</dd>
+            </div>
+            <div>
+                <dt>Routed to Triage</dt>
+                <dd class="mono">{{ report.triage_count }}</dd>
+            </div>
+        </dl>
+        <p class="muted accuracy-note">
+            Formula over reviewed tickets only: {{ report.routing_accuracy.formula }}
+        </p>
+        {% else %}
+        <p class="muted">No routing corrections have been recorded yet.</p>
+        <p class="muted">Tickets currently in Triage: <strong class="mono">{{ report.triage_count }}</strong></p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Response Time, SLA &amp; AI Assistant</h2>
+        {% if report.responded_count == 0 %}
+        <p class="muted">No response-time data is available yet.</p>
+        {% else %}
+        <dl class="detail-grid">
+            <div>
+                <dt>Average First Response</dt>
+                <dd class="mono">{{ report.avg_first_response_display }}</dd>
+            </div>
+            <div>
+                <dt>Responded Tickets</dt>
+                <dd class="mono">{{ report.responded_count }}</dd>
+            </div>
+        </dl>
+        {% endif %}
+        <dl class="detail-grid">
+            <div>
+                <dt>Currently On Track</dt>
+                <dd class="mono">{{ report.currently_on_track_count }}</dd>
+            </div>
+            <div>
+                <dt>Due Soon</dt>
+                <dd class="mono">{{ report.due_soon_count }}</dd>
+            </div>
+            <div>
+                <dt>Currently Overdue (Unresponded)</dt>
+                <dd class="mono">{{ report.currently_overdue_count }}</dd>
+            </div>
+            <div>
+                <dt>Responded On Time</dt>
+                <dd class="mono">{{ report.responded_on_time_count }}</dd>
+            </div>
+            <div>
+                <dt>Responded Late</dt>
+                <dd class="mono">{{ report.responded_late_count }}</dd>
+            </div>
+            <div>
+                <dt>Total SLA Breached (Overdue + Late)</dt>
+                <dd class="mono">{{ report.sla_breached_count }}</dd>
+            </div>
+            <div>
+                <dt>Without First Response</dt>
+                <dd class="mono">{{ report.unresponded_count }}</dd>
+            </div>
+            <div>
+                <dt>AI Drafts Generated</dt>
+                <dd class="mono">{{ report.ai_drafts_generated }}</dd>
+            </div>
+            <div>
+                <dt>AI Draft Failures</dt>
+                <dd class="mono">{{ report.ai_draft_failures }}</dd>
+            </div>
+            <div>
+                <dt>AI Provider</dt>
+                <dd class="mono">{{ report.ai_provider }}</dd>
+            </div>
+        </dl>
+    </section>
+</div>
+{% endblock %}

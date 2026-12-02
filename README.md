@@ -1,10 +1,10 @@
-# Cehpoint Helpdesk (Day 1 + Day 2)
+# Cehpoint Helpdesk (Day 1 – Day 3)
 
 Installable multilingual helpdesk supporting English, Hindi (Devanagari and romanised Hinglish), and Bangla (Bengali and romanised Banglish).
 
 ## Project Overview
 
-Day 1 and Day 2 deliver:
+Days 1–3 deliver:
 
 - Public ticket intake (`GET /submit`, `POST /tickets`, `GET /tickets/confirmation/{ticket_number}`)
 - Input validation with Pydantic and friendly error pages without stack traces
@@ -12,9 +12,13 @@ Day 1 and Day 2 deliver:
 - Security-first keyword/rule classifier with separate `category_confidence` and `urgency_confidence`
 - Editable priority-ordered routing rules (`RoutingRule`) and admin UI/API (`/admin/routing-rules`)
 - Low-confidence `Triage` routing below `LOW_CONFIDENCE_THRESHOLD`
-- Durable agent correction history (`TicketCorrection`) preserving original AI predictions
-- Correction-based routing accuracy calculation
-- Deterministic 600-ticket evaluation script (`python -m scripts.evaluate`)
+- Agent workspace (`GET /agent/queue`, `GET /agent/queues`) with queue tabs, quick filters, and SLA visibility
+- Ticket conversation thread (`Message`: customer messages, simulated/internal agent replies, internal-only notes)
+- Controlled ticket statuses (`open`, `in_progress`, `waiting_for_customer`, `resolved`, `closed`) and agent assignment
+- Configurable SLA timers (`1h` high, `4h` medium, `24h` low) with server-authoritative `on_track`, `due_soon`, `breached`, and `responded` states
+- Optional AI-assisted reply drafting in the customer's language/script via Groq (`ReplyDraftService`), always editable before simulated sending and never auto-sent
+- Durable agent correction history (`TicketCorrection`), activity timeline (`TicketActivity`), and operational reports (`GET /agent/reports`)
+- Deterministic 1000-ticket evaluation script (`python -m scripts.evaluate`)
 
 ## Architecture Overview
 
@@ -26,25 +30,32 @@ app/
   database.py                     SQLAlchemy engine, SQLite foreign keys, schema upgrade helper
   web.py                          Jinja2 template setup and shared error rendering
   models/
-    ticket.py                     Ticket ORM model (including predicted_* and dual confidences)
+    ticket.py                     Ticket ORM model (predicted_*, dual confidences, SLA & assignment)
+    message.py                    Message ORM model (customer, agent, system, ai_draft)
+    ticket_activity.py            TicketActivity audit timeline model
     routing_rule.py               RoutingRule ORM model
     ticket_correction.py          TicketCorrection durable audit model
   schemas/
     ticket.py                     Ticket validation and serialization schemas
+    ticket_actions.py             Note, reply, status, assignment, and activity schemas
     routing_rule.py               Routing rule validation and serialization schemas
     ticket_correction.py          Correction validation and serialization schemas
   routers/
     public.py                     Customer submission and confirmation routes
-    agent.py                      Agent queue, ticket detail, correction, and accuracy routes
+    agent.py                      Workspace, ticket detail, thread, SLA, AI draft, reports
     admin.py                      Internal routing-rule UI and REST API routes
   services/
     language.py                   Script + romanised Hinglish/Banglish heuristic detector
     classifier.py                 Security-first baseline classifier (replaceable TicketClassifier)
+    groq_client.py                Optional decoupled Groq SDK wrapper
+    reply_draft_service.py        Customer-language AI reply drafting service
+    sla.py                        Authoritative UTC SLA target and countdown calculator
+    report_service.py             SQL-backed operational and AI reporting aggregations
     routing.py                    Precedence-ordered queue router
     routing_rule_service.py       Routing rule CRUD operations
-    correction_service.py         Agent correction persistence and routing accuracy metric
+    correction_service.py         Agent correction persistence and reviewed routing accuracy
     evaluation.py                 Dataset evaluation metrics service
-    ticket_service.py             Ticket persistence and query operations
+    ticket_service.py             Ticket, thread, note, reply, status, and activity logic
   templates/                      Jinja2 HTML templates
   static/                         CSS stylesheet
 data/sample_tickets.json          1000 deterministic labelled multilingual tickets
@@ -98,6 +109,13 @@ Available settings:
 - `LOW_CONFIDENCE_THRESHOLD`: Confidence cutoff below which non-critical tickets route to `Triage` (default `0.60`)
 - `MAX_SUBJECT_LENGTH`: Max allowed subject length (default `200`)
 - `MAX_MESSAGE_LENGTH`: Max allowed message length (default `5000`)
+- `SLA_HIGH_HOURS`: High-urgency first-response target in hours (default `1.0`)
+- `SLA_MEDIUM_HOURS`: Medium-urgency first-response target in hours (default `4.0`)
+- `SLA_LOW_HOURS`: Low-urgency first-response target in hours (default `24.0`)
+- `SLA_DUE_SOON_RATIO`: Remaining time fraction triggering `Due soon` (default `0.25`)
+- `GROQ_API_KEY`: Optional local Groq API key stored only in `.env` (leave empty to run without Groq)
+- `GROQ_MODEL`: Groq model ID (default `openai/gpt-oss-20b`)
+- `GROQ_TIMEOUT_SECONDS`: Groq request timeout in seconds (default `15.0`)
 
 ## Database Initialization and Sample Data
 
@@ -136,7 +154,8 @@ Or without activating `.venv` on Windows (PowerShell):
 ## Open the Application
 
 - Public ticket form: `http://127.0.0.1:8000/submit`
-- Agent queue: `http://127.0.0.1:8000/agent/queue`
+- Agent workspace: `http://127.0.0.1:8000/agent/queue` (also `/agent/queues`)
+- Operational reports: `http://127.0.0.1:8000/agent/reports`
 - Internal routing rules admin: `http://127.0.0.1:8000/admin/routing-rules` *(authentication/role checks are deferred to Day 4)*
 
 ## Routing Precedence and Triage
@@ -153,7 +172,14 @@ Queue selection evaluates in strict order:
 On `GET /agent/tickets/{ticket_id}`, agents can submit corrections to `category`, `urgency`, and `queue` (plus an optional note). Every correction creates an immutable `ticket_corrections` row while keeping the original AI prediction visible in `predicted_category`, `predicted_urgency`, and `predicted_queue`.
 
 - When no corrections exist: `"No agent corrections recorded yet."`
-- Once corrections exist: `routing_accuracy = (total_tickets - distinct_tickets_with_queue_correction) / total_tickets`
+- Once corrections exist: `reviewed_routing_accuracy = (reviewed_tickets - reviewed_tickets_with_queue_override) / reviewed_tickets` (reported strictly over reviewed/corrected tickets, separated from total unreviewed volume)
+
+## SLA, Replies, and AI Drafting
+
+- **SLA Targets**: Configurable via `SLA_HIGH_HOURS` (`1h`), `SLA_MEDIUM_HOURS` (`4h`), and `SLA_LOW_HOURS` (`24h`). States (`on_track`, `due_soon`, `breached`, `responded`) are computed authoritatively on the server in UTC.
+- **First Response**: Only a customer-facing agent reply (`POST /agent/tickets/{ticket_id}/reply`) sets `first_response_at`; internal notes and AI drafts do not stop SLA timers.
+- **Simulated Sending**: Customer replies are stored in the ticket thread (`messages` table) as simulated/internal sending; no real outbound emails are sent.
+- **AI Reply Drafting**: `ReplyDraftService` uses the optional `GroqService` to draft a reply in the customer's detected language/script without exposing internal notes or auto-sending. If `GROQ_API_KEY` is missing or Groq fails, the workspace displays a safe error and lets the agent send a manual reply.
 
 ## Classification Evaluation
 
@@ -214,5 +240,5 @@ Or without activating `.venv` on Windows (PowerShell):
 - Language detection and classification use deterministic rule/lexicon baselines; unseen romanised slang or subtle phrasing can still miss or fall back to `Triage`.
 - The 1000-ticket dataset is synthetic; real production tickets will have broader phrasing and noise.
 - Security-first urgency classifies suspicious/unknown login alerts as `high`, which differs from some `medium`-labelled samples in the synthetic dataset.
-- `/admin/routing-rules` and `/agent/*` do not yet enforce authentication or roles (planned for Day 4).
-- Agent reply drafting, ticket conversation threads, SLA timers, and full reporting are planned for later days.
+- `/admin/routing-rules`, `/agent/*`, and `/agent/reports` do not yet enforce user authentication or role-based access control (planned for Day 4).
+- Customer-facing replies are simulated/stored internally in SQLite rather than dispatched via SMTP/email.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Dataset Expansion (Bangla / Banglish)
+
+- Expanded `data/sample_tickets.json` from 600 to 1000 deterministic labelled tickets via `scripts/generate_bangla_extension.py`, preserving the original 600 records unchanged and adding 200 Bengali-script Bangla and 200 Romanised Banglish tickets.
+- Updated `tests/test_corrections.py` dataset-size assertion (`600` -> `1000`) and `README.md` dataset/evaluation documentation.
+
 ## Day 2
 
 - Enhanced `BaselineClassifier` with security-first precedence across English, Hindi (Devanagari/Hinglish), and Bangla (Bengali/Banglish), plus separate `category_confidence` and `urgency_confidence`.

@@ -5998,5 +5998,4005 @@
     "script": "devanagari",
     "category": "billing",
     "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "বিকাশ পেমেন্ট ব্যর্থ হলেও টাকা কেটেছে",
+    "message": "সকাল ১০টার দিকে বিকাশ থেকে ১,৪৯৯ টাকা পেমেন্ট করতে গিয়ে ব্যর্থ দেখালো, কিন্তু অ্যাকাউন্ট থেকে টাকা ঠিকই কেটে নিয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "আমার পাসওয়ার্ড ও এপিআই কী চুরি হয়েছে",
+    "message": "মেঘনা কমার্স-এর একটি পুরোনো লগে আমাদের এপিআই টোকেন ফাঁস হয়ে গেছে এবং গতকাল সন্ধ্যায় থেকে অজানা আইপি থেকে ব্যবহার হচ্ছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "পুরো ইন্টারফেস কি বাংলা ভাষায় ব্যবহার করা যায়?",
+    "message": "আমাদের সুরমা ডিজিটাল কর্মীরা Android ফোন-এ বাংলায় কাজ করতে স্বাচ্ছন্দ্য বোধ করেন, সেটিংস থেকে ভাষা বদলানো যাবে কি?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "API documentation kothay pabo?",
+    "message": "Amader Padma Tech developer team apnader system er sathe integrate korte chay, guide link ta diben please.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Interface ki Bangla bhashay use kora jay?",
+    "message": "Amader Padma Tech staff ra Windows laptop e Bangla te kaj korte subidha pay, settings theke language change kora jabe ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "API documentation kothay pabo?",
+    "message": "Amader Jamuna Systems developer team apnader system er sathe integrate korte chay, guide link ta diben please.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "গ্রাহকের তথ্য ফাঁস হওয়ার আশঙ্কা",
+    "message": "গতকাল সন্ধ্যায় মেঘনা কমার্স ওয়ার্কস্পেসের গোপন ফাইল বাইরে থেকে অ্যাক্সেস করা হয়েছে বলে সন্দেহ হচ্ছে, ডাটা ব্রিচ হয়েছে কিনা দ্রুত দেখুন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Customer data leak hoyeche bole sondeho hocche",
+    "message": "gotokal sondhay Meghna Commerce workspace er private data baire theke access hoyeche bole mone hocche, data breach hoyeche kina check korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "সঠিক পাসওয়ার্ড দিলেও লগইন হচ্ছে না",
+    "message": "আমি নিশ্চিত সঠিক পাসওয়ার্ড দিচ্ছি, তবুও Android ফোন-এ প্রতিবার ভুল তথ্য দেখাচ্ছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Ojana location theke unauthorized login hoyeche",
+    "message": "kichukhon age amar permission chara onno desh theke keu Jamuna Systems account e login kore amar recovery email change kore diyeche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "অফিস ডেস্কটপ-এ সিএসভি ফাইল আপলোড কাজ করছে না",
+    "message": "কিছুক্ষণ আগে থেকে যমুনা সিস্টেমস-এর ফাইল আপলোড দিলেই মাঝপথে টাইমআউট হয়ে যাচ্ছে, কোনোমতেই কাজ শেষ হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Account recovery request submit hocche na",
+    "message": "Windows laptop theke NID chobi upload korar por Padma Tech recovery form ta submit korte parchina, button kaj korche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "সার্ভিসের আপটাইম ও ব্যাকআপ নীতি সম্পর্কে জানতে চাই",
+    "message": "টিম ক্লাউড সার্ভারে যমুনা সিস্টেমস-এর দৈনিক অটোমেটিক ব্যাকআপ কীভাবে সংরক্ষণ করা হয়?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "মেঘনা কমার্স-এর মাসিক ইনভয়েসে ভুল বিলিং অঙ্ক",
+    "message": "আমাদের বিজনেস প্ল্যানের এই মাসের ইনভয়েসে নির্ধারিত টাকার চেয়ে বেশি বিল (৪,৫০০ টাকা) দেখানো হয়েছে। দয়া করে সংশোধিত বিল পাঠান।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "গ্রাহকের তথ্য ফাঁস হওয়ার আশঙ্কা",
+    "message": "সকাল ১০টার দিকে পদ্মা টেক ওয়ার্কস্পেসের গোপন ফাইল বাইরে থেকে অ্যাক্সেস করা হয়েছে বলে সন্দেহ হচ্ছে, ডাটা ব্রিচ হয়েছে কিনা দ্রুত দেখুন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Ransomware attack e sob file encrypt hoye geche",
+    "message": "dupur 2tor somoy amader Android phone e ransomware dhuke sob kajer file lock kore diyeche ebong ransom chaiche. Urgent security help lagbe!",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Taka dileo Jamuna Systems account suspend hoye ache",
+    "message": "Ami Rocket theke 999 taka pay korechi, tarpor o billing due dekhiye amader service bondho kore diyeche. Taratari chalu korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "2FA bondho kore account takeover koreche",
+    "message": "Kono OTP charai kichukhon age keu amar 2FA off kore Jamuna Systems account takeover kore niyeche. Ekhoni recover korte help korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Dui bar 2990 taka kete niyeche (Surma Digital)",
+    "message": "dupur 2tor somoy Nagad diye payment korar somoy ekbar ei dui bar 2990 taka kete niyeche. Ekhoni extra taka refund korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Shared drive e malware ebong odbhut file pawa geche",
+    "message": "Android phone use korar somoy Surma Digital folder e ochena exe file ar malware alert dekha diyeche, ekhoni scan korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Customer data leak hoyeche bole sondeho hocche",
+    "message": "kichukhon age Jamuna Systems workspace er private data baire theke access hoyeche bole mone hocche, data breach hoyeche kina check korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "নোটিফিকেশন অ্যালার্ট ঠিকমতো আসছে না",
+    "message": "কিছুক্ষণ আগে থেকে নতুন মেসেজ এলেও অফিস ডেস্কটপ-এ কোনো শব্দ বা পপ-আপ নোটিফিকেশন দেখাচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Reseller partnership niye sadharon proshno",
+    "message": "Amra Surma Digital ekta local IT company, apnader partner program e join korar process ta ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "সাত দিন পার হলেও ২,৯৯০ টাকা রিফান্ড পাইনি",
+    "message": "বাতিল করা অর্ডারের ২,৯৯০ টাকা রিফান্ড এখনো আমার নগদ অ্যাকাউন্টে জমা হয়নি। লেনদেন আইডি যাচাই করে জানাবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Shared drive e malware ebong odbhut file pawa geche",
+    "message": "Windows laptop use korar somoy Padma Tech folder e ochena exe file ar malware alert dekha diyeche, ekhoni scan korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "শেয়ার্ড ফোল্ডারে ম্যালওয়্যার ও সন্দেহজনক ফাইল",
+    "message": "MacBook ব্রাউজার ব্যবহার করার সময় মেঘনা কমার্স-এর ফোল্ডারে অদ্ভুত অচেনা প্রোগ্রাম ও ম্যালওয়্যার সতর্কতা দেখা দিয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Interface ki Bangla bhashay use kora jay?",
+    "message": "Amader Meghna Commerce staff ra MacBook Chrome e Bangla te kaj korte subidha pay, settings theke language change kora jabe ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Reseller partnership niye sadharon proshno",
+    "message": "Amra Jamuna Systems ekta local IT company, apnader partner program e join korar process ta ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "নতুন টিম মেম্বার প্রশিক্ষণের কোনো গাইড আছে?",
+    "message": "টিম প্ল্যানে নতুনদের শেখানোর জন্য ছোট ভিডিও টিউটোরিয়াল বা পিডিএফ ম্যানুয়াল থাকলে একটু শেয়ার করবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "আমার পাসওয়ার্ড ও এপিআই কী চুরি হয়েছে",
+    "message": "পদ্মা টেক-এর একটি পুরোনো লগে আমাদের এপিআই টোকেন ফাঁস হয়ে গেছে এবং সকাল ১০টার দিকে থেকে অজানা আইপি থেকে ব্যবহার হচ্ছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Dui bar 1499 taka kete niyeche (Padma Tech)",
+    "message": "sokal 10tar dike bKash diye payment korar somoy ekbar ei dui bar 1499 taka kete niyeche. Ekhoni extra taka refund korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Sondehojonok phishing email eseche (ref #BL-403)",
+    "message": "Apnader support er nam kore ekta link e Meghna Commerce er password chaowa hoyeche, eta ki fake scam email?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Reseller partnership niye sadharon proshno",
+    "message": "Amra Padma Tech ekta local IT company, apnader partner program e join korar process ta ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Jamuna Systems er jonno product demo dekhar somoy hobe ki?",
+    "message": "Amader Jamuna Systems team er jonno soptah er je kono din 20 minute er ekta online demo nite pari (office desktop e)?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Profile er nam ar phone number update korte chai",
+    "message": "Amar profile e Jamuna Systems er nam ta ektu vul ache, ota office desktop theke kivabe edit korbo bolben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Surma Digital server down, 500 error dekhacche",
+    "message": "dupur 2tor somoy theke Android phone e amader workspace khulche na, bar bar server error dekhacche. Urgent client er kaj atke ache.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Mobile ar desktop data sync hocche na",
+    "message": "Ami office desktop e je kaj korchi seta Jamuna Systems er onno device e update hocche na, sync spinner khali ghurche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Meghna Commerce er jonno product demo dekhar somoy hobe ki?",
+    "message": "Amader Meghna Commerce team er jonno soptah er je kono din 20 minute er ekta online demo nite pari (MacBook Chrome e)?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Thik password dileo login korte parchi na",
+    "message": "Ami sure amar password thik ache tobuo office desktop e login korle invalid credential dekhacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "পদ্মা টেক-এর জন্য প্রোডাক্ট ডেমো দেখার সুযোগ আছে কি?",
+    "message": "আমাদের পদ্মা টেক টিমের জন্য সপ্তাহের যেকোনো দিন ২০ মিনিটের একটি অনলাইন ডেমো পেতে পারি (Windows ল্যাপটপ স্ক্রিনশেয়ারে)?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "দ্বিতীয় একটি ব্যাকআপ ইমেইল যোগ করতে চাই",
+    "message": "মেঘনা কমার্স-এর মূল ইমেইলের পাশাপাশি আরেকটি ইমেইল অ্যাকাউন্টে যুক্ত করার অপশনটা কোথায় পাব?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Settings er ekta button kete jacche",
+    "message": "MacBook Chrome er choto screen e settings page er ekta button ektu bhanga dekhacche, kaj korte somossa nei tobe janalam.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Custom report export niye ekta poramorsho",
+    "message": "Surma Digital er monthly report e jodi department wise chart thakto tahole Android phone e review korte aro subidha hoto.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Agami maser bill ar receipt kothay pabo?",
+    "message": "Jamuna Systems er purono 999 taka payment gulor tax receipt eksathe download korar option ta kothay ache?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Software install korte gele error dekhacche",
+    "message": "Notun Android phone e app install korar somoy majhpothe atke jacche ebong retry korte bolche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Notun user der jonno training video ache ki?",
+    "message": "Team plan e notun member der sekhanor jonno kono Bangla tutorial ba PDF manual thakle share korben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "2FA verification code kaj korche na",
+    "message": "MacBook Chrome e authenticator app er code dewar poro system accept korche na ebong sign in kora jacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "কার্ড দিয়ে স্টার্টার সাবস্ক্রিপশন রিনিউ করা যাচ্ছে না",
+    "message": "সঠিক তথ্য দেওয়ার পরও সকাল ১০টার দিকে থেকে বিকাশ কার্ডে পেমেন্ট হচ্ছে না এবং রিনিউয়াল আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "কাস্টম রিপোর্ট এক্সপোর্টের একটি পরামর্শ",
+    "message": "সুরমা ডিজিটাল-এর মাসিক রিপোর্টে যদি বিভাগ অনুযায়ী আলাদা গ্রাফ দেখা যেত তবে Android ফোন-এ আমাদের কাজ আরও সহজ হতো।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "টু-ফ্যাক্টর ওটিপি কোড কাজ করছে না",
+    "message": "MacBook ব্রাউজার-এ অথেনটিকেটর অ্যাপের কোড দেওয়ার পরও সিস্টেম তা গ্রহণ করছে না এবং লগইন আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Friday ar Saturday ki support khola thake?",
+    "message": "Meghna Commerce er weekend e emergency dorkar hole apnader live support kokhon pawa jay (ref #BL-403)?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Username change kora jabe ki?",
+    "message": "Ami ki amar current username change kore Surma Digital er notun official nam dite parbo?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "সাত দিন পার হলেও ১,৪৯৯ টাকা রিফান্ড পাইনি",
+    "message": "বাতিল করা অর্ডারের ১,৪৯৯ টাকা রিফান্ড এখনো আমার বিকাশ অ্যাকাউন্টে জমা হয়নি। লেনদেন আইডি যাচাই করে জানাবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "মেঘনা কমার্স সার্ভারে সংযোগ হচ্ছে না, ৫০০ এরর দিচ্ছে",
+    "message": "গতকাল সন্ধ্যায় থেকে MacBook ব্রাউজার-এ আমাদের ওয়ার্কস্পেস খুলছে না, বারবার সার্ভার এরর দেখাচ্ছে। জরুরি ক্লায়েন্টের কাজ একদম বন্ধ।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "অচেনা ডিভাইস থেকে লগইন চেষ্টার সতর্কতা",
+    "message": "গতকাল সন্ধ্যায় একটি অজানা MacBook ব্রাউজার থেকে লগইন অ্যালার্ট এসেছে, আমি পাসওয়ার্ড পাল্টেছি তবুও চেক করবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Android ফোন-এ সিএসভি ফাইল আপলোড কাজ করছে না",
+    "message": "দুপুর ২টোর সময় থেকে সুরমা ডিজিটাল-এর ফাইল আপলোড দিলেই মাঝপথে টাইমআউট হয়ে যাচ্ছে, কোনোমতেই কাজ শেষ হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Urgent meeting er age Meghna Commerce account lock hoye geche",
+    "message": "gotokal sondhay koyekbar vul OTP dewar por amar account lock hoye geche, ekhoni client demo ache. Please taratari unlock korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "গুরুত্বপূর্ণ ডেটা এক্সপোর্ট সম্পূর্ণভাবে বন্ধ",
+    "message": "অফিসের রিপোর্ট বের করার সময় অফিস ডেস্কটপ-এ সিস্টেম পুরো জমে যাচ্ছে এবং কোনো ফাইল সেভ হচ্ছে না। দ্রুত সমাধান দরকার।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "ইউজারনেম পরিবর্তন করা যাবে কি?",
+    "message": "আমি কি আমার বর্তমান ইউজারনেম বদলে সুরমা ডিজিটাল-এর নতুন অফিসিয়াল নাম ব্যবহার করতে পারব?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "আমার পাসওয়ার্ড ও এপিআই কী চুরি হয়েছে",
+    "message": "যমুনা সিস্টেমস-এর একটি পুরোনো লগে আমাদের এপিআই টোকেন ফাঁস হয়ে গেছে এবং কিছুক্ষণ আগে থেকে অজানা আইপি থেকে ব্যবহার হচ্ছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "সন্দেহজনক ফিশিং ইমেইল পেয়েছি (রেফারেন্স #BN-404)",
+    "message": "আপনাদের সাপোর্টের নাম করে একটি অদ্ভুত লিংকে যমুনা সিস্টেমস-এর পাসওয়ার্ড চাওয়া হয়েছে, এটা কি ভুয়া প্রতারণা?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Password reset email asche na",
+    "message": "gotokal sondhay theke tinbar password reset korar chesta korlam kintu inbox ba spam kothao reset link aseni (ref #BL-403).",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "রিপোর্ট ফিল্টার ও সার্চ ফিচার কাজ করছে না",
+    "message": "MacBook ব্রাউজার-এ তারিখ অনুযায়ী টিকিট ফিল্টার করলে ভুল ফলাফল আসছে অথবা পেজ রিলোড হয়ে যাচ্ছে (গতকাল সন্ধ্যায়)।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Permission chara Business auto renewal charge hoyeche",
+    "message": "Subscription cancel korar poro gotokal sondhay amar card theke 4500 taka kete niyeche. Khub urgent refund lagbe.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "অজানা জায়গা থেকে অননুমোদিত লগইন হয়েছে",
+    "message": "সকাল ১০টার দিকে আমার অনুমতি ছাড়া অন্য দেশ থেকে পদ্মা টেক অ্যাকাউন্টে লগইন করে রিকভারি ইমেইল বদলে দেওয়া হয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "এপিআই ডকুমেন্টেশনের লিংক কোথায় পাব?",
+    "message": "আমাদের সুরমা ডিজিটাল ডেভেলপার টিম আপনাদের সার্ভিসের সাথে যুক্ত করতে চায়, বাংলা বা ইংরেজি গাইড থাকলে দেবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "ইউজারনেম পরিবর্তন করা যাবে কি?",
+    "message": "আমি কি আমার বর্তমান ইউজারনেম বদলে যমুনা সিস্টেমস-এর নতুন অফিসিয়াল নাম ব্যবহার করতে পারব?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "কাস্টম রিপোর্ট এক্সপোর্টের একটি পরামর্শ",
+    "message": "পদ্মা টেক-এর মাসিক রিপোর্টে যদি বিভাগ অনুযায়ী আলাদা গ্রাফ দেখা যেত তবে Windows ল্যাপটপ-এ আমাদের কাজ আরও সহজ হতো।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "সাত দিন পার হলেও ৪,৫০০ টাকা রিফান্ড পাইনি",
+    "message": "বাতিল করা অর্ডারের ৪,৫০০ টাকা রিফান্ড এখনো আমার ডেবিট কার্ড অ্যাকাউন্টে জমা হয়নি। লেনদেন আইডি যাচাই করে জানাবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Monthly theke yearly billing e jabo kivabe?",
+    "message": "Amra ki Pro plan change kore yearly billing korte parbo? Nagad diye pay kora jabe ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Backup email add korar option kothay?",
+    "message": "Meghna Commerce er primary email er pasapasi arekta secondary email account e add korte chai, kothay pabo?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "আপনাদের পার্টনার প্রোগ্রাম নিয়ে সাধারণ প্রশ্ন",
+    "message": "আমরা সুরমা ডিজিটাল একটি স্থানীয় আইটি প্রতিষ্ঠান, আপনাদের রিসেলার প্রোগ্রামে যুক্ত হওয়ার নিয়ম কী?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "2FA verification code kaj korche na",
+    "message": "office desktop e authenticator app er code dewar poro system accept korche na ebong sign in kora jacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "শুক্রবার ও শনিবার কি সাপোর্ট খোলা থাকে?",
+    "message": "মেঘনা কমার্স-এর ছুটির দিনে জরুরি প্রয়োজনে আপনাদের লাইভ চ্যাট সাপোর্ট কখন পাওয়া যায় (রেফারেন্স #BN-403)?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "API documentation kothay pabo?",
+    "message": "Amader Meghna Commerce developer team apnader system er sathe integrate korte chay, guide link ta diben please.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Agami maser bill ar receipt kothay pabo?",
+    "message": "Padma Tech er purono 1499 taka payment gulor tax receipt eksathe download korar option ta kothay ache?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Friday ar Saturday ki support khola thake?",
+    "message": "Padma Tech er weekend e emergency dorkar hole apnader live support kokhon pawa jay (ref #BL-401)?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে (পদ্মা টেক)",
+    "message": "সকাল ১০টার দিকে আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে এবং পাসওয়ার্ড বদলে ফেলায় আমি আর লগইন করতে পারছি না। দয়া করে এখনি অ্যাকাউন্ট বন্ধ করুন!",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Windows ল্যাপটপ-এ সিএসভি ফাইল আপলোড কাজ করছে না",
+    "message": "সকাল ১০টার দিকে থেকে পদ্মা টেক-এর ফাইল আপলোড দিলেই মাঝপথে টাইমআউট হয়ে যাচ্ছে, কোনোমতেই কাজ শেষ হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Username change kora jabe ki?",
+    "message": "Ami ki amar current username change kore Padma Tech er notun official nam dite parbo?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Backup email add korar option kothay?",
+    "message": "Jamuna Systems er primary email er pasapasi arekta secondary email account e add korte chai, kothay pabo?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Account recovery request submit hocche na",
+    "message": "Android phone theke NID chobi upload korar por Surma Digital recovery form ta submit korte parchina, button kaj korche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "সন্দেহজনক ফিশিং ইমেইল পেয়েছি (রেফারেন্স #BN-402)",
+    "message": "আপনাদের সাপোর্টের নাম করে একটি অদ্ভুত লিংকে সুরমা ডিজিটাল-এর পাসওয়ার্ড চাওয়া হয়েছে, এটা কি ভুয়া প্রতারণা?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Custom report export niye ekta poramorsho",
+    "message": "Meghna Commerce er monthly report e jodi department wise chart thakto tahole MacBook Chrome e review korte aro subidha hoto.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "সার্ভিসের আপটাইম ও ব্যাকআপ নীতি সম্পর্কে জানতে চাই",
+    "message": "স্টার্টার ক্লাউড সার্ভারে পদ্মা টেক-এর দৈনিক অটোমেটিক ব্যাকআপ কীভাবে সংরক্ষণ করা হয়?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "পদ্মা টেক-এর মাসিক ইনভয়েসে ভুল বিলিং অঙ্ক",
+    "message": "আমাদের স্টার্টার প্ল্যানের এই মাসের ইনভয়েসে নির্ধারিত টাকার চেয়ে বেশি বিল (১,৪৯৯ টাকা) দেখানো হয়েছে। দয়া করে সংশোধিত বিল পাঠান।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Phone haranor por ekdom login korte parchi na",
+    "message": "Amar purono SIM haray geche tai Android phone e OTP pacchina ebong Surma Digital account e dhukte parchi na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "প্রোফাইলের নাম ও ঠিকানা হালনাগাদ করতে চাই",
+    "message": "আমার অ্যাকাউন্টে সুরমা ডিজিটাল-এর নাম বানান ভুল আছে, ওটা Android ফোন থেকে কীভাবে ঠিক করব জানাবেন?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Sondehojonok phishing email eseche (ref #BL-401)",
+    "message": "Apnader support er nam kore ekta link e Padma Tech er password chaowa hoyeche, eta ki fake scam email?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Server backup policy somporke jante chai",
+    "message": "Team cloud server e Jamuna Systems er protidin auto backup kivabe store kora hoy ektu janaben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "এপিআই ডকুমেন্টেশনের লিংক কোথায় পাব?",
+    "message": "আমাদের যমুনা সিস্টেমস ডেভেলপার টিম আপনাদের সার্ভিসের সাথে যুক্ত করতে চায়, বাংলা বা ইংরেজি গাইড থাকলে দেবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "কার্ড দিয়ে প্রো সাবস্ক্রিপশন রিনিউ করা যাচ্ছে না",
+    "message": "সঠিক তথ্য দেওয়ার পরও দুপুর ২টোর সময় থেকে নগদ কার্ডে পেমেন্ট হচ্ছে না এবং রিনিউয়াল আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Account compromise kore unauthorized taka khoroch hoyeche",
+    "message": "Keu amar password churi kore debit card theke 4500 taka transaction korar chesta koreche. Taratari action nin.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Email verification link expire dekhacche",
+    "message": "gotokal sondhay notun Meghna Commerce account kholar sathe sathei link e click korleo verify hocche na ebong login atke ache.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Software install korte gele error dekhacche",
+    "message": "Notun office desktop e app install korar somoy majhpothe atke jacche ebong retry korte bolche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "রিপোর্ট ফিল্টার ও সার্চ ফিচার কাজ করছে না",
+    "message": "Windows ল্যাপটপ-এ তারিখ অনুযায়ী টিকিট ফিল্টার করলে ভুল ফলাফল আসছে অথবা পেজ রিলোড হয়ে যাচ্ছে (সকাল ১০টার দিকে)।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "2FA bondho kore account takeover koreche",
+    "message": "Kono OTP charai dupur 2tor somoy keu amar 2FA off kore Surma Digital account takeover kore niyeche. Ekhoni recover korte help korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Starter plan neyar age kichu clarity dorkar",
+    "message": "Agami Monday theke Padma Tech e amra notun member add korbo, tar age agreement details ar bKash payment jana lagbe.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "বড় তালিকা লোড হতে একটু সময় নিচ্ছে",
+    "message": "পদ্মা টেক-এর ইতিহাসের পাতাটা Windows ল্যাপটপ-এ খুলতে আগের চেয়ে কয়েক সেকেন্ড বেশি সময় নিচ্ছে, একটু দেখলে ভালো হয়।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Interface ki Bangla bhashay use kora jay?",
+    "message": "Amader Surma Digital staff ra Android phone e Bangla te kaj korte subidha pay, settings theke language change kora jabe ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "সঠিক পাসওয়ার্ড দিলেও লগইন হচ্ছে না",
+    "message": "আমি নিশ্চিত সঠিক পাসওয়ার্ড দিচ্ছি, তবুও অফিস ডেস্কটপ-এ প্রতিবার ভুল তথ্য দেখাচ্ছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Notification alert thikmoto asche na",
+    "message": "dupur 2tor somoy theke notun ticket asleo Android phone e kono sound ba popup alert dekhacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Notun user der jonno training video ache ki?",
+    "message": "Starter plan e notun member der sekhanor jonno kono Bangla tutorial ba PDF manual thakle share korben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "শেয়ার্ড ফোল্ডারে ম্যালওয়্যার ও সন্দেহজনক ফাইল",
+    "message": "Windows ল্যাপটপ ব্যবহার করার সময় পদ্মা টেক-এর ফোল্ডারে অদ্ভুত অচেনা প্রোগ্রাম ও ম্যালওয়্যার সতর্কতা দেখা দিয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "জরুরি কাজের আগে যমুনা সিস্টেমস অ্যাকাউন্ট লক হয়ে গেছে",
+    "message": "কিছুক্ষণ আগে কয়েকবার ভুল কোড দেওয়ায় আমার অ্যাকাউন্ট লক হয়ে গেছে, এখনই ক্লায়েন্ট প্রেজেন্টেশন আছে। দ্রুত খুলে দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Permission chara Starter auto renewal charge hoyeche",
+    "message": "Subscription cancel korar poro sokal 10tar dike amar card theke 1499 taka kete niyeche. Khub urgent refund lagbe.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "র‍্যানসমওয়্যার আক্রমণে সব ফাইল এনক্রিপ্ট হয়েছে",
+    "message": "দুপুর ২টোর সময় আমাদের Android ফোন-এ র‍্যানসমওয়্যার ঢুকে সব কাজের ফাইল লক করে দিয়েছে এবং মুক্তিপণ চাইছে। জরুরি সাহায্য চাই।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "পাসওয়ার্ড রিসেট ইমেইল আসছে না",
+    "message": "কিছুক্ষণ আগে থেকে তিনবার পাসওয়ার্ড রিসেট চেষ্টার পরও ইনবক্স বা স্প্যামে কোনো লিংক আসেনি (রেফারেন্স #BN-404)।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Card diye Pro subscription renew hocche na",
+    "message": "Sothik card info dewar poro dupur 2tor somoy theke Nagad payment decline dekhacche ebong plan renew kora jacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Email verification link expire dekhacche",
+    "message": "kichukhon age notun Jamuna Systems account kholar sathe sathei link e click korleo verify hocche na ebong login atke ache.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "মেঘনা কমার্স-এর জন্য প্রোডাক্ট ডেমো দেখার সুযোগ আছে কি?",
+    "message": "আমাদের মেঘনা কমার্স টিমের জন্য সপ্তাহের যেকোনো দিন ২০ মিনিটের একটি অনলাইন ডেমো পেতে পারি (MacBook ব্রাউজার স্ক্রিনশেয়ারে)?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Mobile ar desktop data sync hocche na",
+    "message": "Ami Android phone e je kaj korchi seta Surma Digital er onno device e update hocche na, sync spinner khali ghurche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Ransomware attack e sob file encrypt hoye geche",
+    "message": "kichukhon age amader office desktop e ransomware dhuke sob kajer file lock kore diyeche ebong ransom chaiche. Urgent security help lagbe!",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Settings er ekta button kete jacche",
+    "message": "office desktop er choto screen e settings page er ekta button ektu bhanga dekhacche, kaj korte somossa nei tobe janalam.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Customer data leak hoyeche bole sondeho hocche",
+    "message": "sokal 10tar dike Padma Tech workspace er private data baire theke access hoyeche bole mone hocche, data breach hoyeche kina check korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "টু-ফ্যাক্টর বন্ধ করে অ্যাকাউন্ট নিয়ে নিয়েছে",
+    "message": "কোনো ওটিপি ছাড়াই দুপুর ২টোর সময় কেউ আমার টু-ফ্যাক্টর নিরাপত্তা বন্ধ করে সুরমা ডিজিটাল অ্যাকাউন্ট দখল করেছে। দয়া করে এক্ষুনি রক্ষা করুন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Stolen credentials diye API token toiri hoyeche",
+    "message": "Keu Meghna Commerce er login credentials churi kore notun API key create koreche ebong gotokal sondhay theke ojana IP theke call jacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Search ar date filter kaj korche na",
+    "message": "dupur 2tor somoy theke Android phone e date diye ticket filter korle vul result asche ba page reload hoye jacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "আগের পাঠানো সাপোর্ট অনুরোধের উত্তর পাইনি",
+    "message": "গতকাল সন্ধ্যায় মেঘনা কমার্স থেকে একটি সাধারণ বিষয়ে মেসেজ পাঠিয়েছিলাম (রেফারেন্স #BN-403), এখনো কোনো আপডেট না পাওয়ায় আবার লিখছি।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Notification alert thikmoto asche na",
+    "message": "sokal 10tar dike theke notun ticket asleo Windows laptop e kono sound ba popup alert dekhacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Profile er nam ar phone number update korte chai",
+    "message": "Amar profile e Meghna Commerce er nam ta ektu vul ache, ota MacBook Chrome theke kivabe edit korbo bolben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Ojana location theke unauthorized login hoyeche",
+    "message": "gotokal sondhay amar permission chara onno desh theke keu Meghna Commerce account e login kore amar recovery email change kore diyeche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "পুরোনো পেমেন্ট রসিদ কোথায় পাব?",
+    "message": "পদ্মা টেক-এর গত তিন মাসের ১,৪৯৯ টাকা পেমেন্টের কর রসিদগুলো একসাথে ডাউনলোড করার নিয়মটা একটু জানাবেন?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "শুক্রবার ও শনিবার কি সাপোর্ট খোলা থাকে?",
+    "message": "যমুনা সিস্টেমস-এর ছুটির দিনে জরুরি প্রয়োজনে আপনাদের লাইভ চ্যাট সাপোর্ট কখন পাওয়া যায় (রেফারেন্স #BN-404)?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "সুরমা ডিজিটাল-এর জন্য প্রোডাক্ট ডেমো দেখার সুযোগ আছে কি?",
+    "message": "আমাদের সুরমা ডিজিটাল টিমের জন্য সপ্তাহের যেকোনো দিন ২০ মিনিটের একটি অনলাইন ডেমো পেতে পারি (Android ফোন স্ক্রিনশেয়ারে)?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "র‍্যানসমওয়্যার আক্রমণে সব ফাইল এনক্রিপ্ট হয়েছে",
+    "message": "কিছুক্ষণ আগে আমাদের অফিস ডেস্কটপ-এ র‍্যানসমওয়্যার ঢুকে সব কাজের ফাইল লক করে দিয়েছে এবং মুক্তিপণ চাইছে। জরুরি সাহায্য চাই।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "সবার Android ফোন-এ অ্যাপ খুলতেই ক্র্যাশ করছে",
+    "message": "দুপুর ২টোর সময় আপডেটের পর থেকে সুরমা ডিজিটাল টিমের Android ফোন-এ সফটওয়্যার চালু করলেই সাথে সাথে বন্ধ হয়ে যাচ্ছে। কাজ পুরো আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "কার্ড দিয়ে টিম সাবস্ক্রিপশন রিনিউ করা যাচ্ছে না",
+    "message": "সঠিক তথ্য দেওয়ার পরও কিছুক্ষণ আগে থেকে রকেট কার্ডে পেমেন্ট হচ্ছে না এবং রিনিউয়াল আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Backup email add korar option kothay?",
+    "message": "Surma Digital er primary email er pasapasi arekta secondary email account e add korte chai, kothay pabo?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Stolen credentials diye API token toiri hoyeche",
+    "message": "Keu Surma Digital er login credentials churi kore notun API key create koreche ebong dupur 2tor somoy theke ojana IP theke call jacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "শুক্রবার ও শনিবার কি সাপোর্ট খোলা থাকে?",
+    "message": "পদ্মা টেক-এর ছুটির দিনে জরুরি প্রয়োজনে আপনাদের লাইভ চ্যাট সাপোর্ট কখন পাওয়া যায় (রেফারেন্স #BN-401)?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Agami maser bill ar receipt kothay pabo?",
+    "message": "Surma Digital er purono 2990 taka payment gulor tax receipt eksathe download korar option ta kothay ache?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Agam soptah er ticket er kono reply pelam na",
+    "message": "kichukhon age Jamuna Systems theke ekta general proshno korechilam (ref #BL-404), ekhono kono update pai nai tai abar likhchi.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "মাসিক থেকে বার্ষিক বিলে কীভাবে যাব?",
+    "message": "আমরা কি বিজনেস প্ল্যান বদলে বার্ষিক বিলিং নিতে পারি? এতে পেমেন্ট পদ্ধতি ডেবিট কার্ড রাখা যাবে কি?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "অ্যাকাউন্ট দখল করে অননুমোদিত লেনদেন চালানো হয়েছে",
+    "message": "কেউ আমার লগইন তথ্য চুরি করে ডেবিট কার্ড থেকে ৪,৫০০ টাকা খরচের চেষ্টা করেছে। দ্রুত নিরাপত্তা ব্যবস্থা নিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Custom report export niye ekta poramorsho",
+    "message": "Jamuna Systems er monthly report e jodi department wise chart thakto tahole office desktop e review korte aro subidha hoto.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "অ্যাকাউন্ট দখল করে অননুমোদিত লেনদেন চালানো হয়েছে",
+    "message": "কেউ আমার লগইন তথ্য চুরি করে রকেট থেকে ৯৯৯ টাকা খরচের চেষ্টা করেছে। দ্রুত নিরাপত্তা ব্যবস্থা নিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Shared drive e malware ebong odbhut file pawa geche",
+    "message": "MacBook Chrome use korar somoy Meghna Commerce folder e ochena exe file ar malware alert dekha diyeche, ekhoni scan korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "র‍্যানসমওয়্যার আক্রমণে সব ফাইল এনক্রিপ্ট হয়েছে",
+    "message": "সকাল ১০টার দিকে আমাদের Windows ল্যাপটপ-এ র‍্যানসমওয়্যার ঢুকে সব কাজের ফাইল লক করে দিয়েছে এবং মুক্তিপণ চাইছে। জরুরি সাহায্য চাই।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Email verification link expire dekhacche",
+    "message": "sokal 10tar dike notun Padma Tech account kholar sathe sathei link e click korleo verify hocche na ebong login atke ache.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "2FA verification code kaj korche na",
+    "message": "Windows laptop e authenticator app er code dewar poro system accept korche na ebong sign in kora jacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Account recovery request submit hocche na",
+    "message": "MacBook Chrome theke NID chobi upload korar por Meghna Commerce recovery form ta submit korte parchina, button kaj korche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "টাকা কাটলেও পদ্মা টেক অ্যাকাউন্ট সাসপেন্ড দেখাচ্ছে",
+    "message": "আমি বিকাশ থেকে ১,৪৯৯ টাকা পরিশোধ করেছি, অথচ বিলিং বাকি দেখিয়ে আমাদের সার্ভিস বন্ধ করে দেওয়া হয়েছে। এখনি ঠিক করে দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "নতুন টিম মেম্বার প্রশিক্ষণের কোনো গাইড আছে?",
+    "message": "স্টার্টার প্ল্যানে নতুনদের শেখানোর জন্য ছোট ভিডিও টিউটোরিয়াল বা পিডিএফ ম্যানুয়াল থাকলে একটু শেয়ার করবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Mobile ar desktop data sync hocche na",
+    "message": "Ami MacBook Chrome e je kaj korchi seta Meghna Commerce er onno device e update hocche na, sync spinner khali ghurche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Urgent meeting er age Padma Tech account lock hoye geche",
+    "message": "sokal 10tar dike koyekbar vul OTP dewar por amar account lock hoye geche, ekhoni client demo ache. Please taratari unlock korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "আগের পাঠানো সাপোর্ট অনুরোধের উত্তর পাইনি",
+    "message": "কিছুক্ষণ আগে যমুনা সিস্টেমস থেকে একটি সাধারণ বিষয়ে মেসেজ পাঠিয়েছিলাম (রেফারেন্স #BN-404), এখনো কোনো আপডেট না পাওয়ায় আবার লিখছি।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "ইনস্টলেশন করার সময় এরর কোড দেখাচ্ছে",
+    "message": "নতুন Android ফোন-এ সফটওয়্যার ইনস্টল করতে গেলে মাঝপথে আটকে যাচ্ছে এবং পুনরায় চেষ্টা করতে বলছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "গুরুত্বপূর্ণ ডেটা এক্সপোর্ট সম্পূর্ণভাবে বন্ধ",
+    "message": "অফিসের রিপোর্ট বের করার সময় Windows ল্যাপটপ-এ সিস্টেম পুরো জমে যাচ্ছে এবং কোনো ফাইল সেভ হচ্ছে না। দ্রুত সমাধান দরকার।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "কাস্টম রিপোর্ট এক্সপোর্টের একটি পরামর্শ",
+    "message": "মেঘনা কমার্স-এর মাসিক রিপোর্টে যদি বিভাগ অনুযায়ী আলাদা গ্রাফ দেখা যেত তবে MacBook ব্রাউজার-এ আমাদের কাজ আরও সহজ হতো।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Server backup policy somporke jante chai",
+    "message": "Pro cloud server e Surma Digital er protidin auto backup kivabe store kora hoy ektu janaben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "শুক্রবার ও শনিবার কি সাপোর্ট খোলা থাকে?",
+    "message": "সুরমা ডিজিটাল-এর ছুটির দিনে জরুরি প্রয়োজনে আপনাদের লাইভ চ্যাট সাপোর্ট কখন পাওয়া যায় (রেফারেন্স #BN-402)?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "রিপোর্ট ফিল্টার ও সার্চ ফিচার কাজ করছে না",
+    "message": "অফিস ডেস্কটপ-এ তারিখ অনুযায়ী টিকিট ফিল্টার করলে ভুল ফলাফল আসছে অথবা পেজ রিলোড হয়ে যাচ্ছে (কিছুক্ষণ আগে)।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "ড্যাশবোর্ড থেকে পিডিএফ ইনভয়েস ডাউনলোড হচ্ছে না",
+    "message": "সুরমা ডিজিটাল-এর হিসাবের জন্য ২,৯৯০ টাকা পেমেন্টের ইনভয়েস দরকার, কিন্তু ডাউনলোড বাটনে ক্লিক করলে কিছু আসছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "এপিআই ডকুমেন্টেশনের লিংক কোথায় পাব?",
+    "message": "আমাদের মেঘনা কমার্স ডেভেলপার টিম আপনাদের সার্ভিসের সাথে যুক্ত করতে চায়, বাংলা বা ইংরেজি গাইড থাকলে দেবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "মোবাইল ও ডেস্কটপ ডেটা সিঙ্ক হচ্ছে না",
+    "message": "আমি Android ফোন-এ যে পরিবর্তন করছি তা সুরমা ডিজিটাল-এর অন্য ডিভাইসে দেখাচ্ছে না, সিঙ্ক আইকন শুধু ঘুরছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Card diye Starter subscription renew hocche na",
+    "message": "Sothik card info dewar poro sokal 10tar dike theke bKash payment decline dekhacche ebong plan renew kora jacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "2FA verification code kaj korche na",
+    "message": "Android phone e authenticator app er code dewar poro system accept korche na ebong sign in kora jacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Windows laptop e CSV file upload hocche na",
+    "message": "sokal 10tar dike theke Padma Tech er file upload dilei majhpothe timeout error asche, kono vabe upload complete hocche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "দুইবার ৪,৫০০ টাকা কেটে নেওয়া হয়েছে (মেঘনা কমার্স)",
+    "message": "গতকাল সন্ধ্যায় ডেবিট কার্ড দিয়ে পেমেন্ট করার সময় একবারেই দুইবার ৪,৫০০ টাকা কেটে নিয়েছে। দয়া করে জরুরি ভিত্তিতে বাড়তি টাকা ফেরত দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "সিম হারানোর পর একদম লগইন করতে পারছি না",
+    "message": "আমার পুরোনো নম্বর বন্ধ হয়ে যাওয়ায় MacBook ব্রাউজার-এ ওটিপি পাচ্ছি না এবং মেঘনা কমার্স অ্যাকাউন্টে ঢুকতে পারছি না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "জরুরি কাজের আগে সুরমা ডিজিটাল অ্যাকাউন্ট লক হয়ে গেছে",
+    "message": "দুপুর ২টোর সময় কয়েকবার ভুল কোড দেওয়ায় আমার অ্যাকাউন্ট লক হয়ে গেছে, এখনই ক্লায়েন্ট প্রেজেন্টেশন আছে। দ্রুত খুলে দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "মাসিক থেকে বার্ষিক বিলে কীভাবে যাব?",
+    "message": "আমরা কি স্টার্টার প্ল্যান বদলে বার্ষিক বিলিং নিতে পারি? এতে পেমেন্ট পদ্ধতি বিকাশ রাখা যাবে কি?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "PDF invoice download kora jacche na",
+    "message": "Meghna Commerce office er hisab er jonno 4500 taka payment er invoice lagbe, kintu download button e click korle kichu asche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Phone haranor por ekdom login korte parchi na",
+    "message": "Amar purono SIM haray geche tai office desktop e OTP pacchina ebong Jamuna Systems account e dhukte parchi na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Sondehojonok phishing email eseche (ref #BL-404)",
+    "message": "Apnader support er nam kore ekta link e Jamuna Systems er password chaowa hoyeche, eta ki fake scam email?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "বড় তালিকা লোড হতে একটু সময় নিচ্ছে",
+    "message": "মেঘনা কমার্স-এর ইতিহাসের পাতাটা MacBook ব্রাউজার-এ খুলতে আগের চেয়ে কয়েক সেকেন্ড বেশি সময় নিচ্ছে, একটু দেখলে ভালো হয়।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Interface ki Bangla bhashay use kora jay?",
+    "message": "Amader Jamuna Systems staff ra office desktop e Bangla te kaj korte subidha pay, settings theke language change kora jabe ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "টু-ফ্যাক্টর ওটিপি কোড কাজ করছে না",
+    "message": "Android ফোন-এ অথেনটিকেটর অ্যাপের কোড দেওয়ার পরও সিস্টেম তা গ্রহণ করছে না এবং লগইন আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "প্রোফাইলের নাম ও ঠিকানা হালনাগাদ করতে চাই",
+    "message": "আমার অ্যাকাউন্টে মেঘনা কমার্স-এর নাম বানান ভুল আছে, ওটা MacBook ব্রাউজার থেকে কীভাবে ঠিক করব জানাবেন?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Rocket payment fail holeo taka kete geche",
+    "message": "kichukhon age Rocket diye 999 taka payment korte giye fail dekhailo kintu taka kete niyeche, ektu check korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Urgent meeting er age Surma Digital account lock hoye geche",
+    "message": "dupur 2tor somoy koyekbar vul OTP dewar por amar account lock hoye geche, ekhoni client demo ache. Please taratari unlock korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Server backup policy somporke jante chai",
+    "message": "Business cloud server e Meghna Commerce er protidin auto backup kivabe store kora hoy ektu janaben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Monthly theke yearly billing e jabo kivabe?",
+    "message": "Amra ki Business plan change kore yearly billing korte parbo? debit card diye pay kora jabe ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "টাকা কাটলেও যমুনা সিস্টেমস অ্যাকাউন্ট সাসপেন্ড দেখাচ্ছে",
+    "message": "আমি রকেট থেকে ৯৯৯ টাকা পরিশোধ করেছি, অথচ বিলিং বাকি দেখিয়ে আমাদের সার্ভিস বন্ধ করে দেওয়া হয়েছে। এখনি ঠিক করে দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Monthly theke yearly billing e jabo kivabe?",
+    "message": "Amra ki Starter plan change kore yearly billing korte parbo? bKash diye pay kora jabe ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Notun user der jonno training video ache ki?",
+    "message": "Business plan e notun member der sekhanor jonno kono Bangla tutorial ba PDF manual thakle share korben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "পুরো ইন্টারফেস কি বাংলা ভাষায় ব্যবহার করা যায়?",
+    "message": "আমাদের পদ্মা টেক কর্মীরা Windows ল্যাপটপ-এ বাংলায় কাজ করতে স্বাচ্ছন্দ্য বোধ করেন, সেটিংস থেকে ভাষা বদলানো যাবে কি?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Sobar Android phone e app khultei crash hocche",
+    "message": "dupur 2tor somoy update er por theke Surma Digital team er sobar Android phone e software open korlei bondho hoye jacche. Kaj ekdom bondho.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Agam soptah er ticket er kono reply pelam na",
+    "message": "dupur 2tor somoy Surma Digital theke ekta general proshno korechilam (ref #BL-402), ekhono kono update pai nai tai abar likhchi.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Notun user der jonno training video ache ki?",
+    "message": "Pro plan e notun member der sekhanor jonno kono Bangla tutorial ba PDF manual thakle share korben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "পুরো ইন্টারফেস কি বাংলা ভাষায় ব্যবহার করা যায়?",
+    "message": "আমাদের মেঘনা কমার্স কর্মীরা MacBook ব্রাউজার-এ বাংলায় কাজ করতে স্বাচ্ছন্দ্য বোধ করেন, সেটিংস থেকে ভাষা বদলানো যাবে কি?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Business plan neyar age kichu clarity dorkar",
+    "message": "Agami Monday theke Meghna Commerce e amra notun member add korbo, tar age agreement details ar debit card payment jana lagbe.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "দ্বিতীয় একটি ব্যাকআপ ইমেইল যোগ করতে চাই",
+    "message": "পদ্মা টেক-এর মূল ইমেইলের পাশাপাশি আরেকটি ইমেইল অ্যাকাউন্টে যুক্ত করার অপশনটা কোথায় পাব?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "সার্ভিসের আপটাইম ও ব্যাকআপ নীতি সম্পর্কে জানতে চাই",
+    "message": "প্রো ক্লাউড সার্ভারে সুরমা ডিজিটাল-এর দৈনিক অটোমেটিক ব্যাকআপ কীভাবে সংরক্ষণ করা হয়?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Surma Digital er masik invoice e bhul amount asche",
+    "message": "Ei maser bill e amader Pro plan er cheye beshi taka (2990 taka) dekhacche. Thik kora invoice ta pathaben please.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Sondehojonok phishing email eseche (ref #BL-402)",
+    "message": "Apnader support er nam kore ekta link e Surma Digital er password chaowa hoyeche, eta ki fake scam email?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "অ্যাকাউন্ট রিকভারি ফর্ম জমা দিতে পারছি না",
+    "message": "অফিস ডেস্কটপ থেকে আইডি যাচাইয়ের ছবি আপলোড করার পর যমুনা সিস্টেমস রিকভারি আবেদন সাবমিট হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Card diye Business subscription renew hocche na",
+    "message": "Sothik card info dewar poro gotokal sondhay theke debit card payment decline dekhacche ebong plan renew kora jacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "সন্দেহজনক ফিশিং ইমেইল পেয়েছি (রেফারেন্স #BN-403)",
+    "message": "আপনাদের সাপোর্টের নাম করে একটি অদ্ভুত লিংকে মেঘনা কমার্স-এর পাসওয়ার্ড চাওয়া হয়েছে, এটা কি ভুয়া প্রতারণা?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "ইনস্টলেশন করার সময় এরর কোড দেখাচ্ছে",
+    "message": "নতুন MacBook ব্রাউজার-এ সফটওয়্যার ইনস্টল করতে গেলে মাঝপথে আটকে যাচ্ছে এবং পুনরায় চেষ্টা করতে বলছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "আগের পাঠানো সাপোর্ট অনুরোধের উত্তর পাইনি",
+    "message": "সকাল ১০টার দিকে পদ্মা টেক থেকে একটি সাধারণ বিষয়ে মেসেজ পাঠিয়েছিলাম (রেফারেন্স #BN-401), এখনো কোনো আপডেট না পাওয়ায় আবার লিখছি।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "দুইবার ৯৯৯ টাকা কেটে নেওয়া হয়েছে (যমুনা সিস্টেমস)",
+    "message": "কিছুক্ষণ আগে রকেট দিয়ে পেমেন্ট করার সময় একবারেই দুইবার ৯৯৯ টাকা কেটে নিয়েছে। দয়া করে জরুরি ভিত্তিতে বাড়তি টাকা ফেরত দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "অ্যাকাউন্ট দখল করে অননুমোদিত লেনদেন চালানো হয়েছে",
+    "message": "কেউ আমার লগইন তথ্য চুরি করে নগদ থেকে ২,৯৯০ টাকা খরচের চেষ্টা করেছে। দ্রুত নিরাপত্তা ব্যবস্থা নিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Taka dileo Meghna Commerce account suspend hoye ache",
+    "message": "Ami debit card theke 4500 taka pay korechi, tarpor o billing due dekhiye amader service bondho kore diyeche. Taratari chalu korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "ড্যাশবোর্ড থেকে পিডিএফ ইনভয়েস ডাউনলোড হচ্ছে না",
+    "message": "মেঘনা কমার্স-এর হিসাবের জন্য ৪,৫০০ টাকা পেমেন্টের ইনভয়েস দরকার, কিন্তু ডাউনলোড বাটনে ক্লিক করলে কিছু আসছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "মোবাইল ও ডেস্কটপ ডেটা সিঙ্ক হচ্ছে না",
+    "message": "আমি MacBook ব্রাউজার-এ যে পরিবর্তন করছি তা মেঘনা কমার্স-এর অন্য ডিভাইসে দেখাচ্ছে না, সিঙ্ক আইকন শুধু ঘুরছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "নগদ পেমেন্ট ব্যর্থ হলেও টাকা কেটেছে",
+    "message": "দুপুর ২টোর সময় নগদ থেকে ২,৯৯০ টাকা পেমেন্ট করতে গিয়ে ব্যর্থ দেখালো, কিন্তু অ্যাকাউন্ট থেকে টাকা ঠিকই কেটে নিয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "এপিআই ডকুমেন্টেশনের লিংক কোথায় পাব?",
+    "message": "আমাদের পদ্মা টেক ডেভেলপার টিম আপনাদের সার্ভিসের সাথে যুক্ত করতে চায়, বাংলা বা ইংরেজি গাইড থাকলে দেবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Account compromise kore unauthorized taka khoroch hoyeche",
+    "message": "Keu amar password churi kore Rocket theke 999 taka transaction korar chesta koreche. Taratari action nin.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Shared drive e malware ebong odbhut file pawa geche",
+    "message": "office desktop use korar somoy Jamuna Systems folder e ochena exe file ar malware alert dekha diyeche, ekhoni scan korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "ইউজারনেম পরিবর্তন করা যাবে কি?",
+    "message": "আমি কি আমার বর্তমান ইউজারনেম বদলে মেঘনা কমার্স-এর নতুন অফিসিয়াল নাম ব্যবহার করতে পারব?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Ojana device theke login alert pelam",
+    "message": "gotokal sondhay ekta ochena MacBook Chrome theke suspicious login alert eseche, ami password change korechi tobuo check korben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Pro plan neyar age kichu clarity dorkar",
+    "message": "Agami Monday theke Surma Digital e amra notun member add korbo, tar age agreement details ar Nagad payment jana lagbe.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "office desktop e CSV file upload hocche na",
+    "message": "kichukhon age theke Jamuna Systems er file upload dilei majhpothe timeout error asche, kono vabe upload complete hocche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "মোবাইল ও ডেস্কটপ ডেটা সিঙ্ক হচ্ছে না",
+    "message": "আমি অফিস ডেস্কটপ-এ যে পরিবর্তন করছি তা যমুনা সিস্টেমস-এর অন্য ডিভাইসে দেখাচ্ছে না, সিঙ্ক আইকন শুধু ঘুরছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "যমুনা সিস্টেমস-এর জন্য প্রোডাক্ট ডেমো দেখার সুযোগ আছে কি?",
+    "message": "আমাদের যমুনা সিস্টেমস টিমের জন্য সপ্তাহের যেকোনো দিন ২০ মিনিটের একটি অনলাইন ডেমো পেতে পারি (অফিস ডেস্কটপ স্ক্রিনশেয়ারে)?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Ransomware attack e sob file encrypt hoye geche",
+    "message": "gotokal sondhay amader MacBook Chrome e ransomware dhuke sob kajer file lock kore diyeche ebong ransom chaiche. Urgent security help lagbe!",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Server backup policy somporke jante chai",
+    "message": "Starter cloud server e Padma Tech er protidin auto backup kivabe store kora hoy ektu janaben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "MacBook Chrome e CSV file upload hocche na",
+    "message": "gotokal sondhay theke Meghna Commerce er file upload dilei majhpothe timeout error asche, kono vabe upload complete hocche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Jamuna Systems er masik invoice e bhul amount asche",
+    "message": "Ei maser bill e amader Team plan er cheye beshi taka (999 taka) dekhacche. Thik kora invoice ta pathaben please.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Ojana device theke login alert pelam",
+    "message": "kichukhon age ekta ochena office desktop theke suspicious login alert eseche, ami password change korechi tobuo check korben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে (যমুনা সিস্টেমস)",
+    "message": "কিছুক্ষণ আগে আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে এবং পাসওয়ার্ড বদলে ফেলায় আমি আর লগইন করতে পারছি না। দয়া করে এখনি অ্যাকাউন্ট বন্ধ করুন!",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Urgent meeting er age Jamuna Systems account lock hoye geche",
+    "message": "kichukhon age koyekbar vul OTP dewar por amar account lock hoye geche, ekhoni client demo ache. Please taratari unlock korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Phone haranor por ekdom login korte parchi na",
+    "message": "Amar purono SIM haray geche tai Windows laptop e OTP pacchina ebong Padma Tech account e dhukte parchi na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Amar account hack hoye geche (Jamuna Systems)",
+    "message": "kichukhon age amar account hack hoye geche ebong ami ar login korte parchi na. Please ekhoni amar account lock kore sahajjo korun!",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Dui bar 4500 taka kete niyeche (Meghna Commerce)",
+    "message": "gotokal sondhay debit card diye payment korar somoy ekbar ei dui bar 4500 taka kete niyeche. Ekhoni extra taka refund korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "ইউজারনেম পরিবর্তন করা যাবে কি?",
+    "message": "আমি কি আমার বর্তমান ইউজারনেম বদলে পদ্মা টেক-এর নতুন অফিসিয়াল নাম ব্যবহার করতে পারব?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Sobar MacBook Chrome e app khultei crash hocche",
+    "message": "gotokal sondhay update er por theke Meghna Commerce team er sobar MacBook Chrome e software open korlei bondho hoye jacche. Kaj ekdom bondho.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Report export korar somoy system hang hocche",
+    "message": "Aj Android phone e kono file export kora jacche na, click korlei screen freeze hoye jacche. Taratari fix korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "API documentation kothay pabo?",
+    "message": "Amader Surma Digital developer team apnader system er sathe integrate korte chay, guide link ta diben please.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "অ্যাকাউন্ট ভেরিফিকেশন লিংক মেয়াদোত্তীর্ণ দেখাচ্ছে",
+    "message": "কিছুক্ষণ আগে নতুন যমুনা সিস্টেমস অ্যাকাউন্ট খোলার সাথে সাথেই লিংকে ক্লিক করলেও ভেরিফাই হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Ojana location theke unauthorized login hoyeche",
+    "message": "dupur 2tor somoy amar permission chara onno desh theke keu Surma Digital account e login kore amar recovery email change kore diyeche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "ইনস্টলেশন করার সময় এরর কোড দেখাচ্ছে",
+    "message": "নতুন অফিস ডেস্কটপ-এ সফটওয়্যার ইনস্টল করতে গেলে মাঝপথে আটকে যাচ্ছে এবং পুনরায় চেষ্টা করতে বলছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Ek soptah hoye gelo 4500 taka refund pelam na",
+    "message": "Cancel kora order er 4500 taka refund ekhono amar debit card e aseni. Transaction ta kothay atke ache bolben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "অচেনা ডিভাইস থেকে লগইন চেষ্টার সতর্কতা",
+    "message": "দুপুর ২টোর সময় একটি অজানা Android ফোন থেকে লগইন অ্যালার্ট এসেছে, আমি পাসওয়ার্ড পাল্টেছি তবুও চেক করবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Reseller partnership niye sadharon proshno",
+    "message": "Amra Meghna Commerce ekta local IT company, apnader partner program e join korar process ta ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Friday ar Saturday ki support khola thake?",
+    "message": "Jamuna Systems er weekend e emergency dorkar hole apnader live support kokhon pawa jay (ref #BL-404)?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "PDF invoice download kora jacche na",
+    "message": "Padma Tech office er hisab er jonno 1499 taka payment er invoice lagbe, kintu download button e click korle kichu asche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "পুরোনো পেমেন্ট রসিদ কোথায় পাব?",
+    "message": "সুরমা ডিজিটাল-এর গত তিন মাসের ২,৯৯০ টাকা পেমেন্টের কর রসিদগুলো একসাথে ডাউনলোড করার নিয়মটা একটু জানাবেন?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Boro list load hote ektu beshi somoy nicche",
+    "message": "Jamuna Systems er ticket history page ta office desktop e open hote ager cheye koyek second beshi lagche, ektu dekhben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "রকেট পেমেন্ট ব্যর্থ হলেও টাকা কেটেছে",
+    "message": "কিছুক্ষণ আগে রকেট থেকে ৯৯৯ টাকা পেমেন্ট করতে গিয়ে ব্যর্থ দেখালো, কিন্তু অ্যাকাউন্ট থেকে টাকা ঠিকই কেটে নিয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "সাত দিন পার হলেও ৯৯৯ টাকা রিফান্ড পাইনি",
+    "message": "বাতিল করা অর্ডারের ৯৯৯ টাকা রিফান্ড এখনো আমার রকেট অ্যাকাউন্টে জমা হয়নি। লেনদেন আইডি যাচাই করে জানাবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "টাকা কাটলেও মেঘনা কমার্স অ্যাকাউন্ট সাসপেন্ড দেখাচ্ছে",
+    "message": "আমি ডেবিট কার্ড থেকে ৪,৫০০ টাকা পরিশোধ করেছি, অথচ বিলিং বাকি দেখিয়ে আমাদের সার্ভিস বন্ধ করে দেওয়া হয়েছে। এখনি ঠিক করে দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "আমার পাসওয়ার্ড ও এপিআই কী চুরি হয়েছে",
+    "message": "সুরমা ডিজিটাল-এর একটি পুরোনো লগে আমাদের এপিআই টোকেন ফাঁস হয়ে গেছে এবং দুপুর ২টোর সময় থেকে অজানা আইপি থেকে ব্যবহার হচ্ছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Sobar Windows laptop e app khultei crash hocche",
+    "message": "sokal 10tar dike update er por theke Padma Tech team er sobar Windows laptop e software open korlei bondho hoye jacche. Kaj ekdom bondho.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "আপনাদের পার্টনার প্রোগ্রাম নিয়ে সাধারণ প্রশ্ন",
+    "message": "আমরা যমুনা সিস্টেমস একটি স্থানীয় আইটি প্রতিষ্ঠান, আপনাদের রিসেলার প্রোগ্রামে যুক্ত হওয়ার নিয়ম কী?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Thik password dileo login korte parchi na",
+    "message": "Ami sure amar password thik ache tobuo Windows laptop e login korle invalid credential dekhacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Account compromise kore unauthorized taka khoroch hoyeche",
+    "message": "Keu amar password churi kore bKash theke 1499 taka transaction korar chesta koreche. Taratari action nin.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Report export korar somoy system hang hocche",
+    "message": "Aj MacBook Chrome e kono file export kora jacche na, click korlei screen freeze hoye jacche. Taratari fix korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "নোটিফিকেশন অ্যালার্ট ঠিকমতো আসছে না",
+    "message": "গতকাল সন্ধ্যায় থেকে নতুন মেসেজ এলেও MacBook ব্রাউজার-এ কোনো শব্দ বা পপ-আপ নোটিফিকেশন দেখাচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "কাস্টম রিপোর্ট এক্সপোর্টের একটি পরামর্শ",
+    "message": "যমুনা সিস্টেমস-এর মাসিক রিপোর্টে যদি বিভাগ অনুযায়ী আলাদা গ্রাফ দেখা যেত তবে অফিস ডেস্কটপ-এ আমাদের কাজ আরও সহজ হতো।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "নতুন টিম মেম্বার প্রশিক্ষণের কোনো গাইড আছে?",
+    "message": "প্রো প্ল্যানে নতুনদের শেখানোর জন্য ছোট ভিডিও টিউটোরিয়াল বা পিডিএফ ম্যানুয়াল থাকলে একটু শেয়ার করবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "সবার Windows ল্যাপটপ-এ অ্যাপ খুলতেই ক্র্যাশ করছে",
+    "message": "সকাল ১০টার দিকে আপডেটের পর থেকে পদ্মা টেক টিমের Windows ল্যাপটপ-এ সফটওয়্যার চালু করলেই সাথে সাথে বন্ধ হয়ে যাচ্ছে। কাজ পুরো আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Card diye Team subscription renew hocche na",
+    "message": "Sothik card info dewar poro kichukhon age theke Rocket payment decline dekhacche ebong plan renew kora jacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "পুরোনো পেমেন্ট রসিদ কোথায় পাব?",
+    "message": "মেঘনা কমার্স-এর গত তিন মাসের ৪,৫০০ টাকা পেমেন্টের কর রসিদগুলো একসাথে ডাউনলোড করার নিয়মটা একটু জানাবেন?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "সিম হারানোর পর একদম লগইন করতে পারছি না",
+    "message": "আমার পুরোনো নম্বর বন্ধ হয়ে যাওয়ায় অফিস ডেস্কটপ-এ ওটিপি পাচ্ছি না এবং যমুনা সিস্টেমস অ্যাকাউন্টে ঢুকতে পারছি না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "শেয়ার্ড ফোল্ডারে ম্যালওয়্যার ও সন্দেহজনক ফাইল",
+    "message": "Android ফোন ব্যবহার করার সময় সুরমা ডিজিটাল-এর ফোল্ডারে অদ্ভুত অচেনা প্রোগ্রাম ও ম্যালওয়্যার সতর্কতা দেখা দিয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Phone haranor por ekdom login korte parchi na",
+    "message": "Amar purono SIM haray geche tai MacBook Chrome e OTP pacchina ebong Meghna Commerce account e dhukte parchi na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "শেয়ার্ড ফোল্ডারে ম্যালওয়্যার ও সন্দেহজনক ফাইল",
+    "message": "অফিস ডেস্কটপ ব্যবহার করার সময় যমুনা সিস্টেমস-এর ফোল্ডারে অদ্ভুত অচেনা প্রোগ্রাম ও ম্যালওয়্যার সতর্কতা দেখা দিয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Search ar date filter kaj korche na",
+    "message": "sokal 10tar dike theke Windows laptop e date diye ticket filter korle vul result asche ba page reload hoye jacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Thik password dileo login korte parchi na",
+    "message": "Ami sure amar password thik ache tobuo Android phone e login korle invalid credential dekhacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "PDF invoice download kora jacche na",
+    "message": "Surma Digital office er hisab er jonno 2990 taka payment er invoice lagbe, kintu download button e click korle kichu asche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "গ্রাহকের তথ্য ফাঁস হওয়ার আশঙ্কা",
+    "message": "কিছুক্ষণ আগে যমুনা সিস্টেমস ওয়ার্কস্পেসের গোপন ফাইল বাইরে থেকে অ্যাক্সেস করা হয়েছে বলে সন্দেহ হচ্ছে, ডাটা ব্রিচ হয়েছে কিনা দ্রুত দেখুন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Meghna Commerce er masik invoice e bhul amount asche",
+    "message": "Ei maser bill e amader Business plan er cheye beshi taka (4500 taka) dekhacche. Thik kora invoice ta pathaben please.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Mobile ar desktop data sync hocche na",
+    "message": "Ami Windows laptop e je kaj korchi seta Padma Tech er onno device e update hocche na, sync spinner khali ghurche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "দ্বিতীয় একটি ব্যাকআপ ইমেইল যোগ করতে চাই",
+    "message": "যমুনা সিস্টেমস-এর মূল ইমেইলের পাশাপাশি আরেকটি ইমেইল অ্যাকাউন্টে যুক্ত করার অপশনটা কোথায় পাব?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "র‍্যানসমওয়্যার আক্রমণে সব ফাইল এনক্রিপ্ট হয়েছে",
+    "message": "গতকাল সন্ধ্যায় আমাদের MacBook ব্রাউজার-এ র‍্যানসমওয়্যার ঢুকে সব কাজের ফাইল লক করে দিয়েছে এবং মুক্তিপণ চাইছে। জরুরি সাহায্য চাই।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "MacBook ব্রাউজার-এ সিএসভি ফাইল আপলোড কাজ করছে না",
+    "message": "গতকাল সন্ধ্যায় থেকে মেঘনা কমার্স-এর ফাইল আপলোড দিলেই মাঝপথে টাইমআউট হয়ে যাচ্ছে, কোনোমতেই কাজ শেষ হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "জরুরি কাজের আগে পদ্মা টেক অ্যাকাউন্ট লক হয়ে গেছে",
+    "message": "সকাল ১০টার দিকে কয়েকবার ভুল কোড দেওয়ায় আমার অ্যাকাউন্ট লক হয়ে গেছে, এখনই ক্লায়েন্ট প্রেজেন্টেশন আছে। দ্রুত খুলে দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "অ্যাকাউন্ট ভেরিফিকেশন লিংক মেয়াদোত্তীর্ণ দেখাচ্ছে",
+    "message": "সকাল ১০টার দিকে নতুন পদ্মা টেক অ্যাকাউন্ট খোলার সাথে সাথেই লিংকে ক্লিক করলেও ভেরিফাই হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Padma Tech server down, 500 error dekhacche",
+    "message": "sokal 10tar dike theke Windows laptop e amader workspace khulche na, bar bar server error dekhacche. Urgent client er kaj atke ache.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "ড্যাশবোর্ডের একটি বোতাম ঠিক জায়গায় দেখাচ্ছে না",
+    "message": "Windows ল্যাপটপ-এর ছোট স্ক্রিনে সেটিংস মেনুর একটি লেখা সামান্য কেটে যাচ্ছে, কাজ করতে অসুবিধা না হলেও জানালাম।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Customer data leak hoyeche bole sondeho hocche",
+    "message": "dupur 2tor somoy Surma Digital workspace er private data baire theke access hoyeche bole mone hocche, data breach hoyeche kina check korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "মাসিক থেকে বার্ষিক বিলে কীভাবে যাব?",
+    "message": "আমরা কি টিম প্ল্যান বদলে বার্ষিক বিলিং নিতে পারি? এতে পেমেন্ট পদ্ধতি রকেট রাখা যাবে কি?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Report export korar somoy system hang hocche",
+    "message": "Aj office desktop e kono file export kora jacche na, click korlei screen freeze hoye jacche. Taratari fix korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Amar account hack hoye geche (Meghna Commerce)",
+    "message": "gotokal sondhay amar account hack hoye geche ebong ami ar login korte parchi na. Please ekhoni amar account lock kore sahajjo korun!",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Boro list load hote ektu beshi somoy nicche",
+    "message": "Meghna Commerce er ticket history page ta MacBook Chrome e open hote ager cheye koyek second beshi lagche, ektu dekhben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Amar account hack hoye geche (Surma Digital)",
+    "message": "dupur 2tor somoy amar account hack hoye geche ebong ami ar login korte parchi na. Please ekhoni amar account lock kore sahajjo korun!",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "অ্যাকাউন্ট দখল করে অননুমোদিত লেনদেন চালানো হয়েছে",
+    "message": "কেউ আমার লগইন তথ্য চুরি করে বিকাশ থেকে ১,৪৯৯ টাকা খরচের চেষ্টা করেছে। দ্রুত নিরাপত্তা ব্যবস্থা নিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "টিম প্ল্যান নেওয়ার আগে কিছু স্পষ্টতা দরকার",
+    "message": "আগামী সপ্তাহে যমুনা সিস্টেমস-এ আমরা নতুন সদস্য যোগ করব, এর আগে চুক্তির শর্ত ও রকেট পেমেন্ট নিয়ে জানা দরকার।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "সিম হারানোর পর একদম লগইন করতে পারছি না",
+    "message": "আমার পুরোনো নম্বর বন্ধ হয়ে যাওয়ায় Windows ল্যাপটপ-এ ওটিপি পাচ্ছি না এবং পদ্মা টেক অ্যাকাউন্টে ঢুকতে পারছি না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "অ্যাকাউন্ট রিকভারি ফর্ম জমা দিতে পারছি না",
+    "message": "Android ফোন থেকে আইডি যাচাইয়ের ছবি আপলোড করার পর সুরমা ডিজিটাল রিকভারি আবেদন সাবমিট হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "অচেনা ডিভাইস থেকে লগইন চেষ্টার সতর্কতা",
+    "message": "সকাল ১০টার দিকে একটি অজানা Windows ল্যাপটপ থেকে লগইন অ্যালার্ট এসেছে, আমি পাসওয়ার্ড পাল্টেছি তবুও চেক করবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Dui bar 999 taka kete niyeche (Jamuna Systems)",
+    "message": "kichukhon age Rocket diye payment korar somoy ekbar ei dui bar 999 taka kete niyeche. Ekhoni extra taka refund korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "মাসিক থেকে বার্ষিক বিলে কীভাবে যাব?",
+    "message": "আমরা কি প্রো প্ল্যান বদলে বার্ষিক বিলিং নিতে পারি? এতে পেমেন্ট পদ্ধতি নগদ রাখা যাবে কি?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Amar account hack hoye geche (Padma Tech)",
+    "message": "sokal 10tar dike amar account hack hoye geche ebong ami ar login korte parchi na. Please ekhoni amar account lock kore sahajjo korun!",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Thik password dileo login korte parchi na",
+    "message": "Ami sure amar password thik ache tobuo MacBook Chrome e login korle invalid credential dekhacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Ek soptah hoye gelo 999 taka refund pelam na",
+    "message": "Cancel kora order er 999 taka refund ekhono amar Rocket e aseni. Transaction ta kothay atke ache bolben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Boro list load hote ektu beshi somoy nicche",
+    "message": "Padma Tech er ticket history page ta Windows laptop e open hote ager cheye koyek second beshi lagche, ektu dekhben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "সার্ভিসের আপটাইম ও ব্যাকআপ নীতি সম্পর্কে জানতে চাই",
+    "message": "বিজনেস ক্লাউড সার্ভারে মেঘনা কমার্স-এর দৈনিক অটোমেটিক ব্যাকআপ কীভাবে সংরক্ষণ করা হয়?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "টু-ফ্যাক্টর বন্ধ করে অ্যাকাউন্ট নিয়ে নিয়েছে",
+    "message": "কোনো ওটিপি ছাড়াই গতকাল সন্ধ্যায় কেউ আমার টু-ফ্যাক্টর নিরাপত্তা বন্ধ করে মেঘনা কমার্স অ্যাকাউন্ট দখল করেছে। দয়া করে এক্ষুনি রক্ষা করুন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Custom report export niye ekta poramorsho",
+    "message": "Padma Tech er monthly report e jodi department wise chart thakto tahole Windows laptop e review korte aro subidha hoto.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "গুরুত্বপূর্ণ ডেটা এক্সপোর্ট সম্পূর্ণভাবে বন্ধ",
+    "message": "অফিসের রিপোর্ট বের করার সময় Android ফোন-এ সিস্টেম পুরো জমে যাচ্ছে এবং কোনো ফাইল সেভ হচ্ছে না। দ্রুত সমাধান দরকার।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Padma Tech er jonno product demo dekhar somoy hobe ki?",
+    "message": "Amader Padma Tech team er jonno soptah er je kono din 20 minute er ekta online demo nite pari (Windows laptop e)?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "দুইবার ১,৪৯৯ টাকা কেটে নেওয়া হয়েছে (পদ্মা টেক)",
+    "message": "সকাল ১০টার দিকে বিকাশ দিয়ে পেমেন্ট করার সময় একবারেই দুইবার ১,৪৯৯ টাকা কেটে নিয়েছে। দয়া করে জরুরি ভিত্তিতে বাড়তি টাকা ফেরত দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "পুরোনো পেমেন্ট রসিদ কোথায় পাব?",
+    "message": "যমুনা সিস্টেমস-এর গত তিন মাসের ৯৯৯ টাকা পেমেন্টের কর রসিদগুলো একসাথে ডাউনলোড করার নিয়মটা একটু জানাবেন?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "টু-ফ্যাক্টর বন্ধ করে অ্যাকাউন্ট নিয়ে নিয়েছে",
+    "message": "কোনো ওটিপি ছাড়াই সকাল ১০টার দিকে কেউ আমার টু-ফ্যাক্টর নিরাপত্তা বন্ধ করে পদ্মা টেক অ্যাকাউন্ট দখল করেছে। দয়া করে এক্ষুনি রক্ষা করুন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "কার্ড দিয়ে বিজনেস সাবস্ক্রিপশন রিনিউ করা যাচ্ছে না",
+    "message": "সঠিক তথ্য দেওয়ার পরও গতকাল সন্ধ্যায় থেকে ডেবিট কার্ড কার্ডে পেমেন্ট হচ্ছে না এবং রিনিউয়াল আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Taka dileo Padma Tech account suspend hoye ache",
+    "message": "Ami bKash theke 1499 taka pay korechi, tarpor o billing due dekhiye amader service bondho kore diyeche. Taratari chalu korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Account recovery request submit hocche na",
+    "message": "office desktop theke NID chobi upload korar por Jamuna Systems recovery form ta submit korte parchina, button kaj korche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "নোটিফিকেশন অ্যালার্ট ঠিকমতো আসছে না",
+    "message": "সকাল ১০টার দিকে থেকে নতুন মেসেজ এলেও Windows ল্যাপটপ-এ কোনো শব্দ বা পপ-আপ নোটিফিকেশন দেখাচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Permission chara Pro auto renewal charge hoyeche",
+    "message": "Subscription cancel korar poro dupur 2tor somoy amar card theke 2990 taka kete niyeche. Khub urgent refund lagbe.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "জরুরি কাজের আগে মেঘনা কমার্স অ্যাকাউন্ট লক হয়ে গেছে",
+    "message": "গতকাল সন্ধ্যায় কয়েকবার ভুল কোড দেওয়ায় আমার অ্যাকাউন্ট লক হয়ে গেছে, এখনই ক্লায়েন্ট প্রেজেন্টেশন আছে। দ্রুত খুলে দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Ojana device theke login alert pelam",
+    "message": "dupur 2tor somoy ekta ochena Android phone theke suspicious login alert eseche, ami password change korechi tobuo check korben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Stolen credentials diye API token toiri hoyeche",
+    "message": "Keu Padma Tech er login credentials churi kore notun API key create koreche ebong sokal 10tar dike theke ojana IP theke call jacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Ek soptah hoye gelo 2990 taka refund pelam na",
+    "message": "Cancel kora order er 2990 taka refund ekhono amar Nagad e aseni. Transaction ta kothay atke ache bolben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Settings er ekta button kete jacche",
+    "message": "Android phone er choto screen e settings page er ekta button ektu bhanga dekhacche, kaj korte somossa nei tobe janalam.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "বড় তালিকা লোড হতে একটু সময় নিচ্ছে",
+    "message": "সুরমা ডিজিটাল-এর ইতিহাসের পাতাটা Android ফোন-এ খুলতে আগের চেয়ে কয়েক সেকেন্ড বেশি সময় নিচ্ছে, একটু দেখলে ভালো হয়।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "নোটিফিকেশন অ্যালার্ট ঠিকমতো আসছে না",
+    "message": "দুপুর ২টোর সময় থেকে নতুন মেসেজ এলেও Android ফোন-এ কোনো শব্দ বা পপ-আপ নোটিফিকেশন দেখাচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Team plan neyar age kichu clarity dorkar",
+    "message": "Agami Monday theke Jamuna Systems e amra notun member add korbo, tar age agreement details ar Rocket payment jana lagbe.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Meghna Commerce server down, 500 error dekhacche",
+    "message": "gotokal sondhay theke MacBook Chrome e amader workspace khulche na, bar bar server error dekhacche. Urgent client er kaj atke ache.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "ড্যাশবোর্ড থেকে পিডিএফ ইনভয়েস ডাউনলোড হচ্ছে না",
+    "message": "পদ্মা টেক-এর হিসাবের জন্য ১,৪৯৯ টাকা পেমেন্টের ইনভয়েস দরকার, কিন্তু ডাউনলোড বাটনে ক্লিক করলে কিছু আসছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "নতুন টিম মেম্বার প্রশিক্ষণের কোনো গাইড আছে?",
+    "message": "বিজনেস প্ল্যানে নতুনদের শেখানোর জন্য ছোট ভিডিও টিউটোরিয়াল বা পিডিএফ ম্যানুয়াল থাকলে একটু শেয়ার করবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Username change kora jabe ki?",
+    "message": "Ami ki amar current username change kore Meghna Commerce er notun official nam dite parbo?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "সবার MacBook ব্রাউজার-এ অ্যাপ খুলতেই ক্র্যাশ করছে",
+    "message": "গতকাল সন্ধ্যায় আপডেটের পর থেকে মেঘনা কমার্স টিমের MacBook ব্রাউজার-এ সফটওয়্যার চালু করলেই সাথে সাথে বন্ধ হয়ে যাচ্ছে। কাজ পুরো আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "অজানা জায়গা থেকে অননুমোদিত লগইন হয়েছে",
+    "message": "কিছুক্ষণ আগে আমার অনুমতি ছাড়া অন্য দেশ থেকে যমুনা সিস্টেমস অ্যাকাউন্টে লগইন করে রিকভারি ইমেইল বদলে দেওয়া হয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "সন্দেহজনক ফিশিং ইমেইল পেয়েছি (রেফারেন্স #BN-401)",
+    "message": "আপনাদের সাপোর্টের নাম করে একটি অদ্ভুত লিংকে পদ্মা টেক-এর পাসওয়ার্ড চাওয়া হয়েছে, এটা কি ভুয়া প্রতারণা?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "অ্যাকাউন্ট রিকভারি ফর্ম জমা দিতে পারছি না",
+    "message": "Windows ল্যাপটপ থেকে আইডি যাচাইয়ের ছবি আপলোড করার পর পদ্মা টেক রিকভারি আবেদন সাবমিট হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Stolen credentials diye API token toiri hoyeche",
+    "message": "Keu Jamuna Systems er login credentials churi kore notun API key create koreche ebong kichukhon age theke ojana IP theke call jacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Backup email add korar option kothay?",
+    "message": "Padma Tech er primary email er pasapasi arekta secondary email account e add korte chai, kothay pabo?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Agam soptah er ticket er kono reply pelam na",
+    "message": "gotokal sondhay Meghna Commerce theke ekta general proshno korechilam (ref #BL-403), ekhono kono update pai nai tai abar likhchi.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Boro list load hote ektu beshi somoy nicche",
+    "message": "Surma Digital er ticket history page ta Android phone e open hote ager cheye koyek second beshi lagche, ektu dekhben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "অনুমতি ছাড়া প্রো অটো-রিনিউয়াল চার্জ কাটা হয়েছে",
+    "message": "সাবস্ক্রিপশন বন্ধ করার পরও দুপুর ২টোর সময় আমার কার্ড থেকে ২,৯৯০ টাকা কেটে নেওয়া হয়েছে। দ্রুত রিফান্ড চাই।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "ড্যাশবোর্ড থেকে পিডিএফ ইনভয়েস ডাউনলোড হচ্ছে না",
+    "message": "যমুনা সিস্টেমস-এর হিসাবের জন্য ৯৯৯ টাকা পেমেন্টের ইনভয়েস দরকার, কিন্তু ডাউনলোড বাটনে ক্লিক করলে কিছু আসছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Software install korte gele error dekhacche",
+    "message": "Notun Windows laptop e app install korar somoy majhpothe atke jacche ebong retry korte bolche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "অজানা জায়গা থেকে অননুমোদিত লগইন হয়েছে",
+    "message": "দুপুর ২টোর সময় আমার অনুমতি ছাড়া অন্য দেশ থেকে সুরমা ডিজিটাল অ্যাকাউন্টে লগইন করে রিকভারি ইমেইল বদলে দেওয়া হয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Ek soptah hoye gelo 1499 taka refund pelam na",
+    "message": "Cancel kora order er 1499 taka refund ekhono amar bKash e aseni. Transaction ta kothay atke ache bolben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "টাকা কাটলেও সুরমা ডিজিটাল অ্যাকাউন্ট সাসপেন্ড দেখাচ্ছে",
+    "message": "আমি নগদ থেকে ২,৯৯০ টাকা পরিশোধ করেছি, অথচ বিলিং বাকি দেখিয়ে আমাদের সার্ভিস বন্ধ করে দেওয়া হয়েছে। এখনি ঠিক করে দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "আগের পাঠানো সাপোর্ট অনুরোধের উত্তর পাইনি",
+    "message": "দুপুর ২টোর সময় সুরমা ডিজিটাল থেকে একটি সাধারণ বিষয়ে মেসেজ পাঠিয়েছিলাম (রেফারেন্স #BN-402), এখনো কোনো আপডেট না পাওয়ায় আবার লিখছি।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "ডেবিট কার্ড পেমেন্ট ব্যর্থ হলেও টাকা কেটেছে",
+    "message": "গতকাল সন্ধ্যায় ডেবিট কার্ড থেকে ৪,৫০০ টাকা পেমেন্ট করতে গিয়ে ব্যর্থ দেখালো, কিন্তু অ্যাকাউন্ট থেকে টাকা ঠিকই কেটে নিয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "গুরুত্বপূর্ণ ডেটা এক্সপোর্ট সম্পূর্ণভাবে বন্ধ",
+    "message": "অফিসের রিপোর্ট বের করার সময় MacBook ব্রাউজার-এ সিস্টেম পুরো জমে যাচ্ছে এবং কোনো ফাইল সেভ হচ্ছে না। দ্রুত সমাধান দরকার।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "অ্যাকাউন্ট ভেরিফিকেশন লিংক মেয়াদোত্তীর্ণ দেখাচ্ছে",
+    "message": "গতকাল সন্ধ্যায় নতুন মেঘনা কমার্স অ্যাকাউন্ট খোলার সাথে সাথেই লিংকে ক্লিক করলেও ভেরিফাই হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "2FA bondho kore account takeover koreche",
+    "message": "Kono OTP charai sokal 10tar dike keu amar 2FA off kore Padma Tech account takeover kore niyeche. Ekhoni recover korte help korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "debit card payment fail holeo taka kete geche",
+    "message": "gotokal sondhay debit card diye 4500 taka payment korte giye fail dekhailo kintu taka kete niyeche, ektu check korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "ড্যাশবোর্ডের একটি বোতাম ঠিক জায়গায় দেখাচ্ছে না",
+    "message": "MacBook ব্রাউজার-এর ছোট স্ক্রিনে সেটিংস মেনুর একটি লেখা সামান্য কেটে যাচ্ছে, কাজ করতে অসুবিধা না হলেও জানালাম।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "টু-ফ্যাক্টর ওটিপি কোড কাজ করছে না",
+    "message": "অফিস ডেস্কটপ-এ অথেনটিকেটর অ্যাপের কোড দেওয়ার পরও সিস্টেম তা গ্রহণ করছে না এবং লগইন আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "যমুনা সিস্টেমস সার্ভারে সংযোগ হচ্ছে না, ৫০০ এরর দিচ্ছে",
+    "message": "কিছুক্ষণ আগে থেকে অফিস ডেস্কটপ-এ আমাদের ওয়ার্কস্পেস খুলছে না, বারবার সার্ভার এরর দেখাচ্ছে। জরুরি ক্লায়েন্টের কাজ একদম বন্ধ।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "2FA bondho kore account takeover koreche",
+    "message": "Kono OTP charai gotokal sondhay keu amar 2FA off kore Meghna Commerce account takeover kore niyeche. Ekhoni recover korte help korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Profile er nam ar phone number update korte chai",
+    "message": "Amar profile e Surma Digital er nam ta ektu vul ache, ota Android phone theke kivabe edit korbo bolben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Jamuna Systems server down, 500 error dekhacche",
+    "message": "kichukhon age theke office desktop e amader workspace khulche na, bar bar server error dekhacche. Urgent client er kaj atke ache.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "অনুমতি ছাড়া বিজনেস অটো-রিনিউয়াল চার্জ কাটা হয়েছে",
+    "message": "সাবস্ক্রিপশন বন্ধ করার পরও গতকাল সন্ধ্যায় আমার কার্ড থেকে ৪,৫০০ টাকা কেটে নেওয়া হয়েছে। দ্রুত রিফান্ড চাই।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Username change kora jabe ki?",
+    "message": "Ami ki amar current username change kore Jamuna Systems er notun official nam dite parbo?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "bKash payment fail holeo taka kete geche",
+    "message": "sokal 10tar dike bKash diye 1499 taka payment korte giye fail dekhailo kintu taka kete niyeche, ektu check korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Nagad payment fail holeo taka kete geche",
+    "message": "dupur 2tor somoy Nagad diye 2990 taka payment korte giye fail dekhailo kintu taka kete niyeche, ektu check korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "Profile er nam ar phone number update korte chai",
+    "message": "Amar profile e Padma Tech er nam ta ektu vul ache, ota Windows laptop theke kivabe edit korbo bolben?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Padma Tech er masik invoice e bhul amount asche",
+    "message": "Ei maser bill e amader Starter plan er cheye beshi taka (1499 taka) dekhacche. Thik kora invoice ta pathaben please.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Search ar date filter kaj korche na",
+    "message": "kichukhon age theke office desktop e date diye ticket filter korle vul result asche ba page reload hoye jacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "পাসওয়ার্ড রিসেট ইমেইল আসছে না",
+    "message": "সকাল ১০টার দিকে থেকে তিনবার পাসওয়ার্ড রিসেট চেষ্টার পরও ইনবক্স বা স্প্যামে কোনো লিংক আসেনি (রেফারেন্স #BN-401)।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "সুরমা ডিজিটাল-এর মাসিক ইনভয়েসে ভুল বিলিং অঙ্ক",
+    "message": "আমাদের প্রো প্ল্যানের এই মাসের ইনভয়েসে নির্ধারিত টাকার চেয়ে বেশি বিল (২,৯৯০ টাকা) দেখানো হয়েছে। দয়া করে সংশোধিত বিল পাঠান।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "Notification alert thikmoto asche na",
+    "message": "gotokal sondhay theke notun ticket asleo MacBook Chrome e kono sound ba popup alert dekhacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Password reset email asche na",
+    "message": "sokal 10tar dike theke tinbar password reset korar chesta korlam kintu inbox ba spam kothao reset link aseni (ref #BL-401).",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "যমুনা সিস্টেমস-এর মাসিক ইনভয়েসে ভুল বিলিং অঙ্ক",
+    "message": "আমাদের টিম প্ল্যানের এই মাসের ইনভয়েসে নির্ধারিত টাকার চেয়ে বেশি বিল (৯৯৯ টাকা) দেখানো হয়েছে। দয়া করে সংশোধিত বিল পাঠান।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "প্রোফাইলের নাম ও ঠিকানা হালনাগাদ করতে চাই",
+    "message": "আমার অ্যাকাউন্টে পদ্মা টেক-এর নাম বানান ভুল আছে, ওটা Windows ল্যাপটপ থেকে কীভাবে ঠিক করব জানাবেন?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Surma Digital er jonno product demo dekhar somoy hobe ki?",
+    "message": "Amader Surma Digital team er jonno soptah er je kono din 20 minute er ekta online demo nite pari (Android phone e)?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "টু-ফ্যাক্টর ওটিপি কোড কাজ করছে না",
+    "message": "Windows ল্যাপটপ-এ অথেনটিকেটর অ্যাপের কোড দেওয়ার পরও সিস্টেম তা গ্রহণ করছে না এবং লগইন আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "Agami maser bill ar receipt kothay pabo?",
+    "message": "Meghna Commerce er purono 4500 taka payment gulor tax receipt eksathe download korar option ta kothay ache?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "আপনাদের পার্টনার প্রোগ্রাম নিয়ে সাধারণ প্রশ্ন",
+    "message": "আমরা মেঘনা কমার্স একটি স্থানীয় আইটি প্রতিষ্ঠান, আপনাদের রিসেলার প্রোগ্রামে যুক্ত হওয়ার নিয়ম কী?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Ojana location theke unauthorized login hoyeche",
+    "message": "sokal 10tar dike amar permission chara onno desh theke keu Padma Tech account e login kore amar recovery email change kore diyeche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "ড্যাশবোর্ডের একটি বোতাম ঠিক জায়গায় দেখাচ্ছে না",
+    "message": "Android ফোন-এর ছোট স্ক্রিনে সেটিংস মেনুর একটি লেখা সামান্য কেটে যাচ্ছে, কাজ করতে অসুবিধা না হলেও জানালাম।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "Friday ar Saturday ki support khola thake?",
+    "message": "Surma Digital er weekend e emergency dorkar hole apnader live support kokhon pawa jay (ref #BL-402)?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "Report export korar somoy system hang hocche",
+    "message": "Aj Windows laptop e kono file export kora jacche na, click korlei screen freeze hoye jacche. Taratari fix korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "স্টার্টার প্ল্যান নেওয়ার আগে কিছু স্পষ্টতা দরকার",
+    "message": "আগামী সপ্তাহে পদ্মা টেক-এ আমরা নতুন সদস্য যোগ করব, এর আগে চুক্তির শর্ত ও বিকাশ পেমেন্ট নিয়ে জানা দরকার।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Ransomware attack e sob file encrypt hoye geche",
+    "message": "sokal 10tar dike amader Windows laptop e ransomware dhuke sob kajer file lock kore diyeche ebong ransom chaiche. Urgent security help lagbe!",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Software install korte gele error dekhacche",
+    "message": "Notun MacBook Chrome e app install korar somoy majhpothe atke jacche ebong retry korte bolche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "পুরো ইন্টারফেস কি বাংলা ভাষায় ব্যবহার করা যায়?",
+    "message": "আমাদের যমুনা সিস্টেমস কর্মীরা অফিস ডেস্কটপ-এ বাংলায় কাজ করতে স্বাচ্ছন্দ্য বোধ করেন, সেটিংস থেকে ভাষা বদলানো যাবে কি?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "PDF invoice download kora jacche na",
+    "message": "Jamuna Systems office er hisab er jonno 999 taka payment er invoice lagbe, kintu download button e click korle kichu asche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "প্রোফাইলের নাম ও ঠিকানা হালনাগাদ করতে চাই",
+    "message": "আমার অ্যাকাউন্টে যমুনা সিস্টেমস-এর নাম বানান ভুল আছে, ওটা অফিস ডেস্কটপ থেকে কীভাবে ঠিক করব জানাবেন?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "অ্যাকাউন্ট রিকভারি ফর্ম জমা দিতে পারছি না",
+    "message": "MacBook ব্রাউজার থেকে আইডি যাচাইয়ের ছবি আপলোড করার পর মেঘনা কমার্স রিকভারি আবেদন সাবমিট হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "ইনস্টলেশন করার সময় এরর কোড দেখাচ্ছে",
+    "message": "নতুন Windows ল্যাপটপ-এ সফটওয়্যার ইনস্টল করতে গেলে মাঝপথে আটকে যাচ্ছে এবং পুনরায় চেষ্টা করতে বলছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "সঠিক পাসওয়ার্ড দিলেও লগইন হচ্ছে না",
+    "message": "আমি নিশ্চিত সঠিক পাসওয়ার্ড দিচ্ছি, তবুও MacBook ব্রাউজার-এ প্রতিবার ভুল তথ্য দেখাচ্ছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rupsa Banerjee",
+    "customer_email": "rupsa.banerjee@example.com",
+    "subject": "Ojana device theke login alert pelam",
+    "message": "sokal 10tar dike ekta ochena Windows laptop theke suspicious login alert eseche, ami password change korechi tobuo check korben.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "সঠিক পাসওয়ার্ড দিলেও লগইন হচ্ছে না",
+    "message": "আমি নিশ্চিত সঠিক পাসওয়ার্ড দিচ্ছি, তবুও Windows ল্যাপটপ-এ প্রতিবার ভুল তথ্য দেখাচ্ছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Sobar office desktop e app khultei crash hocche",
+    "message": "kichukhon age update er por theke Jamuna Systems team er sobar office desktop e software open korlei bondho hoye jacche. Kaj ekdom bondho.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "প্রো প্ল্যান নেওয়ার আগে কিছু স্পষ্টতা দরকার",
+    "message": "আগামী সপ্তাহে সুরমা ডিজিটাল-এ আমরা নতুন সদস্য যোগ করব, এর আগে চুক্তির শর্ত ও নগদ পেমেন্ট নিয়ে জানা দরকার।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে (মেঘনা কমার্স)",
+    "message": "গতকাল সন্ধ্যায় আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে এবং পাসওয়ার্ড বদলে ফেলায় আমি আর লগইন করতে পারছি না। দয়া করে এখনি অ্যাকাউন্ট বন্ধ করুন!",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Anirban Ghosh",
+    "customer_email": "anirban.ghosh@example.com",
+    "subject": "অনুমতি ছাড়া স্টার্টার অটো-রিনিউয়াল চার্জ কাটা হয়েছে",
+    "message": "সাবস্ক্রিপশন বন্ধ করার পরও সকাল ১০টার দিকে আমার কার্ড থেকে ১,৪৯৯ টাকা কেটে নেওয়া হয়েছে। দ্রুত রিফান্ড চাই।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Account compromise kore unauthorized taka khoroch hoyeche",
+    "message": "Keu amar password churi kore Nagad theke 2990 taka transaction korar chesta koreche. Taratari action nin.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "টু-ফ্যাক্টর বন্ধ করে অ্যাকাউন্ট নিয়ে নিয়েছে",
+    "message": "কোনো ওটিপি ছাড়াই কিছুক্ষণ আগে কেউ আমার টু-ফ্যাক্টর নিরাপত্তা বন্ধ করে যমুনা সিস্টেমস অ্যাকাউন্ট দখল করেছে। দয়া করে এক্ষুনি রক্ষা করুন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "Notification alert thikmoto asche na",
+    "message": "kichukhon age theke notun ticket asleo office desktop e kono sound ba popup alert dekhacche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "Settings er ekta button kete jacche",
+    "message": "Windows laptop er choto screen e settings page er ekta button ektu bhanga dekhacche, kaj korte somossa nei tobe janalam.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Permission chara Team auto renewal charge hoyeche",
+    "message": "Subscription cancel korar poro kichukhon age amar card theke 999 taka kete niyeche. Khub urgent refund lagbe.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "রিপোর্ট ফিল্টার ও সার্চ ফিচার কাজ করছে না",
+    "message": "Android ফোন-এ তারিখ অনুযায়ী টিকিট ফিল্টার করলে ভুল ফলাফল আসছে অথবা পেজ রিলোড হয়ে যাচ্ছে (দুপুর ২টোর সময়)।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "Password reset email asche na",
+    "message": "kichukhon age theke tinbar password reset korar chesta korlam kintu inbox ba spam kothao reset link aseni (ref #BL-404).",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sadia Afrin",
+    "customer_email": "sadia.afrin@example.com",
+    "subject": "বিজনেস প্ল্যান নেওয়ার আগে কিছু স্পষ্টতা দরকার",
+    "message": "আগামী সপ্তাহে মেঘনা কমার্স-এ আমরা নতুন সদস্য যোগ করব, এর আগে চুক্তির শর্ত ও ডেবিট কার্ড পেমেন্ট নিয়ে জানা দরকার।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Tania Sultana",
+    "customer_email": "tania.sultana@example.com",
+    "subject": "দ্বিতীয় একটি ব্যাকআপ ইমেইল যোগ করতে চাই",
+    "message": "সুরমা ডিজিটাল-এর মূল ইমেইলের পাশাপাশি আরেকটি ইমেইল অ্যাকাউন্টে যুক্ত করার অপশনটা কোথায় পাব?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Arif Hossain",
+    "customer_email": "arif.hossain@example.com",
+    "subject": "অনুমতি ছাড়া টিম অটো-রিনিউয়াল চার্জ কাটা হয়েছে",
+    "message": "সাবস্ক্রিপশন বন্ধ করার পরও কিছুক্ষণ আগে আমার কার্ড থেকে ৯৯৯ টাকা কেটে নেওয়া হয়েছে। দ্রুত রিফান্ড চাই।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "Monthly theke yearly billing e jabo kivabe?",
+    "message": "Amra ki Team plan change kore yearly billing korte parbo? Rocket diye pay kora jabe ki?",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Subhajit Chatterjee",
+    "customer_email": "subhajit.chatterjee@example.com",
+    "subject": "পাসওয়ার্ড রিসেট ইমেইল আসছে না",
+    "message": "দুপুর ২টোর সময় থেকে তিনবার পাসওয়ার্ড রিসেট চেষ্টার পরও ইনবক্স বা স্প্যামে কোনো লিংক আসেনি (রেফারেন্স #BN-402)।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "সুরমা ডিজিটাল সার্ভারে সংযোগ হচ্ছে না, ৫০০ এরর দিচ্ছে",
+    "message": "দুপুর ২টোর সময় থেকে Android ফোন-এ আমাদের ওয়ার্কস্পেস খুলছে না, বারবার সার্ভার এরর দেখাচ্ছে। জরুরি ক্লায়েন্টের কাজ একদম বন্ধ।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Debashis Roy",
+    "customer_email": "debashis.roy@example.com",
+    "subject": "Agam soptah er ticket er kono reply pelam na",
+    "message": "sokal 10tar dike Padma Tech theke ekta general proshno korechilam (ref #BL-401), ekhono kono update pai nai tai abar likhchi.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "other",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "ড্যাশবোর্ডের একটি বোতাম ঠিক জায়গায় দেখাচ্ছে না",
+    "message": "অফিস ডেস্কটপ-এর ছোট স্ক্রিনে সেটিংস মেনুর একটি লেখা সামান্য কেটে যাচ্ছে, কাজ করতে অসুবিধা না হলেও জানালাম।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "অজানা জায়গা থেকে অননুমোদিত লগইন হয়েছে",
+    "message": "গতকাল সন্ধ্যায় আমার অনুমতি ছাড়া অন্য দেশ থেকে মেঘনা কমার্স অ্যাকাউন্টে লগইন করে রিকভারি ইমেইল বদলে দেওয়া হয়েছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "সিম হারানোর পর একদম লগইন করতে পারছি না",
+    "message": "আমার পুরোনো নম্বর বন্ধ হয়ে যাওয়ায় Android ফোন-এ ওটিপি পাচ্ছি না এবং সুরমা ডিজিটাল অ্যাকাউন্টে ঢুকতে পারছি না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "Android phone e CSV file upload hocche na",
+    "message": "dupur 2tor somoy theke Surma Digital er file upload dilei majhpothe timeout error asche, kono vabe upload complete hocche na.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Nadia Islam",
+    "customer_email": "nadia.islam@example.com",
+    "subject": "মোবাইল ও ডেস্কটপ ডেটা সিঙ্ক হচ্ছে না",
+    "message": "আমি Windows ল্যাপটপ-এ যে পরিবর্তন করছি তা পদ্মা টেক-এর অন্য ডিভাইসে দেখাচ্ছে না, সিঙ্ক আইকন শুধু ঘুরছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে (সুরমা ডিজিটাল)",
+    "message": "দুপুর ২টোর সময় আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে এবং পাসওয়ার্ড বদলে ফেলায় আমি আর লগইন করতে পারছি না। দয়া করে এখনি অ্যাকাউন্ট বন্ধ করুন!",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "দুইবার ২,৯৯০ টাকা কেটে নেওয়া হয়েছে (সুরমা ডিজিটাল)",
+    "message": "দুপুর ২টোর সময় নগদ দিয়ে পেমেন্ট করার সময় একবারেই দুইবার ২,৯৯০ টাকা কেটে নিয়েছে। দয়া করে জরুরি ভিত্তিতে বাড়তি টাকা ফেরত দিন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Sumaiya Karim",
+    "customer_email": "sumaiya.karim@example.com",
+    "subject": "গ্রাহকের তথ্য ফাঁস হওয়ার আশঙ্কা",
+    "message": "দুপুর ২টোর সময় সুরমা ডিজিটাল ওয়ার্কস্পেসের গোপন ফাইল বাইরে থেকে অ্যাক্সেস করা হয়েছে বলে সন্দেহ হচ্ছে, ডাটা ব্রিচ হয়েছে কিনা দ্রুত দেখুন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "অ্যাকাউন্ট ভেরিফিকেশন লিংক মেয়াদোত্তীর্ণ দেখাচ্ছে",
+    "message": "দুপুর ২টোর সময় নতুন সুরমা ডিজিটাল অ্যাকাউন্ট খোলার সাথে সাথেই লিংকে ক্লিক করলেও ভেরিফাই হচ্ছে না।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "পাসওয়ার্ড রিসেট ইমেইল আসছে না",
+    "message": "গতকাল সন্ধ্যায় থেকে তিনবার পাসওয়ার্ড রিসেট চেষ্টার পরও ইনবক্স বা স্প্যামে কোনো লিংক আসেনি (রেফারেন্স #BN-403)।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Rakibul Islam",
+    "customer_email": "rakibul.islam@example.com",
+    "subject": "সবার অফিস ডেস্কটপ-এ অ্যাপ খুলতেই ক্র্যাশ করছে",
+    "message": "কিছুক্ষণ আগে আপডেটের পর থেকে যমুনা সিস্টেমস টিমের অফিস ডেস্কটপ-এ সফটওয়্যার চালু করলেই সাথে সাথে বন্ধ হয়ে যাচ্ছে। কাজ পুরো আটকে আছে।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Fariha Tabassum",
+    "customer_email": "fariha.tabassum@example.com",
+    "subject": "Taka dileo Surma Digital account suspend hoye ache",
+    "message": "Ami Nagad theke 2990 taka pay korechi, tarpor o billing due dekhiye amader service bondho kore diyeche. Taratari chalu korun.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "billing",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "আপনাদের পার্টনার প্রোগ্রাম নিয়ে সাধারণ প্রশ্ন",
+    "message": "আমরা পদ্মা টেক একটি স্থানীয় আইটি প্রতিষ্ঠান, আপনাদের রিসেলার প্রোগ্রামে যুক্ত হওয়ার নিয়ম কী?",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "other",
+    "urgency": "low"
+  },
+  {
+    "customer_name": "Mahmudul Hasan",
+    "customer_email": "mahmudul.hasan@example.com",
+    "subject": "Search ar date filter kaj korche na",
+    "message": "gotokal sondhay theke MacBook Chrome e date diye ticket filter korle vul result asche ba page reload hoye jacche.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "technical",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Poulomi Sen",
+    "customer_email": "poulomi.sen@example.com",
+    "subject": "পদ্মা টেক সার্ভারে সংযোগ হচ্ছে না, ৫০০ এরর দিচ্ছে",
+    "message": "সকাল ১০টার দিকে থেকে Windows ল্যাপটপ-এ আমাদের ওয়ার্কস্পেস খুলছে না, বারবার সার্ভার এরর দেখাচ্ছে। জরুরি ক্লায়েন্টের কাজ একদম বন্ধ।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "high"
+  },
+  {
+    "customer_name": "Mehedi Hasan",
+    "customer_email": "mehedi.hasan@example.com",
+    "subject": "Password reset email asche na",
+    "message": "dupur 2tor somoy theke tinbar password reset korar chesta korlam kintu inbox ba spam kothao reset link aseni (ref #BL-402).",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Sharmeen Akter",
+    "customer_email": "sharmeen.akter@example.com",
+    "subject": "অচেনা ডিভাইস থেকে লগইন চেষ্টার সতর্কতা",
+    "message": "কিছুক্ষণ আগে একটি অজানা অফিস ডেস্কটপ থেকে লগইন অ্যালার্ট এসেছে, আমি পাসওয়ার্ড পাল্টেছি তবুও চেক করবেন।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "security_incident",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "Email verification link expire dekhacche",
+    "message": "dupur 2tor somoy notun Surma Digital account kholar sathe sathei link e click korleo verify hocche na ebong login atke ache.",
+    "language": "bangla",
+    "script": "romanised",
+    "category": "account",
+    "urgency": "medium"
+  },
+  {
+    "customer_name": "Imran Chowdhury",
+    "customer_email": "imran.chowdhury@example.com",
+    "subject": "বড় তালিকা লোড হতে একটু সময় নিচ্ছে",
+    "message": "যমুনা সিস্টেমস-এর ইতিহাসের পাতাটা অফিস ডেস্কটপ-এ খুলতে আগের চেয়ে কয়েক সেকেন্ড বেশি সময় নিচ্ছে, একটু দেখলে ভালো হয়।",
+    "language": "bangla",
+    "script": "bengali",
+    "category": "technical",
+    "urgency": "low"
   }
 ]

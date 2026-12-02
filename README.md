@@ -43,11 +43,11 @@ app/
     routing.py                    Precedence-ordered queue router
     routing_rule_service.py       Routing rule CRUD operations
     correction_service.py         Agent correction persistence and routing accuracy metric
-    evaluation.py                 600-ticket evaluation metrics service
+    evaluation.py                 Dataset evaluation metrics service
     ticket_service.py             Ticket persistence and query operations
   templates/                      Jinja2 HTML templates
   static/                         CSS stylesheet
-data/sample_tickets.json          600 deterministic labelled multilingual tickets
+data/sample_tickets.json          1000 deterministic labelled multilingual tickets
 scripts/                          Dataset generator, DB seed script, and evaluation CLI
 tests/                            pytest unit and integration tests
 ```
@@ -101,7 +101,9 @@ Available settings:
 
 ## Database Initialization and Sample Data
 
-Run the seed script to create/upgrade the SQLite database (`helpdesk.db`) and load the 600 deterministic sample tickets:
+`data/sample_tickets.json` contains **1000 total tickets** covering English, Hindi, Bangla, Hinglish, and Banglish (the original 600 baseline tickets plus 400 additional Bangla-focused tickets: 200 Bengali-script Bangla and 200 Romanised Banglish).
+
+Run the seed script to create/upgrade the SQLite database (`helpdesk.db`) and load the 1000 deterministic sample tickets:
 
 ```bash
 python -m scripts.seed
@@ -111,6 +113,12 @@ To wipe and re-seed from scratch:
 
 ```bash
 python -m scripts.seed --reset
+```
+
+To deterministically re-apply the 400-ticket Bangla/Banglish expansion on top of the 600 baseline tickets:
+
+```bash
+python -m scripts.generate_bangla_extension
 ```
 
 ## Start the Server
@@ -149,7 +157,7 @@ On `GET /agent/tickets/{ticket_id}`, agents can submit corrections to `category`
 
 ## Classification Evaluation
 
-Run the 600-ticket evaluation against `data/sample_tickets.json`:
+Run the 1000-ticket evaluation against `data/sample_tickets.json`:
 
 ```bash
 python -m scripts.evaluate
@@ -163,25 +171,25 @@ python -m scripts.evaluate --json
 
 Accuracy definition: `accuracy = correct_predictions / total_evaluated_predictions` (computed directly against the dataset labels without altering labels).
 
-Observed output on `data/sample_tickets.json` (600 tickets):
+Observed output on `data/sample_tickets.json` (1000 tickets):
 
 ```text
 Slice                    Total   Language     Script   Category    Urgency
 --------------------------------------------------------------------------
-Overall                    600    100.00%    100.00%    100.00%     85.00%
+Overall                   1000    100.00%    100.00%     92.80%     79.40%
 
 Per-Language Accuracy:
 Slice                    Total   Language     Script   Category    Urgency
 --------------------------------------------------------------------------
-bangla                     240    100.00%    100.00%    100.00%     80.00%
+bangla                     640    100.00%    100.00%     88.75%     74.38%
 english                    120    100.00%    100.00%    100.00%     90.00%
 hindi                      240    100.00%    100.00%    100.00%     87.50%
 
 Per-Script/Form Accuracy:
 Slice                    Total   Language     Script   Category    Urgency
 --------------------------------------------------------------------------
-bangla / bengali           120    100.00%    100.00%    100.00%     90.00%
-bangla / romanised         120    100.00%    100.00%    100.00%     70.00%
+bangla / bengali           320    100.00%    100.00%     85.00%     75.00%
+bangla / romanised         320    100.00%    100.00%     92.50%     73.75%
 english / latin            120    100.00%    100.00%    100.00%     90.00%
 hindi / devanagari         120    100.00%    100.00%    100.00%     90.00%
 hindi / romanised          120    100.00%    100.00%    100.00%     85.00%
@@ -204,7 +212,7 @@ Or without activating `.venv` on Windows (PowerShell):
 ## Known Limitations
 
 - Language detection and classification use deterministic rule/lexicon baselines; unseen romanised slang or subtle phrasing can still miss or fall back to `Triage`.
-- The 600-ticket dataset is synthetic; real production tickets will have broader phrasing and noise.
+- The 1000-ticket dataset is synthetic; real production tickets will have broader phrasing and noise.
 - Security-first urgency classifies suspicious/unknown login alerts as `high`, which differs from some `medium`-labelled samples in the synthetic dataset.
 - `/admin/routing-rules` and `/agent/*` do not yet enforce authentication or roles (planned for Day 4).
 - Agent reply drafting, ticket conversation threads, SLA timers, and full reporting are planned for later days.

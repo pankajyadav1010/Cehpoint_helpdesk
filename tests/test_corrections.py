@@ -118,15 +118,15 @@ def test_low_confidence_ticket_routes_to_triage_and_renders_distinctly(client):
     assert "Triage" in queue_resp.text
 
 
-def test_600_ticket_evaluation_metrics():
+def test_1000_ticket_evaluation_metrics():
     report = evaluate_dataset()
-    assert report["total_tickets"] == 600
+    assert report["total_tickets"] == 1000
     assert set(report["by_language"].keys()) == {"bangla", "english", "hindi"}
     assert len(report["by_script_form"]) == 5
     overall = report["overall"]
-    assert overall["language_accuracy"] == overall["language_correct"] / 600
-    assert overall["category_accuracy"] == overall["category_correct"] / 600
-    assert overall["urgency_accuracy"] == overall["urgency_correct"] / 600
+    assert overall["language_accuracy"] == overall["language_correct"] / 1000
+    assert overall["category_accuracy"] == overall["category_correct"] / 1000
+    assert overall["urgency_accuracy"] == overall["urgency_correct"] / 1000
 
 
 def test_day1_schema_upgrades_cleanly(tmp_path: Path):

@@ -1,4 +1,4 @@
-"""Shared domain constants for categories, urgencies, languages, queues, and statuses."""
+"""Shared domain constants for categories, urgencies, languages, queues, statuses, and roles."""
 
 VALID_CATEGORIES: tuple[str, ...] = (
     "billing",
@@ -47,9 +47,13 @@ STATUS_LABELS: dict[str, str] = {
 
 VALID_SENDER_TYPES: tuple[str, ...] = ("customer", "agent", "system", "ai_draft")
 
+VALID_ROLES: tuple[str, ...] = ("admin", "agent")
+
 DEFAULT_INTERNAL_AGENT_ID: str = "agent-internal"
 
 INTERNAL_AGENT_IDS: tuple[str, ...] = (
+    "admin",
+    "agent",
     "agent-internal",
     "agent-billing",
     "agent-tech",

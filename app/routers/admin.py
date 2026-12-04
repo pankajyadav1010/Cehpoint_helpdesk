@@ -1,7 +1,4 @@
-"""Internal routing-rule administration UI and REST endpoints.
-
-Note: Authentication and role-based access control are scheduled for Day 4.
-"""
+"""Internal routing-rule administration UI and REST endpoints (Admin role required)."""
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse
@@ -15,6 +12,7 @@ from app.constants import (
     VALID_URGENCIES,
 )
 from app.database import get_db
+from app.dependencies.auth import require_admin
 from app.schemas.routing_rule import (
     RoutingRuleCreate,
     RoutingRuleRead,
@@ -32,7 +30,10 @@ from app.services.routing_rule_service import (
 )
 from app.web import render_error, templates
 
-router = APIRouter(prefix="/admin/routing-rules")
+router = APIRouter(
+    prefix="/admin/routing-rules",
+    dependencies=[Depends(require_admin)],
+)
 
 
 def _wants_json(request: Request) -> bool:

@@ -7,18 +7,36 @@
     <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
+    {% set current_user = request.state.current_user if request is defined and request.state is defined and request.state.current_user is defined else none %}
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="/submit">{{ app_title }}</a>
             <nav class="nav-links">
-                <a href="/submit">Submit Ticket</a>
-                <a href="/agent/queue">Agent Workspace</a>
+                {% if current_user %}
+                <a href="/agent/queue">Queues</a>
                 <a href="/agent/reports">Reports</a>
+                {% if current_user.role == "admin" %}
                 <a href="/admin/routing-rules">Routing Rules</a>
+                <a href="/admin/staff">Staff Management</a>
+                {% endif %}
+                <a href="/account/password">Change Password</a>
+                <span class="nav-user mono">{{ current_user.display_name or current_user.username }} ({{ current_user.role }})</span>
+                <form action="/logout" method="post" class="inline-form">
+                    <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+                </form>
+                {% else %}
+                <a href="/submit">Submit Ticket</a>
+                <a href="/login">Staff Login</a>
+                {% endif %}
             </nav>
         </div>
     </header>
     <main class="container main-content">
+        {% if current_user and current_user.must_change_password and request.url.path != "/account/password" %}
+        <div class="alert alert-warning temp-pw-banner" role="status">
+            You are signed in using a temporary password. <a href="/account/password">Change your password now</a>.
+        </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 </body>

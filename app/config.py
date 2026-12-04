@@ -20,6 +20,21 @@ class Settings(BaseSettings):
     sla_low_hours: float = Field(default=24.0, gt=0.0)
     sla_due_soon_ratio: float = Field(default=0.25, gt=0.0, le=1.0)
 
+    # Public ticket rate limiting
+    public_ticket_rate_limit: int = Field(default=5, ge=1)
+    public_ticket_rate_window_seconds: int = Field(default=600, ge=1)
+
+    # Session authentication settings
+    session_ttl_hours: int = Field(default=12, ge=1, le=168)
+    session_cookie_name: str = "helpdesk_session"
+    session_cookie_secure: bool = False
+
+    # Development/demo seed user settings (hashed in SQLite; never use in production)
+    demo_admin_username: str = "admin"
+    demo_admin_password: str = "AdminDemo!2026"
+    demo_agent_username: str = "agent"
+    demo_agent_password: str = "AgentDemo!2026"
+
     groq_api_key: SecretStr | None = None
     groq_model: str = "openai/gpt-oss-20b"
     groq_timeout_seconds: float = Field(default=15.0, gt=0.0, le=120.0)

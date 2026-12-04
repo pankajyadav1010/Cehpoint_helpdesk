@@ -136,6 +136,30 @@ def test_ai_draft_handles_missing_key_and_groq_failure_gracefully(client):
             headers={"Accept": "application/json"},
         )
         assert fail_resp.status_code == 503
+        assert "gsk_dummy_test_key_0002" not in fail_resp.text
+
+        # 3. Empty/invalid AI response -> safe 503 error banner, secret scrubbed
+        class _EmptyCompletions:
+            def create(self, **_kwargs):
+                return SimpleNamespace(
+                    model="openai/gpt-oss-20b",
+                    choices=[SimpleNamespace(message=SimpleNamespace(content="   "))],
+                    usage=None,
+                )
+
+        empty_groq = GroqService(
+            api_key="gsk_dummy_test_key_0003",
+            client=SimpleNamespace(
+                chat=SimpleNamespace(completions=_EmptyCompletions())
+            ),
+        )
+        app.dependency_overrides[get_reply_draft_service] = lambda: ReplyDraftService(
+            groq_service=empty_groq
+        )
+        empty_resp = client.post("/agent/tickets/1/draft-reply")
+        assert empty_resp.status_code == 503
+        assert "empty reply draft" in empty_resp.text.lower()
+        assert "gsk_dummy_test_key_0003" not in empty_resp.text
 
         # Agent can still write and send a manual reply
         manual_resp = client.post(

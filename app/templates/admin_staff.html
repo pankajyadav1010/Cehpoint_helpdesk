@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Management - {{ app_title }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="section-header">
+        <div>
+            <h1>Staff Management</h1>
+            <p class="subtitle">
+                Internal Admin controls for Cehpoint Helpdesk staff accounts.
+                Admin manages helpdesk configuration and staff; Agents work assigned tickets.
+                Public staff signup is disabled.
+            </p>
+        </div>
+    </div>
+
+    {% if success_message %}
+    <div class="alert alert-success" role="status">
+        {{ success_message }}
+    </div>
+    {% endif %}
+
+    {% if reset_errors %}
+    <div class="alert alert-error" role="alert">
+        <strong>Could not reset Agent password:</strong>
+        <ul>
+            {% for err in reset_errors %}
+            <li>{{ err }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Display Name</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for staff in users %}
+                <tr>
+                    <td class="mono"><strong>{{ staff.username }}</strong></td>
+                    <td>{{ staff.display_name or "—" }}</td>
+                    <td>
+                        <span class="badge {% if staff.role == 'admin' %}badge-queue-triage{% else %}badge-queue{% endif %}">
+                            {{ staff.role }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if staff.is_active %}
+                        <span class="badge badge-status-enabled">Active</span>
+                        {% else %}
+                        <span class="badge badge-status-disabled">Inactive</span>
+                        {% endif %}
+                        {% if staff.must_change_password %}
+                        <span class="badge badge-temp-pw">Temp password</span>
+                        {% endif %}
+                    </td>
+                    <td class="mono">{{ staff.created_at.strftime("%Y-%m-%d %H:%M UTC") }}</td>
+                    <td class="staff-actions-cell">
+                        {% if staff.role == "agent" %}
+                        <div class="staff-actions-row">
+                            <form action="/admin/staff/{{ staff.id }}/toggle" method="post" class="inline-form">
+                                <button type="submit" class="btn btn-secondary btn-sm">
+                                    {% if staff.is_active %}Disable{% else %}Enable{% endif %}
+                                </button>
+                            </form>
+                            <form action="/admin/staff/{{ staff.id }}/reset-password" method="post" class="inline-reset-form">
+                                <input
+                                    type="password"
+                                    name="password"
+                                    minlength="8"
+                                    maxlength="128"
+                                    placeholder="New temporary password"
+                                    aria-label="New temporary password for {{ staff.username }}"
+                                    required
+                                >
+                                <button type="submit" class="btn btn-secondary btn-sm">Reset Password</button>
+                            </form>
+                        </div>
+                        {% else %}
+                        <span class="muted">Protected admin</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card section-spacer">
+    <h2>Create Agent Account</h2>
+    <p class="subtitle">
+        Create a new internal Agent login. Role is fixed to <strong>agent</strong>;
+        Admin accounts cannot be created from this form.
+    </p>
+
+    {% if errors %}
+    <div class="alert alert-error" role="alert">
+        <strong>Could not create Agent account:</strong>
+        <ul>
+            {% for err in errors %}
+            <li>{{ err }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form action="/admin/staff" method="post" class="inline-grid-form" novalidate>
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                minlength="3"
+                maxlength="32"
+                value="{{ form_data.username }}"
+                placeholder="e.g. riya.sen"
+                autocomplete="off"
+                required
+            >
+            <small class="muted">3–32 chars; letters, digits, <code>.</code>, <code>_</code>, <code>-</code>.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="display_name">Display Name</label>
+            <input
+                type="text"
+                id="display_name"
+                name="display_name"
+                minlength="2"
+                maxlength="100"
+                value="{{ form_data.display_name }}"
+                placeholder="e.g. Riya Sen"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Temporary Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+            >
+            <small class="muted">8+ characters with uppercase, lowercase, and at least one digit.</small>
+        </div>
+
+        <div class="form-group">
+            <label>Assigned Role</label>
+            <div class="role-fixed-note">
+                <span class="badge badge-queue">agent</span>
+                <span class="muted">Fixed internal agent role</span>
+            </div>
+        </div>
+
+        <div class="form-actions full-width">
+            <button type="submit" class="btn btn-primary">Create Agent</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

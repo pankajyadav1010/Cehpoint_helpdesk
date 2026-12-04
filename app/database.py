@@ -81,6 +81,23 @@ def _backfill_sla_due_at(target_engine=engine) -> None:
         db.commit()
 
 
+def _ensure_user_columns(target_engine=engine) -> None:
+    """Safely add missing columns to an existing users table."""
+    inspector = inspect(target_engine)
+    if "users" not in inspector.get_table_names():
+        return
+    existing = {col["name"] for col in inspector.get_columns("users")}
+    with target_engine.begin() as conn:
+        if "display_name" not in existing:
+            conn.execute(text("ALTER TABLE users ADD COLUMN display_name VARCHAR(100)"))
+        if "must_change_password" not in existing:
+            conn.execute(
+                text(
+                    "ALTER TABLE users ADD COLUMN must_change_password BOOLEAN NOT NULL DEFAULT 0"
+                )
+            )
+
+
 def init_db() -> None:
     """Create all database tables and upgrade existing schemas in place."""
     import app.models.message  # noqa: F401
@@ -88,9 +105,12 @@ def init_db() -> None:
     import app.models.ticket  # noqa: F401
     import app.models.ticket_activity  # noqa: F401
     import app.models.ticket_correction  # noqa: F401
+    import app.models.user  # noqa: F401
+    import app.models.user_session  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
     _ensure_ticket_day2_columns(engine)
+    _ensure_user_columns(engine)
     _backfill_sla_due_at(engine)
 
 

@@ -1,244 +1,423 @@
-# Cehpoint Helpdesk (Day 1 – Day 3)
+<div align="center">
 
-Installable multilingual helpdesk supporting English, Hindi (Devanagari and romanised Hinglish), and Bangla (Bengali and romanised Banglish).
+<img src="docs/logo.jpg" width="130" alt="Cehpoint Helpdesk Logo" />
 
-## Project Overview
+# Cehpoint Helpdesk
 
-Days 1–3 deliver:
+### Multilingual Customer Support Intake, Security-First Routing & Agent Workspace
 
-- Public ticket intake (`GET /submit`, `POST /tickets`, `GET /tickets/confirmation/{ticket_number}`)
-- Input validation with Pydantic and friendly error pages without stack traces
-- Deterministic language and script detection (`english`/`latin`, `hindi`/`devanagari`, `hindi`/`romanised`, `bangla`/`bengali`, `bangla`/`romanised`)
-- Security-first keyword/rule classifier with separate `category_confidence` and `urgency_confidence`
-- Editable priority-ordered routing rules (`RoutingRule`) and admin UI/API (`/admin/routing-rules`)
-- Low-confidence `Triage` routing below `LOW_CONFIDENCE_THRESHOLD`
-- Agent workspace (`GET /agent/queue`, `GET /agent/queues`) with queue tabs, quick filters, and SLA visibility
-- Ticket conversation thread (`Message`: customer messages, simulated/internal agent replies, internal-only notes)
-- Controlled ticket statuses (`open`, `in_progress`, `waiting_for_customer`, `resolved`, `closed`) and agent assignment
-- Configurable SLA timers (`1h` high, `4h` medium, `24h` low) with server-authoritative `on_track`, `due_soon`, `breached`, and `responded` states
-- Optional AI-assisted reply drafting in the customer's language/script via Groq (`ReplyDraftService`), always editable before simulated sending and never auto-sent
-- Durable agent correction history (`TicketCorrection`), activity timeline (`TicketActivity`), and operational reports (`GET /agent/reports`)
-- Deterministic 1000-ticket evaluation script (`python -m scripts.evaluate`)
+Fast, deterministic ticket triage across **English**, **Hindi / Hinglish**, and **Bangla / Banglish** with SLA tracking, role-based staff workspace, operational reports, and optional Groq AI reply drafting.
 
-## Architecture Overview
+![Version](https://img.shields.io/badge/Version-v1.0.0-1d4ed8?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20%7C%20Uvicorn-059669?style=flat-square&logo=fastapi&logoColor=white)
+![Database](https://img.shields.io/badge/Database-SQLAlchemy%20%7C%20SQLite-0f766e?style=flat-square&logo=sqlite&logoColor=white)
+![AI](https://img.shields.io/badge/AI%20Drafting-Groq%20Optional-7c3aed?style=flat-square)
 
-```text
-app/
-  main.py                         FastAPI app factory, static mount, exception handlers
-  config.py                       Environment-backed settings via pydantic-settings
-  constants.py                    Shared valid categories, urgencies, languages, queues
-  database.py                     SQLAlchemy engine, SQLite foreign keys, schema upgrade helper
-  web.py                          Jinja2 template setup and shared error rendering
-  models/
-    ticket.py                     Ticket ORM model (predicted_*, dual confidences, SLA & assignment)
-    message.py                    Message ORM model (customer, agent, system, ai_draft)
-    ticket_activity.py            TicketActivity audit timeline model
-    routing_rule.py               RoutingRule ORM model
-    ticket_correction.py          TicketCorrection durable audit model
-  schemas/
-    ticket.py                     Ticket validation and serialization schemas
-    ticket_actions.py             Note, reply, status, assignment, and activity schemas
-    routing_rule.py               Routing rule validation and serialization schemas
-    ticket_correction.py          Correction validation and serialization schemas
-  routers/
-    public.py                     Customer submission and confirmation routes
-    agent.py                      Workspace, ticket detail, thread, SLA, AI draft, reports
-    admin.py                      Internal routing-rule UI and REST API routes
-  services/
-    language.py                   Script + romanised Hinglish/Banglish heuristic detector
-    classifier.py                 Security-first baseline classifier (replaceable TicketClassifier)
-    groq_client.py                Optional decoupled Groq SDK wrapper
-    reply_draft_service.py        Customer-language AI reply drafting service
-    sla.py                        Authoritative UTC SLA target and countdown calculator
-    report_service.py             SQL-backed operational and AI reporting aggregations
-    routing.py                    Precedence-ordered queue router
-    routing_rule_service.py       Routing rule CRUD operations
-    correction_service.py         Agent correction persistence and reviewed routing accuracy
-    evaluation.py                 Dataset evaluation metrics service
-    ticket_service.py             Ticket, thread, note, reply, status, and activity logic
-  templates/                      Jinja2 HTML templates
-  static/                         CSS stylesheet
-data/sample_tickets.json          1000 deterministic labelled multilingual tickets
-scripts/                          Dataset generator, DB seed script, and evaluation CLI
-tests/                            pytest unit and integration tests
+![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Hindi%20%7C%20Bangla-0284c7?style=flat-square)
+![Dataset](https://img.shields.io/badge/Dataset-1000%20Synthetic%20Tickets-4f46e5?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-69%20Passing-16a34a?style=flat-square&logo=pytest&logoColor=white)
+
+<br/>
+
+[🚀 Quick Install](#-6-installation) •
+[🔑 Demo Accounts](#-demo-staff-accounts) •
+[✨ Features](#-2-features) •
+[🏗️ Architecture](#️-3-architecture) •
+[🌍 Languages](#-4-supported-languages) •
+[📖 Usage Guide](#-9-customer-usage) •
+[📊 Evaluation](#-16-evaluation) •
+[🛠️ Troubleshooting](#️-19-troubleshooting)
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> ### Evaluator Quick Login Credentials *(Development / Evaluation Only)*
+>
+> | Portal / Role | URL | Username | Password | Notes |
+> |---|---|---|---|---|
+> | **Admin (Full Access)** | `http://127.0.0.1:8000/login` | `admin` | `AdminDemo!2026` | Work queues, reports, routing rules (`/admin/routing-rules`), staff management (`/admin/staff`) |
+> | **Agent (Workspace)** | `http://127.0.0.1:8000/login` | `agent` | `AgentDemo!2026` | Work queues, notes, replies, AI drafts, corrections, reports (`/agent/*`) |
+> | **Customer (Public)** | `http://127.0.0.1:8000/submit` | *No login required* | *No password* | Submit multilingual support tickets directly |
+>
+> Created automatically when you run `.\scripts\install.ps1` (or `python -m scripts.seed`). **Change before any production deployment.**
+
+---
+
+## 1. Overview
+
+**Cehpoint Helpdesk** is a full-stack web application built with **FastAPI**, **SQLAlchemy**, **SQLite**, and **Jinja2**.
+
+- **Customers** open `/submit` without creating an account, describe their issue in English, Hindi, Hinglish, Bangla, or Banglish, and receive a confirmation number (`TKT-YYYY-NNNNNN`).
+- **Support Agents** log in at `/login` to work queues, track SLA deadlines, record internal notes, draft replies (manually or via optional Groq AI), apply status updates, and correct classifications.
+- **Administrators** manage staff accounts, configure priority routing rules, and review system reports.
+
+---
+
+## 2. Features
+
+| Area | Capabilities |
+|---|---|
+| **Public Ticket Intake** | Customer form (`/submit`, `POST /tickets`), Pydantic validation, IP sliding-window rate limiting (`429` + `Retry-After`), instant ticket confirmation numbers |
+| **Multilingual Detection** | Deterministic language & script detection (`100.00%` accuracy on 1000 synthetic tickets) across English, Hindi (Devanagari & Hinglish), and Bangla (Bengali & Banglish) |
+| **Classification & Security** | Category (`billing`, `technical`, `security_incident`, `account`, `other`), urgency (`low`, `medium`, `high`), separate confidences, and immediate `Security` escalation for hacked/ransomware threats |
+| **Routing Rules & Triage** | Strict precedence (`Security > Custom Rules > Triage < 0.60 > Category Default > Other`), Admin rule editor (`/admin/routing-rules`), and Agent overrides preserving original predictions |
+| **Agent Workspace & SLA** | Queue tabs (`All`, `Billing`, `Technical`, `Security`, `Account`, `Other`, `Triage`), quick filters, conversation thread, protected internal notes, audit timeline, and UTC SLA timers (`1h` / `4h` / `24h`) |
+| **Groq AI Reply Drafting** | Optional customer-language draft generator (`ReplyDraftService` -> Agent review/edit -> simulated send). Never auto-sends; falls back cleanly to manual replies if Groq is unconfigured or unavailable |
+| **Auth & Staff Management** | PBKDF2-HMAC-SHA256 password hashing, `HttpOnly` SHA-256 sessions, `/login`, `/account/password`, Admin `/admin/staff` (Agent creation, enable/disable, password reset), strict server-side RBAC |
+| **Reports & Evaluation** | Live `/agent/reports` dashboard (HTML & JSON) plus `scripts.evaluate` per-language & per-script accuracy runner |
+
+---
+
+## 3. Architecture
+
+```mermaid
+flowchart TD
+    C["Customer Browser (/submit, POST /tickets)"] --> RL["IP Rate Limiter (5 / 600s)"]
+    RL --> VAL["Pydantic Input Validation"]
+    VAL --> LANG["Language & Script Detector"]
+    LANG --> CLS["Category & Urgency Classifier"]
+    CLS --> RTE["Routing Engine (Security > Rules > Triage > Default)"]
+    RTE --> DB[("SQLite + SQLAlchemy")]
+
+    S["Staff Browser (/login -> /agent/* or /admin/*)"] --> AUTH["Session Cookie + Server-Side RBAC"]
+    AUTH --> WS["Agent Workspace, SLA & Reports"]
+    WS <--> DB
+    WS -. "Optional Human-in-the-Loop Draft" .-> GROQ["GroqService (Safe Fallback)"]
 ```
 
-## Prerequisites
+---
 
-- Python 3.11 or newer
-- `pip`
+## 4. Supported Languages
 
-## Installation
+| Language | Scripts Supported | Status |
+|---|---|---|
+| **English** | `latin` | Supported |
+| **Hindi** | `devanagari` (`हिंदी`) & `romanised` (`Hinglish`) | Supported |
+| **Bangla** | `bengali` (`বাংলা`) & `romanised` (`Banglish`) | Supported |
+| Other languages (Tamil, Telugu, etc.) | — | Out of scope |
 
-1. Create and activate a virtual environment:
+---
 
-   **Windows (PowerShell):**
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+## 5. Prerequisites
 
-   **macOS / Linux:**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
+- **Python**: `3.11+` on `PATH` (tested on Windows with Python `3.13.6`)
+- **Operating Systems**: Windows 10/11 PowerShell (automated one-command installer); macOS / Linux supported via standard `venv`
+- **Package Manager**: `pip` (included with Python)
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+---
 
-## Environment Setup
+## 6. Installation
 
-Copy `.env.example` to `.env` (optional; defaults are built in):
+Follow **either** the Windows one-command installer or the manual setup below. No manual SQL or hidden steps are required.
 
-**Windows (PowerShell):**
+### Option A — Windows PowerShell (1-Command Clean Install)
+
+Open PowerShell inside the extracted `cehpoint-helpdesk-v1.0.0` folder and run:
+
 ```powershell
-Copy-Item .env.example .env
+powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-**macOS / Linux:**
+**What this command does automatically:**
+1. Checks Python `3.11+`
+2. Creates a local `.venv` virtual environment
+3. Installs dependencies from `requirements.txt`
+4. Copies `.env.example` to `.env` if `.env` does not exist yet
+5. Initializes SQLite (`helpdesk.db`), loads `1000` sample tickets, and creates the demo `admin` and `agent` accounts
+6. Runs `.\scripts\verify_install.ps1` and prints the demo login details
+
+Then start the server:
+
+```powershell
+.\scripts\start.ps1
+```
+
+---
+
+### Option B — Manual Installation (macOS / Linux / Custom Shell)
+
 ```bash
+# 1. Create and activate virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Create local environment file (optional Groq key stays empty by default)
 cp .env.example .env
-```
 
-Available settings:
-- `APP_TITLE`: Display title in UI (default `Cehpoint Helpdesk`)
-- `DATABASE_URL`: SQLAlchemy URL (default `sqlite:///./helpdesk.db`)
-- `LOW_CONFIDENCE_THRESHOLD`: Confidence cutoff below which non-critical tickets route to `Triage` (default `0.60`)
-- `MAX_SUBJECT_LENGTH`: Max allowed subject length (default `200`)
-- `MAX_MESSAGE_LENGTH`: Max allowed message length (default `5000`)
-- `SLA_HIGH_HOURS`: High-urgency first-response target in hours (default `1.0`)
-- `SLA_MEDIUM_HOURS`: Medium-urgency first-response target in hours (default `4.0`)
-- `SLA_LOW_HOURS`: Low-urgency first-response target in hours (default `24.0`)
-- `SLA_DUE_SOON_RATIO`: Remaining time fraction triggering `Due soon` (default `0.25`)
-- `GROQ_API_KEY`: Optional local Groq API key stored only in `.env` (leave empty to run without Groq)
-- `GROQ_MODEL`: Groq model ID (default `openai/gpt-oss-20b`)
-- `GROQ_TIMEOUT_SECONDS`: Groq request timeout in seconds (default `15.0`)
-
-## Database Initialization and Sample Data
-
-`data/sample_tickets.json` contains **1000 total tickets** covering English, Hindi, Bangla, Hinglish, and Banglish (the original 600 baseline tickets plus 400 additional Bangla-focused tickets: 200 Bengali-script Bangla and 200 Romanised Banglish).
-
-Run the seed script to create/upgrade the SQLite database (`helpdesk.db`) and load the 1000 deterministic sample tickets:
-
-```bash
+# 4. Initialize database, seed 1000 sample tickets & demo users
 python -m scripts.seed
-```
 
-To wipe and re-seed from scratch:
-
-```bash
-python -m scripts.seed --reset
-```
-
-To deterministically re-apply the 400-ticket Bangla/Banglish expansion on top of the 600 baseline tickets:
-
-```bash
-python -m scripts.generate_bangla_extension
-```
-
-## Start the Server
-
-```bash
+# 5. Start the application
 uvicorn app.main:app --reload
 ```
 
-Or without activating `.venv` on Windows (PowerShell):
+Open your browser at **`http://127.0.0.1:8000`** (`/submit` for customers, `/login` for staff).
 
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
+---
 
-## Open the Application
+## 7. Configuration
 
-- Public ticket form: `http://127.0.0.1:8000/submit`
-- Agent workspace: `http://127.0.0.1:8000/agent/queue` (also `/agent/queues`)
-- Operational reports: `http://127.0.0.1:8000/agent/reports`
-- Internal routing rules admin: `http://127.0.0.1:8000/admin/routing-rules` *(authentication/role checks are deferred to Day 4)*
+Settings are read from `.env` (copied from [`.env.example`](.env.example)). Never commit `.env` or share API keys.
 
-## Routing Precedence and Triage
+<details>
+<summary><strong>View all environment variables (.env.example defaults)</strong></summary>
 
-Queue selection evaluates in strict order:
-1. **Critical security detection** (e.g., hacked account, ransomware, data breach, unauthorized login across English/Hindi/Hinglish/Bangla/Banglish) &rarr; `Security`
-2. **Enabled custom routing rules** ordered by `priority DESC, id ASC` matching optional `category`, `urgency`, and `language` &rarr; rule `target_queue`
-3. **Low-confidence triage** when `confidence < LOW_CONFIDENCE_THRESHOLD` &rarr; `Triage`
-4. **Default category routing** (`billing` &rarr; `Billing`, `technical` &rarr; `Technical`, `security_incident` &rarr; `Security`, `account` &rarr; `Account`, `other` &rarr; `Other`)
-5. **Fallback** &rarr; `Other`
+| Variable | Default | Description |
+|---|---|---|
+| `APP_TITLE` | `Cehpoint Helpdesk` | UI application title |
+| `DATABASE_URL` | `sqlite:///./helpdesk.db` | SQLAlchemy database connection URL |
+| `LOW_CONFIDENCE_THRESHOLD` | `0.60` | Confidence cutoff routing non-critical tickets to `Triage` |
+| `MAX_SUBJECT_LENGTH` | `200` | Maximum allowed subject length |
+| `MAX_MESSAGE_LENGTH` | `5000` | Maximum allowed ticket message length |
+| `SLA_HIGH_HOURS` / `MEDIUM` / `LOW` | `1.0` / `4.0` / `24.0` | First-response SLA targets in hours |
+| `SLA_DUE_SOON_RATIO` | `0.25` | Remaining SLA fraction marking ticket `Due soon` |
+| `PUBLIC_TICKET_RATE_LIMIT` | `5` | Max public ticket submissions per IP window |
+| `PUBLIC_TICKET_RATE_WINDOW_SECONDS` | `600` | Sliding window duration in seconds |
+| `SESSION_TTL_HOURS` | `12` | Staff session expiration time in hours |
+| `SESSION_COOKIE_SECURE` | `false` | Set `true` behind HTTPS in production |
+| `GROQ_API_KEY` | *(empty)* | Optional Groq API key; leave empty to run without AI drafting |
+| `GROQ_MODEL` | `openai/gpt-oss-20b` | Configurable Groq chat model ID |
+| `GROQ_TIMEOUT_SECONDS` | `15.0` | Groq API request timeout |
 
-## Agent Corrections and Routing Accuracy
+</details>
 
-On `GET /agent/tickets/{ticket_id}`, agents can submit corrections to `category`, `urgency`, and `queue` (plus an optional note). Every correction creates an immutable `ticket_corrections` row while keeping the original AI prediction visible in `predicted_category`, `predicted_urgency`, and `predicted_queue`.
+---
 
-- When no corrections exist: `"No agent corrections recorded yet."`
-- Once corrections exist: `reviewed_routing_accuracy = (reviewed_tickets - reviewed_tickets_with_queue_override) / reviewed_tickets` (reported strictly over reviewed/corrected tickets, separated from total unreviewed volume)
+## 8. First Run & Demo Staff Accounts
 
-## SLA, Replies, and AI Drafting
+After running `.\scripts\install.ps1` and `.\scripts\start.ps1`:
 
-- **SLA Targets**: Configurable via `SLA_HIGH_HOURS` (`1h`), `SLA_MEDIUM_HOURS` (`4h`), and `SLA_LOW_HOURS` (`24h`). States (`on_track`, `due_soon`, `breached`, `responded`) are computed authoritatively on the server in UTC.
-- **First Response**: Only a customer-facing agent reply (`POST /agent/tickets/{ticket_id}/reply`) sets `first_response_at`; internal notes and AI drafts do not stop SLA timers.
-- **Simulated Sending**: Customer replies are stored in the ticket thread (`messages` table) as simulated/internal sending; no real outbound emails are sent.
-- **AI Reply Drafting**: `ReplyDraftService` uses the optional `GroqService` to draft a reply in the customer's detected language/script without exposing internal notes or auto-sending. If `GROQ_API_KEY` is missing or Groq fails, the workspace displays a safe error and lets the agent send a manual reply.
+1. Visit **`http://127.0.0.1:8000/login`**
+2. Sign in with either demo account below
+3. Change your password anytime via **Change Password** (`/account/password`)
+4. As **Admin**, manage staff accounts at **Staff Management** (`/admin/staff`)
 
-## Classification Evaluation
+### Demo Staff Accounts
 
-Run the 1000-ticket evaluation against `data/sample_tickets.json`:
+> [!WARNING]
+> **DEVELOPMENT / EVALUATION ONLY**: These seeded accounts exist strictly for local evaluation and review. Change these passwords (via `/account/password` or `DEMO_ADMIN_PASSWORD` / `DEMO_AGENT_PASSWORD`) before any real or shared deployment. Public staff signup is disabled.
 
-```bash
-python -m scripts.evaluate
-```
+| Role | Username | Password | Allowed Access |
+|---|---|---|---|
+| **Admin** | `admin` | `AdminDemo!2026` | Queues (`/agent/queue`), Tickets (`/agent/tickets/{id}`), Reports (`/agent/reports`), Routing Rules (`/admin/routing-rules`), Staff Management (`/admin/staff`), Change Password (`/account/password`) |
+| **Agent** | `agent` | `AgentDemo!2026` | Queues (`/agent/queue`), Tickets (`/agent/tickets/{id}`), Reports (`/agent/reports`), Change Password (`/account/password`). Denied `/admin/*` (`403`) |
 
-For machine-readable JSON output:
+---
 
-```bash
-python -m scripts.evaluate --json
-```
+## 9. Customer Usage
 
-Accuracy definition: `accuracy = correct_predictions / total_evaluated_predictions` (computed directly against the dataset labels without altering labels).
+Customers require **no account or login**:
+1. Open **`http://127.0.0.1:8000/submit`**
+2. Fill in Name, Email, Subject, and Message (English, Hindi, Hinglish, Bangla, or Banglish)
+3. Submit and save the generated confirmation ticket number (`TKT-YYYY-NNNNNN`)
 
-Observed output on `data/sample_tickets.json` (1000 tickets):
+---
+
+## 10. Agent Usage
+
+Sign in at `/login` as `agent` (or any Admin-provisioned Agent):
+- **Queues**: Switch between `All`, `Billing`, `Technical`, `Security`, `Account`, `Other`, and `Triage` tabs plus quick filters (`Open`, `High Urgency`, `SLA Breached`, `My Tickets`).
+- **Thread & Internal Notes**: View customer messages and post staff-only internal notes (never visible to customers or included in AI prompts).
+- **Status, Assignment & Corrections**: Move status (`open`, `in_progress`, `waiting_for_customer`, `resolved`, `closed`), assign an agent, or override category/urgency/queue with a reason while preserving the original prediction.
+- **SLA & Replies**: Only customer-facing replies stop the first-response SLA clock. Draft via **Generate AI Reply**, edit as needed, and send — or write a manual reply directly.
+
+---
+
+## 11. Admin Usage
+
+Sign in at `/login` as `admin`:
+- **Staff Management (`/admin/staff`)**: List staff accounts, create new `agent` accounts (role fixed to `agent`), enable/disable Agents (revokes active sessions immediately), and reset temporary passwords (`must_change_password=True`).
+- **Routing Rules (`/admin/routing-rules`)**: Create, edit, and enable/disable priority rules matching category, urgency, and/or language.
+- **Reports (`/agent/reports`)**: Review operational KPIs, SLA health, AI draft outcomes, and reviewed correction accuracy.
+- **Configuration**: Customize thresholds, SLA windows, rate limits, and optional Groq settings in `.env`.
+
+---
+
+## 12. AI Reply Drafting
+
+- **Optional Provider**: Uses the official `groq` Python SDK ([`app/services/groq_client.py`](app/services/groq_client.py)). The application starts and handles tickets normally even when `GROQ_API_KEY` is blank.
+- **Human-in-the-Loop Flow**: `Generate AI Reply` -> saved internally as editable draft -> Agent reviews & edits -> Agent sends customer reply.
+- **Guardrails**: Never auto-sends; excludes internal notes; fails gracefully (`503` banner) on missing key, timeout, or empty response while manual replies always remain available.
+
+---
+
+## 13. Routing
+
+Tickets route in strict server-side precedence:
 
 ```text
-Slice                    Total   Language     Script   Category    Urgency
---------------------------------------------------------------------------
-Overall                   1000    100.00%    100.00%     92.80%     79.40%
-
-Per-Language Accuracy:
-Slice                    Total   Language     Script   Category    Urgency
---------------------------------------------------------------------------
-bangla                     640    100.00%    100.00%     88.75%     74.38%
-english                    120    100.00%    100.00%    100.00%     90.00%
-hindi                      240    100.00%    100.00%    100.00%     87.50%
-
-Per-Script/Form Accuracy:
-Slice                    Total   Language     Script   Category    Urgency
---------------------------------------------------------------------------
-bangla / bengali           320    100.00%    100.00%     85.00%     75.00%
-bangla / romanised         320    100.00%    100.00%     92.50%     73.75%
-english / latin            120    100.00%    100.00%    100.00%     90.00%
-hindi / devanagari         120    100.00%    100.00%    100.00%     90.00%
-hindi / romanised          120    100.00%    100.00%    100.00%     85.00%
+1. Critical Security Detection   -> Security (always high urgency)
+2. Enabled Custom Routing Rules  -> Priority DESC, ID ASC
+3. Low-Confidence Triage         -> Triage (confidence < 0.60)
+4. Default Category Mapping      -> Billing / Technical / Security / Account / Other
+5. Fallback                      -> Other
 ```
 
-## Run Tests
+---
 
-With the virtual environment activated:
+## 14. SLA
 
-```bash
-pytest
-```
+Measured in UTC from ticket `created_at`:
+- **High urgency**: `1 hour`
+- **Medium urgency**: `4 hours`
+- **Low urgency**: `24 hours`
 
-Or without activating `.venv` on Windows (PowerShell):
+Tracked SLA states: **On track**, **Due soon** (`<= 25%` remaining), **Currently overdue / Breached**, **Responded on time**, and **Responded late**.
+
+---
+
+## 15. Reports
+
+`/agent/reports` (supports HTML and `Accept: application/json`) computes live SQLite metrics:
+- Total volume, open tickets, high-urgency count, currently overdue count, Triage count, average first-response duration
+- Breakdowns by queue, status, language/script, category, and urgency
+- SLA breakdown (`On track`, `Due soon`, `Currently overdue`, `Responded on time`, `Responded late`, `Total SLA breached`)
+- AI draft stats and reviewed-ticket routing accuracy separated from unreviewed tickets
+
+---
+
+## 16. Evaluation
+
+`1000` synthetic tickets are included in [`data/sample_tickets.json`](data/sample_tickets.json): the original `600`-ticket assessment dataset plus `400` additional Bangla/Banglish stress-test tickets.
+
+Run the deterministic evaluator:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m scripts.evaluate
 ```
 
-## Known Limitations
+Measured baseline accuracy (`accuracy = correct_predictions / total_evaluated_predictions`):
 
-- Language detection and classification use deterministic rule/lexicon baselines; unseen romanised slang or subtle phrasing can still miss or fall back to `Triage`.
-- The 1000-ticket dataset is synthetic; real production tickets will have broader phrasing and noise.
-- Security-first urgency classifies suspicious/unknown login alerts as `high`, which differs from some `medium`-labelled samples in the synthetic dataset.
-- `/admin/routing-rules`, `/agent/*`, and `/agent/reports` do not yet enforce user authentication or role-based access control (planned for Day 4).
-- Customer-facing replies are simulated/stored internally in SQLite rather than dispatched via SMTP/email.
+| Language | Total | Language Accuracy | Script Accuracy | Category Accuracy | Urgency Accuracy |
+|---|---:|---:|---:|---:|---:|
+| **English** | 120 | 100.00% | 100.00% | 100.00% | 90.00% |
+| **Hindi** | 240 | 100.00% | 100.00% | 100.00% | 87.50% |
+| **Bangla** | 640 | 100.00% | 100.00% | 88.75% | 74.38% |
+| **Overall** | **1000** | **100.00%** | **100.00%** | **92.80%** | **79.40%** |
+
+<details>
+<summary><strong>View Per-Script / Form Breakdown (5 forms)</strong></summary>
+
+| Language / Script | Total | Language Accuracy | Script Accuracy | Category Accuracy | Urgency Accuracy |
+|---|---:|---:|---:|---:|---:|
+| Bangla / Bengali | 320 | 100.00% | 100.00% | 85.00% | 75.00% |
+| Bangla / Romanised | 320 | 100.00% | 100.00% | 92.50% | 73.75% |
+| English / Latin | 120 | 100.00% | 100.00% | 100.00% | 90.00% |
+| Hindi / Devanagari | 120 | 100.00% | 100.00% | 100.00% | 90.00% |
+| Hindi / Romanised | 120 | 100.00% | 100.00% | 100.00% | 85.00% |
+
+</details>
+
+> Note: Metrics reflect the synthetic evaluation dataset and do not represent unseen production traffic.
+
+---
+
+## 17. Tests
+
+Run the full automated suite (`69` tests):
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+Verify installation health at any time (Windows PowerShell):
+
+```powershell
+.\scripts\verify_install.ps1
+```
+
+---
+
+## 18. Health Check
+
+- **Endpoint**: `GET /health`
+- **Response**: `200 OK` with `{"status": "ok", "database": "ok"}` when SQLite is reachable (`503` if unavailable). Exposes no credentials or secrets.
+
+---
+
+## 19. Troubleshooting
+
+| Issue | Solution |
+|---|---|
+| **Python not found** | Install Python `3.11+` with **Add python.exe to PATH** enabled and reopen terminal |
+| **PowerShell blocks `.ps1` scripts** | Run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1` |
+| **`email-validator` / import errors** | Use `.venv` (`.\scripts\start.ps1` or `.\.venv\Scripts\python.exe`), not global Python |
+| **Dependency install fails** | Check network access and run `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` |
+| **Database missing tables/columns** | Run `.\.venv\Scripts\python.exe -m scripts.seed` |
+| **Port `8000` already in use** | Start on another port: `.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8001` |
+| **`Groq API key is not configured`** | Set `GROQ_API_KEY=...` in your local `.env` (never `.env.example`), or continue using manual replies |
+| **Groq unavailable / rate limit** | Wait a moment and retry, or send a manual reply directly |
+| **Login issues** | Verify username/password on `/login` (`admin` / `AdminDemo!2026`, `agent` / `AgentDemo!2026`); check Admin hasn't disabled the Agent |
+| **Reset sample tickets/users** | Run `.\.venv\Scripts\python.exe -m scripts.seed --reset` |
+
+---
+
+## 20. Uninstall
+
+> **Warning**: Deleting `.venv` and `helpdesk.db` permanently removes local runtime packages and all tickets/edits stored in SQLite.
+
+Stop the running server, then remove the project folder (or selectively remove `.venv/`, `helpdesk.db`, `.pytest_cache/`, `__pycache__/`, and `.env`).
+
+---
+
+## 21. Security Notes
+
+- Passwords stored solely as salted PBKDF2-HMAC-SHA256 hashes (`600,000` iterations); plaintext passwords and hashes are never returned in APIs, HTML templates, logs, or JS.
+- `.env` is ignored by `.gitignore`; `GROQ_API_KEY` is wrapped in `SecretStr`.
+- Public `POST /tickets` enforces sliding-window IP rate limiting (`HTTP 429` + `Retry-After`).
+- Internal `/agent/*` and `/admin/*` endpoints enforce `HttpOnly` server-side SHA-256 sessions and role permissions (`403` for Agents on `/admin/*`). Public staff signup is disabled.
+- Jinja2 HTML autoescaping mitigates XSS in customer submissions, threads, and internal notes.
+
+---
+
+## 22. Limitations
+
+- Evaluated against `1000` deterministic synthetic tickets rather than live production traffic.
+- Baseline classifier uses deterministic rules/lexicons rather than a trained ML model (unfamiliar phrasing routes to `Triage`).
+- Customer replies are simulated in SQLite threads (no SMTP/email server, WhatsApp, or voice channel).
+- Customers have no account/login portal beyond confirmation numbers.
+- Rate limiting is process-local (single-worker memory).
+- Human native-speaker review remains a final external validation step for Hindi/Bangla AI draft phrasing.
+
+---
+
+## 23. Project Structure
+
+```text
+cehpoint-helpdesk-v1.0.0/
+├── app/
+│   ├── dependencies/   # Session auth & Admin RBAC guards
+│   ├── models/         # SQLAlchemy ORM models (Ticket, Message, RoutingRule, User, UserSession, ...)
+│   ├── routers/        # HTTP routes (public, auth, agent, admin, admin_staff)
+│   ├── schemas/        # Pydantic validation & public-safe response schemas
+│   ├── services/       # Language, classifier, routing, SLA, Groq, drafts, reports, auth, rate_limiter
+│   ├── static/         # CSS styles
+│   └── templates/      # Jinja2 server-rendered templates
+├── data/
+│   └── sample_tickets.json   # 1000 deterministic labelled synthetic tickets
+├── docs/
+│   └── logo.jpg              # Project emblem displayed in README
+├── scripts/
+│   ├── install.ps1 / start.ps1 / verify_install.ps1
+│   ├── seed.py               # DB schema init/upgrade + 1000 tickets + demo staff seeding
+│   └── evaluate.py           # Per-language & per-script evaluation runner
+├── tests/                    # 69 automated pytest unit, integration, RBAC & security tests
+├── .env.example
+├── .gitignore
+├── CHANGELOG.md
+├── RELEASE.md
+├── pytest.ini
+└── requirements.txt
+```
+
+---
+
+## 24. Assessment Note
+
+Built as the **Cehpoint Helpdesk v1.0.0** practical assessment deliverable. Review and replace all development/demo passwords and deployment settings before any non-local deployment.

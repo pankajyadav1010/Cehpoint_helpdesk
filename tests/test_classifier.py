@@ -121,3 +121,46 @@ def test_separate_category_and_urgency_confidence_reflect_evidence():
     assert clear.urgency == "high"
     assert clear.category_confidence > weak.category_confidence
     assert clear.urgency_confidence > weak.urgency_confidence
+
+
+def test_multilingual_security_and_ransomware_detection():
+    samples = (
+        ("Help", "My account has been hacked.", "english", "latin"),
+        ("Computer locked", "Ransomware has infected my computer.", "english", "latin"),
+        ("मदद चाहिए", "मेरा अकाउंट हैक हो गया है।", "hindi", "devanagari"),
+        (
+            "कंप्यूटर लॉक",
+            "रैनसमवेयर ने मेरे कंप्यूटर को इन्फेक्ट कर दिया है।",
+            "hindi",
+            "devanagari",
+        ),
+        ("Account alert", "Mera account hack ho gaya hai.", "hindi", "romanised"),
+        (
+            "Virus alert",
+            "Ransomware ne mere computer ko lock kar diya hai.",
+            "hindi",
+            "romanised",
+        ),
+        ("সাহায্য", "আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে।", "bangla", "bengali"),
+        (
+            "কম্পিউটার সমস্যা",
+            "র‍্যানসমওয়্যার আমার কম্পিউটারে ঢুকেছে এবং ফাইল লক করেছে।",
+            "bangla",
+            "bengali",
+        ),
+        ("Urgent", "Amar account hack hoye geche.", "bangla", "romanised"),
+        (
+            "Urgent somossa",
+            "Ransomware amar computer infect koreche ebong sob file lock hoye geche.",
+            "bangla",
+            "romanised",
+        ),
+    )
+    for subject, message, expected_lang, expected_script in samples:
+        lang = detect_language_and_script(f"{subject} {message}")
+        cls = classify_ticket(subject, message)
+        assert lang.language == expected_lang
+        assert lang.script == expected_script
+        assert cls.category == "security_incident"
+        assert cls.urgency == "high"
+        assert cls.is_critical_security is True

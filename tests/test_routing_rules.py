@@ -69,6 +69,25 @@ def test_critical_security_precedence_over_custom_rules(db_session: Session):
     assert ticket.urgency == "high"
     assert ticket.queue == "Security"
 
+    for customer_name, subject, message in (
+        ("Alice", "Help", "My account has been hacked."),
+        ("Bob", "Critical", "Ransomware has infected my computer."),
+        ("Ravi", "तुरंत मदद", "रैनसमवेयर ने मेरे कंप्यूटर और बिलिंग डेटा को लॉक कर दिया है।"),
+        ("Tania", "জরুরি সাহায্য", "আমার অ্যাকাউন্ট হ্যাক হয়ে গেছে এবং পেমেন্ট কার্ড পরিবর্তন হয়েছে।"),
+    ):
+        sec_ticket = create_ticket(
+            db_session,
+            TicketCreate(
+                customer_name=customer_name,
+                customer_email=f"{customer_name.lower()}@example.com",
+                subject=subject,
+                message=message,
+            ),
+        )
+        assert sec_ticket.category == "security_incident"
+        assert sec_ticket.urgency == "high"
+        assert sec_ticket.queue == "Security"
+
 
 def test_admin_routing_rules_ui_and_rest_api(client):
     # Create rule via JSON API
@@ -157,3 +176,55 @@ def test_admin_routing_rules_ui_and_rest_api(client):
     # Missing rule returns 404
     missing = client.patch("/admin/routing-rules/99999/status", json={"enabled": True})
     assert missing.status_code == 404
+
+
+def test_urgency_and_language_specific_rules_and_invalid_queue_rejected(db_session: Session, client):
+    # Urgency-specific rule
+    create_routing_rule(
+        db_session,
+        RoutingRuleCreate(
+            name="Low urgency technical to Other",
+            category="technical",
+            urgency="low",
+            target_queue="Other",
+            priority=150,
+            enabled=True,
+        ),
+    )
+    # Language-specific rule
+    create_routing_rule(
+        db_session,
+        RoutingRuleCreate(
+            name="Hindi account to Triage",
+            category="account",
+            language="hindi",
+            target_queue="Triage",
+            priority=160,
+            enabled=True,
+        ),
+    )
+
+    assert (
+        select_queue("technical", 0.85, urgency="low", language="english", db=db_session)
+        == "Other"
+    )
+    assert (
+        select_queue("technical", 0.85, urgency="medium", language="english", db=db_session)
+        == "Technical"
+    )
+    assert (
+        select_queue("account", 0.90, urgency="medium", language="hindi", db=db_session)
+        == "Triage"
+    )
+
+    # Invalid target queue rejected via API
+    bad_queue = client.post(
+        "/admin/routing-rules",
+        json={
+            "name": "Bad Queue Rule",
+            "category": "billing",
+            "target_queue": "NonExistentQueue",
+            "priority": 100,
+        },
+    )
+    assert bad_queue.status_code == 422

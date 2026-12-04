@@ -18,6 +18,7 @@ from app.database import Base, SessionLocal, engine, init_db
 from app.models.message import Message
 from app.models.ticket import Ticket
 from app.models.ticket_activity import TicketActivity
+from app.services.auth_service import ensure_sample_users
 from app.services.classifier import classify_ticket
 from app.services.routing import select_queue
 from app.services.sla import calculate_sla_due_at, get_sla_target_hours
@@ -126,11 +127,15 @@ def seed_database(
     rng = random.Random(2026)
 
     with SessionLocal() as db:
+        users_created = ensure_sample_users(db)
+        if users_created > 0:
+            print(f"Created {users_created} sample staff user(s).")
+
         existing = db.scalar(select(func.count(Ticket.id))) or 0
         if existing > 0:
             print(
                 f"Database already contains {existing} tickets. "
-                "Skipping seed (pass --reset to recreate)."
+                "Skipping ticket seed (pass --reset to recreate)."
             )
             return 0
 

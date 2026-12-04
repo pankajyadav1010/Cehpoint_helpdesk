@@ -7,7 +7,6 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from app.constants import (
-    DEFAULT_INTERNAL_AGENT_ID,
     INTERNAL_AGENT_IDS,
     STATUS_LABELS,
     VALID_CATEGORIES,
@@ -16,6 +15,8 @@ from app.constants import (
     VALID_URGENCIES,
 )
 from app.database import get_db
+from app.dependencies.auth import require_authenticated_user
+from app.models.user import User
 from app.schemas.ticket_actions import (
     MessageRead,
     NoteCreate,
@@ -25,6 +26,7 @@ from app.schemas.ticket_actions import (
     TicketStatusUpdate,
 )
 from app.schemas.ticket_correction import TicketCorrectionCreate, TicketCorrectionRead
+from app.services.auth_service import list_active_staff_usernames
 from app.services.correction_service import (
     NoCorrectionChangeError,
     TicketNotFoundError as CorrectionTicketNotFoundError,
@@ -37,7 +39,6 @@ from app.services.report_service import generate_helpdesk_report
 from app.services.sla import get_sla_status
 from app.services.ticket_service import (
     InvalidStatusTransitionError,
-    TicketNotFoundError,
     add_internal_note,
     assign_ticket,
     discard_ai_draft,
@@ -52,7 +53,10 @@ from app.services.ticket_service import (
 )
 from app.web import render_error, templates
 
-router = APIRouter(prefix="/agent")
+router = APIRouter(
+    prefix="/agent",
+    dependencies=[Depends(require_authenticated_user)],
+)
 
 _PAGE_SIZE = 50
 
@@ -124,6 +128,9 @@ def _ticket_detail_context(
         else (pending_draft.content if pending_draft is not None else "")
     )
 
+    active_usernames = list_active_staff_usernames(db)
+    agent_ids = tuple(dict.fromkeys([*active_usernames, *INTERNAL_AGENT_IDS]))
+
     return {
         "ticket": ticket,
         "sla": sla,
@@ -151,13 +158,14 @@ def _ticket_detail_context(
         "valid_queues": VALID_QUEUES,
         "valid_statuses": VALID_STATUSES,
         "status_labels": STATUS_LABELS,
-        "agent_ids": INTERNAL_AGENT_IDS,
+        "agent_ids": agent_ids,
     }
 
 
 def _render_workspace(
     request: Request,
     db: Session,
+    current_user: User,
     queue: str = "All",
     quick_filter: str = "all",
     page: int = 1,
@@ -171,7 +179,7 @@ def _render_workspace(
         db,
         queue=selected_queue,
         quick_filter=selected_filter,
-        agent_id=DEFAULT_INTERNAL_AGENT_ID,
+        agent_id=current_user.username,
         page=current_page,
         page_size=_PAGE_SIZE,
     )
@@ -182,7 +190,7 @@ def _render_workspace(
             db,
             queue=selected_queue,
             quick_filter=selected_filter,
-            agent_id=DEFAULT_INTERNAL_AGENT_ID,
+            agent_id=current_user.username,
             page=current_page,
             page_size=_PAGE_SIZE,
         )
@@ -236,10 +244,12 @@ def agent_queue(
     filter: str = "all",
     page: int = 1,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_authenticated_user),
 ):
     return _render_workspace(
         request,
         db,
+        current_user,
         queue=queue,
         quick_filter=filter,
         page=page,
@@ -358,6 +368,7 @@ async def create_internal_note(
     request: Request,
     ticket_id: str,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_authenticated_user),
 ):
     is_json = "application/json" in request.headers.get("content-type", "")
     ticket, err_resp = _resolve_ticket_or_error(request, ticket_id, db, is_json)
@@ -368,7 +379,7 @@ async def create_internal_note(
     try:
         payload = NoteCreate(
             content=raw.get("content", ""),
-            agent_id=raw.get("agent_id", DEFAULT_INTERNAL_AGENT_ID),
+            agent_id=raw.get("agent_id") or current_user.username,
         )
     except ValidationError as exc:
         errors = _extract_errors(exc)
@@ -401,6 +412,7 @@ async def change_ticket_status(
     request: Request,
     ticket_id: str,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_authenticated_user),
 ):
     is_json = (
         request.method == "PATCH"
@@ -414,7 +426,7 @@ async def change_ticket_status(
     try:
         payload = TicketStatusUpdate(
             status=raw.get("status", ""),
-            agent_id=raw.get("agent_id", DEFAULT_INTERNAL_AGENT_ID),
+            agent_id=raw.get("agent_id") or current_user.username,
         )
     except ValidationError as exc:
         errors = _extract_errors(exc)
@@ -451,6 +463,7 @@ async def assign_ticket_endpoint(
     request: Request,
     ticket_id: str,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_authenticated_user),
 ):
     is_json = "application/json" in request.headers.get("content-type", "")
     ticket, err_resp = _resolve_ticket_or_error(request, ticket_id, db, is_json)
@@ -461,7 +474,7 @@ async def assign_ticket_endpoint(
     try:
         payload = TicketAssignUpdate(
             assigned_agent=raw.get("assigned_agent"),
-            actor_id=raw.get("actor_id", DEFAULT_INTERNAL_AGENT_ID),
+            actor_id=raw.get("actor_id") or current_user.username,
         )
     except ValidationError as exc:
         errors = _extract_errors(exc)
@@ -487,6 +500,7 @@ def generate_ai_reply_draft(
     request: Request,
     ticket_id: str,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_authenticated_user),
     draft_service: ReplyDraftService = Depends(get_reply_draft_service),
 ):
     is_json = (
@@ -498,7 +512,9 @@ def generate_ai_reply_draft(
         return err_resp
 
     try:
-        draft = draft_service.generate_draft(db, ticket)
+        draft = draft_service.generate_draft(
+            db, ticket, actor_id=current_user.username
+        )
     except ReplyDraftError as exc:
         if is_json:
             return JSONResponse(status_code=503, content={"detail": str(exc)})
@@ -522,13 +538,14 @@ def discard_ai_reply_draft(
     request: Request,
     ticket_id: str,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_authenticated_user),
 ):
     is_json = "application/json" in request.headers.get("content-type", "")
     ticket, err_resp = _resolve_ticket_or_error(request, ticket_id, db, is_json)
     if err_resp is not None:
         return err_resp
 
-    discarded = discard_ai_draft(db, ticket.id)
+    discarded = discard_ai_draft(db, ticket.id, actor_id=current_user.username)
     if is_json:
         return {"discarded": discarded}
     return RedirectResponse(url=f"/agent/tickets/{ticket.id}", status_code=303)
@@ -539,6 +556,7 @@ async def send_reply_endpoint(
     request: Request,
     ticket_id: str,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_authenticated_user),
 ):
     is_json = "application/json" in request.headers.get("content-type", "")
     ticket, err_resp = _resolve_ticket_or_error(request, ticket_id, db, is_json)
@@ -549,7 +567,7 @@ async def send_reply_endpoint(
     try:
         payload = ReplyCreate(
             content=raw.get("content", ""),
-            agent_id=raw.get("agent_id", DEFAULT_INTERNAL_AGENT_ID),
+            agent_id=raw.get("agent_id") or current_user.username,
         )
     except ValidationError as exc:
         errors = _extract_errors(exc)
@@ -602,6 +620,7 @@ async def submit_ticket_correction(
     request: Request,
     ticket_id: str,
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_authenticated_user),
 ):
     is_json = "application/json" in request.headers.get("content-type", "")
     ticket, err_resp = _resolve_ticket_or_error(request, ticket_id, db, is_json)
@@ -613,7 +632,7 @@ async def submit_ticket_correction(
         "category": raw.get("category", ""),
         "urgency": raw.get("urgency", ""),
         "queue": raw.get("queue", ""),
-        "agent_id": raw.get("agent_id", DEFAULT_INTERNAL_AGENT_ID),
+        "agent_id": raw.get("agent_id") or current_user.username,
         "reason": raw.get("reason", ""),
     }
 

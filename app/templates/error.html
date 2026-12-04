@@ -6,9 +6,14 @@
 <section class="card error-card">
     <h1>{{ error_title }}</h1>
     <p>{{ error_message }}</p>
+    {% set current_user = request.state.current_user if request is defined and request.state is defined and request.state.current_user is defined else none %}
     <div class="error-actions">
         <a class="btn btn-secondary" href="/submit">Submit Ticket</a>
-        <a class="btn btn-secondary" href="/agent/queue">Agent Queue</a>
+        {% if current_user %}
+        <a class="btn btn-secondary" href="/agent/queue">Queues</a>
+        {% else %}
+        <a class="btn btn-secondary" href="/login">Staff Login</a>
+        {% endif %}
     </div>
 </section>
 {% endblock %}

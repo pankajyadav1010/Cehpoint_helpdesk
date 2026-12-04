@@ -1,5 +1,32 @@
 # Changelog
 
+## [v1.0.0] - 2026-12-04
+
+Final release packaging all Cehpoint Helpdesk functionality cleanly for clean-machine deployment and review.
+
+### Added & Verified
+- **Multilingual Ticket Intake**: Public ticket submission (`GET /submit`, `POST /tickets`) with confirmation numbers (`TKT-YYYY-NNNNNN`) across English, Hindi (Devanagari & Hinglish), and Bangla (Bengali script & Banglish).
+- **Language/Script Detection & Classification**: Deterministic detection (`100.00%` language and script accuracy on 1000 synthetic tickets) and lexicon-based classification (`92.80%` category accuracy, `79.40%` urgency accuracy) with Security-first precedence across English, Hindi/Hinglish, and Bangla/Banglish security indicators.
+- **Security Routing, Custom Rules & Triage**: Server-side routing precedence (`Critical Security -> Enabled Custom RoutingRule -> Low-Confidence Triage (< 0.60) -> Category Default -> Other fallback`), Admin routing rules UI/API (`/admin/routing-rules`), and agent feedback corrections with preserved original predictions.
+- **Agent Workspace, Thread, Notes & Statuses**: Paginated queue/filter workspace (`/agent/queue`), customer conversation thread, protected internal-only notes, controlled ticket status transitions, assignment, and unified activity timeline.
+- **SLA Timers & Operational Reports**: Configurable UTC first-response targets (`1h` High, `4h` Medium, `24h` Low) distinguishing `On track`, `Due soon`, `Currently overdue`, `Responded on time`, and `Responded late`, plus `/agent/reports` dashboard (HTML & JSON).
+- **Optional Groq AI Reply Drafting**: Editable human-in-the-loop reply drafting (`ReplyDraftService` + `GroqService`, `max_tokens=1024`) in the customer's language and script with graceful fallback when unconfigured or unavailable; never sends replies automatically.
+- **Staff Authentication, RBAC & Account Management**: Salted PBKDF2-HMAC-SHA256 authentication, `HttpOnly` SHA-256 sessions, `/login`, `/logout`, `/account/password` self-service rotation, `must_change_password` support, Admin `/admin/staff` (Agent creation, enable/disable with session revocation, temporary password reset), strict `admin` vs `agent` authorization, and no public staff signup.
+- **Rate Limiting, Validation, Installer & Packaging**: Process-local sliding-window IP rate limiter on `POST /tickets` (`HTTP 429` + `Retry-After`), `GET /health`, one-command Windows installation (`scripts/install.ps1`, `scripts/verify_install.ps1`, `scripts/start.ps1`), 1000-ticket deterministic dataset + `scripts/evaluate.py`, 69 passing `pytest` tests, `RELEASE.md`, and complete 24-section `README.md`.
+
+## Day 4
+
+- Added session-based authentication (`User`, `UserSession` models, `display_name` and `must_change_password` with in-place SQLite column migration, PBKDF2-HMAC-SHA256 password hashing, SHA-256 hashed server-side session tokens, `HttpOnly` cookies, `/login`, `/logout`).
+- Added self-service Change Password (`/account/password`) for authenticated `admin` and `agent` users with current-password check, policy validation, confirmation check, old-password invalidation, and automatic prompt redirect when `must_change_password` is set on newly created Agents or Admin temporary password resets.
+- Enforced server-side role-based authorization (`admin` for `/admin/routing-rules` and `/admin/staff`, authenticated `admin`/`agent` for `/agent/*` and `/agent/reports`, keeping `/submit`, `/tickets`, `/health`, and `/login` public with no public staff signup).
+- Added Admin Staff Management (`GET /admin/staff`, `POST /admin/staff` to create Agent accounts only, `POST /admin/staff/{id}/toggle` to enable/disable Agents with immediate session revocation, and `POST /admin/staff/{id}/reset-password`) plus role-aware navigation.
+- Seeded demo staff accounts (`admin`, `agent`) via `scripts/seed.py` without storing plaintext passwords, and documented them under `Demo Staff Accounts` in `README.md`.
+- Added configurable process-local sliding-window rate limiting on `POST /tickets` (`PUBLIC_TICKET_RATE_LIMIT=5`, `PUBLIC_TICKET_RATE_WINDOW_SECONDS=600`) returning HTTP 429 cleanly.
+- Added `GET /health` endpoint checking database connectivity without exposing secrets.
+- Added one-command PowerShell installer (`scripts/install.ps1` printing clear development/demo login info once on install), verification script (`scripts/verify_install.ps1`), and start script (`scripts/start.ps1`).
+- Updated `scripts/evaluate.py` to print a per-language accuracy table (`English`, `Hindi`, `Bangla`, `Overall`) alongside the script/form breakdown.
+- Expanded `pytest` suite to 68 tests covering password rotation, auth, staff management, RBAC, rate limiting, XSS escaping, secret safety, detection, routing rules, SLA states, AI drafts, and reports.
+
 ## SLA & Sample Data Distribution Fix
 
 - Updated `app/services/sla.py` to distinguish `responded` (on time: `first_response_at <= sla_due_at`), `responded_late` (late: `first_response_at > sla_due_at`), `breached` (unresolved/unresponded past deadline), `due_soon`, `on_track`, and `closed` without counting timely historical responses as breached.

@@ -47,3 +47,27 @@ def test_english_with_single_foreign_word_stays_english():
     )
     assert result.language == "english"
     assert result.script == "latin"
+
+
+def test_ambiguous_or_symbol_only_input_falls_back_safely():
+    empty_res = detect_language_and_script("   ")
+    assert empty_res.language == "english"
+    assert empty_res.script == "latin"
+
+    num_res = detect_language_and_script("12345 ??? ---")
+    assert num_res.language == "english"
+    assert num_res.script == "latin"
+
+
+def test_realistic_multisentence_hinglish_and_banglish():
+    hinglish = detect_language_and_script(
+        "Subah se app khul nahi raha hai. Maine do baar password reset bhi kiya par login nahi ho raha."
+    )
+    assert hinglish.language == "hindi"
+    assert hinglish.script == "romanised"
+
+    banglish = detect_language_and_script(
+        "Sokal theke amar workspace khulche na ebong server error 500 dekhacche. Taratari ektu dekhben."
+    )
+    assert banglish.language == "bangla"
+    assert banglish.script == "romanised"

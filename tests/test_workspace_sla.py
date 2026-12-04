@@ -145,10 +145,10 @@ def test_thread_status_assignment_and_workspace_filters(client):
     )
     assert st_bad.status_code == 422
 
-    # Assign ticket to internal agent
+    # Assign ticket to logged-in user (admin)
     assign_resp = client.post(
         "/agent/tickets/1/assign",
-        data={"assigned_agent": "agent-internal"},
+        data={"assigned_agent": "admin"},
         follow_redirects=False,
     )
     assert assign_resp.status_code == 303
@@ -335,3 +335,61 @@ def test_seed_timeline_distribution_is_deterministic_and_balanced():
     assert states["responded"] > 0
     assert states["responded_late"] > 0
     assert states["breached"] < 1000
+
+
+def test_customer_message_and_ai_draft_do_not_count_as_first_response(db_session: Session):
+    from app.models.message import Message
+
+    fixed_now = datetime(2026, 6, 1, 10, 0, tzinfo=timezone.utc)
+    ticket = Ticket(
+        ticket_number="TKT-2026-888001",
+        subject="Medium billing check",
+        status="open",
+        customer_name="Sam",
+        customer_email="sam@example.com",
+        message="Invoice question",
+        language="english",
+        script="latin",
+        category="billing",
+        urgency="medium",
+        confidence=0.85,
+        queue="Billing",
+        sla_due_at=calculate_sla_due_at(fixed_now, "medium"),
+        created_at=fixed_now,
+        updated_at=fixed_now,
+    )
+    db_session.add(ticket)
+    db_session.flush()
+
+    # Customer follow-up and AI draft do not populate first_response_at
+    db_session.add(
+        Message(
+            ticket_id=ticket.id,
+            sender_type="customer",
+            author_id="sam@example.com",
+            content="Any update?",
+            is_internal=False,
+            created_at=fixed_now + timedelta(minutes=30),
+        )
+    )
+    db_session.add(
+        Message(
+            ticket_id=ticket.id,
+            sender_type="ai_draft",
+            author_id="agent",
+            content="Draft reply not sent yet",
+            is_internal=True,
+            created_at=fixed_now + timedelta(minutes=45),
+        )
+    )
+    db_session.commit()
+    db_session.refresh(ticket)
+
+    assert ticket.first_response_at is None
+    assert get_sla_status(ticket, now=fixed_now + timedelta(hours=2)).state == "on_track"
+    assert get_sla_status(ticket, now=fixed_now + timedelta(hours=5)).state == "breached"
+
+    # Actual customer-facing agent reply stops SLA
+    send_agent_reply(db_session, ticket.id, "Sent your updated PDF invoice.")
+    db_session.refresh(ticket)
+    assert ticket.first_response_at is not None

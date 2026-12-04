@@ -102,7 +102,7 @@ class GroqService:
         *,
         model: str | None = None,
         temperature: float = 0.2,
-        max_tokens: int = 512,
+        max_tokens: int = 1024,
     ) -> GroqCompletionResult:
         """Send a chat completion request using the official Groq SDK."""
         if not messages:

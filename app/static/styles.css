@@ -50,8 +50,14 @@ body {
 
 .nav-links {
     display: flex;
-    gap: 16px;
+    gap: 14px;
+    align-items: center;
     flex-wrap: wrap;
+}
+
+.nav-user {
+    font-size: 0.84rem;
+    color: var(--muted);
 }
 
 .nav-links a {
@@ -124,6 +130,7 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="password"],
 input[type="number"],
 select,
 textarea {
@@ -774,4 +781,56 @@ th {
     display: flex;
     gap: 12px;
     margin-top: 16px;
+}
+
+.alert-success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.alert-warning {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+}
+
+.temp-pw-banner {
+    margin-bottom: 16px;
+}
+
+.badge-temp-pw {
+    background: #fef3c7;
+    color: #92400e;
+    margin-left: 4px;
+}
+
+.staff-actions-cell {
+    min-width: 300px;
+}
+
+.staff-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.inline-reset-form {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.inline-reset-form input {
+    width: 170px;
+    padding: 4px 8px;
+    font-size: 0.85rem;
+}
+
+.role-fixed-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
 }

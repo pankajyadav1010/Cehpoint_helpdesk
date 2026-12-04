@@ -1,4 +1,4 @@
-"""Evaluate language/script detection and classification on the 600-ticket dataset.
+"""Evaluate language/script detection and classification on the 1000-ticket dataset.
 
 Run from the project root:
     python -m scripts.evaluate
@@ -20,47 +20,56 @@ def _print_table(report: dict) -> None:
     print(f"Dataset: {report['dataset']} ({report['total_tickets']} tickets)")
     print(f"Metric : {report['definition']}\n")
 
-    header = f"{'Slice':<24} {'Total':>5} {'Language':>10} {'Script':>10} {'Category':>10} {'Urgency':>10}"
-    print(header)
-    print("-" * len(header))
+    header = (
+        f"{'Language':<22} {'Total':>6} {'Language Accuracy':>18} "
+        f"{'Script Accuracy':>16} {'Category Accuracy':>18} {'Urgency Accuracy':>17}"
+    )
+    sep = "-" * len(header)
 
+    print("Per-Language Accuracy:")
+    print(header)
+    print(sep)
+    for lang in ("english", "hindi", "bangla"):
+        stats = report["by_language"].get(lang)
+        if not stats:
+            continue
+        print(
+            f"{lang.title():<22} {stats['total']:>6} "
+            f"{_format_pct(stats['language_accuracy']):>18} "
+            f"{_format_pct(stats['script_accuracy']):>16} "
+            f"{_format_pct(stats['category_accuracy']):>18} "
+            f"{_format_pct(stats['urgency_accuracy']):>17}"
+        )
     ov = report["overall"]
+    print(sep)
     print(
-        f"{'Overall':<24} {ov['total']:>5} "
-        f"{_format_pct(ov['language_accuracy']):>10} "
-        f"{_format_pct(ov['script_accuracy']):>10} "
-        f"{_format_pct(ov['category_accuracy']):>10} "
-        f"{_format_pct(ov['urgency_accuracy']):>10}"
+        f"{'Overall':<22} {ov['total']:>6} "
+        f"{_format_pct(ov['language_accuracy']):>18} "
+        f"{_format_pct(ov['script_accuracy']):>16} "
+        f"{_format_pct(ov['category_accuracy']):>18} "
+        f"{_format_pct(ov['urgency_accuracy']):>17}"
     )
 
-    print("\nPer-Language Accuracy:")
-    print(header)
-    print("-" * len(header))
-    for lang, stats in report["by_language"].items():
-        print(
-            f"{lang:<24} {stats['total']:>5} "
-            f"{_format_pct(stats['language_accuracy']):>10} "
-            f"{_format_pct(stats['script_accuracy']):>10} "
-            f"{_format_pct(stats['category_accuracy']):>10} "
-            f"{_format_pct(stats['urgency_accuracy']):>10}"
-        )
-
-    print("\nPer-Script/Form Accuracy:")
-    print(header)
-    print("-" * len(header))
+    print("\nPer-Script / Form Breakdown:")
+    script_header = (
+        f"{'Language / Script':<22} {'Total':>6} {'Language Accuracy':>18} "
+        f"{'Script Accuracy':>16} {'Category Accuracy':>18} {'Urgency Accuracy':>17}"
+    )
+    print(script_header)
+    print("-" * len(script_header))
     for form, stats in report["by_script_form"].items():
         print(
-            f"{form:<24} {stats['total']:>5} "
-            f"{_format_pct(stats['language_accuracy']):>10} "
-            f"{_format_pct(stats['script_accuracy']):>10} "
-            f"{_format_pct(stats['category_accuracy']):>10} "
-            f"{_format_pct(stats['urgency_accuracy']):>10}"
+            f"{form.title():<22} {stats['total']:>6} "
+            f"{_format_pct(stats['language_accuracy']):>18} "
+            f"{_format_pct(stats['script_accuracy']):>16} "
+            f"{_format_pct(stats['category_accuracy']):>18} "
+            f"{_format_pct(stats['urgency_accuracy']):>17}"
         )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Evaluate detector and classifier on the 600-ticket dataset."
+        description="Evaluate detector and classifier on the labelled ticket dataset."
     )
     parser.add_argument(
         "--dataset",

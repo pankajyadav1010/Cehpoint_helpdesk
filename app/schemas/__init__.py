@@ -1,3 +1,10 @@
+from app.schemas.auth import (
+    AgentCreateRequest,
+    AgentPasswordResetRequest,
+    ChangePasswordRequest,
+    LoginRequest,
+    StaffUserRead,
+)
 from app.schemas.routing_rule import (
     RoutingRuleCreate,
     RoutingRuleRead,
@@ -19,6 +26,11 @@ from app.schemas.ticket_correction import (
 )
 
 __all__ = [
+    "AgentCreateRequest",
+    "AgentPasswordResetRequest",
+    "ChangePasswordRequest",
+    "LoginRequest",
+    "StaffUserRead",
     "TicketCreate",
     "TicketRead",
     "RoutingRuleCreate",

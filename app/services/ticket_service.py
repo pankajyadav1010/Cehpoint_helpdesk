@@ -52,7 +52,7 @@ def create_ticket(
     sla_due_at = calculate_sla_due_at(now, cls_result.urgency)
 
     ticket = Ticket(
-        ticket_number=f"PENDING-{uuid.uuid4().hex}",
+        ticket_number=f"PENDING-{uuid.uuid4().hex[:24]}",
         subject=payload.subject,
         status="open",
         customer_name=payload.customer_name,

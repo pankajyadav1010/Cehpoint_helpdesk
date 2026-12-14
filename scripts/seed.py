@@ -162,7 +162,7 @@ def seed_database(
             updated_at = first_response_at or created_at
 
             ticket = Ticket(
-                ticket_number=f"PENDING-{uuid.uuid4().hex}",
+                ticket_number=f"PENDING-{uuid.uuid4().hex[:24]}",
                 subject=item["subject"],
                 status=status,
                 customer_name=item["customer_name"],

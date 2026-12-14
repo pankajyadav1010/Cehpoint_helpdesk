@@ -9,15 +9,27 @@ class Base(DeclarativeBase):
     """Shared SQLAlchemy declarative base for ORM models."""
 
 
+def _normalize_database_url(url: str) -> str:
+    """Use psycopg v3 driver cleanly when a plain PostgreSQL URL is supplied."""
+    cleaned = url.strip()
+    if cleaned.startswith("postgres://"):
+        return "postgresql+psycopg://" + cleaned[len("postgres://") :]
+    if cleaned.startswith("postgresql://"):
+        return "postgresql+psycopg://" + cleaned[len("postgresql://") :]
+    return cleaned
+
+
 def _build_engine():
     settings = get_settings()
-    connect_args = (
-        {"check_same_thread": False}
-        if settings.database_url.startswith("sqlite")
-        else {}
+    db_url = _normalize_database_url(settings.database_url)
+    is_sqlite = db_url.startswith("sqlite")
+    connect_args = {"check_same_thread": False} if is_sqlite else {}
+    eng = create_engine(
+        db_url,
+        connect_args=connect_args,
+        pool_pre_ping=not is_sqlite,
     )
-    eng = create_engine(settings.database_url, connect_args=connect_args)
-    if settings.database_url.startswith("sqlite"):
+    if is_sqlite:
         @event.listens_for(eng, "connect")
         def _set_sqlite_pragma(dbapi_connection, _connection_record):
             cursor = dbapi_connection.cursor()
@@ -54,9 +66,15 @@ def _ensure_ticket_day2_columns(target_engine=engine) -> None:
     ]
     if not missing:
         return
+    is_sqlite = target_engine.dialect.name == "sqlite"
     with target_engine.begin() as conn:
         for name, sql_type in missing:
-            conn.execute(text(f"ALTER TABLE tickets ADD COLUMN {name} {sql_type}"))
+            resolved_type = (
+                "TIMESTAMP WITH TIME ZONE"
+                if (sql_type == "DATETIME" and not is_sqlite)
+                else sql_type
+            )
+            conn.execute(text(f"ALTER TABLE tickets ADD COLUMN {name} {resolved_type}"))
 
 
 def _backfill_sla_due_at(target_engine=engine) -> None:
@@ -87,13 +105,15 @@ def _ensure_user_columns(target_engine=engine) -> None:
     if "users" not in inspector.get_table_names():
         return
     existing = {col["name"] for col in inspector.get_columns("users")}
+    is_sqlite = target_engine.dialect.name == "sqlite"
+    default_false = "0" if is_sqlite else "FALSE"
     with target_engine.begin() as conn:
         if "display_name" not in existing:
             conn.execute(text("ALTER TABLE users ADD COLUMN display_name VARCHAR(100)"))
         if "must_change_password" not in existing:
             conn.execute(
                 text(
-                    "ALTER TABLE users ADD COLUMN must_change_password BOOLEAN NOT NULL DEFAULT 0"
+                    f"ALTER TABLE users ADD COLUMN must_change_password BOOLEAN NOT NULL DEFAULT {default_false}"
                 )
             )
 
